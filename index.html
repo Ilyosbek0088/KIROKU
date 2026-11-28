@@ -68,7 +68,7 @@ h1,h2,h3,p{margin-top:0}
 /* ---------- Navigation ---------- */
 .nav-wrap{position:sticky;top:0;z-index:40;background:rgba(var(--field),.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{max-width:1200px;margin:auto;min-height:76px;padding:0 24px;display:flex;align-items:center;gap:clamp(8px,1.5vw,22px)}
-.brand{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk";letter-spacing:-.06em;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px "DM Sans";letter-spacing:-.06em;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(135deg,var(--b),var(--a));color:var(--ink);box-shadow:0 7px 25px rgba(var(--a-rgb),.4)}
 .brand-dot{color:var(--b)}
 .brand-jp{font:600 10px "DM Sans";letter-spacing:.12em;color:var(--b);border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
@@ -97,16 +97,15 @@ h1,h2,h3,p{margin-top:0}
 .field:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(var(--a-rgb),.2)}
 .field::placeholder{color:rgba(var(--b-rgb),.38)}
 select.field option{background:#0d1017;color:#fff}
-.premium-badge{display:inline-flex;align-items:center;border:1px solid var(--line);background:rgba(var(--a-rgb),.12);color:var(--b);border-radius:999px;padding:3px 7px;font-size:9px;font-weight:800;letter-spacing:.08em;margin-left:5px}
 .user-dev-icon{color:#ffcc72;filter:drop-shadow(0 0 8px #ffcc72)}
 
 /* ---------- Layout ---------- */
 main{max-width:1200px;margin:auto;padding:0 24px 80px}
-.eyebrow{color:var(--b);font:700 11px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow{color:var(--b);font:700 11px "DM Sans";letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .eyebrow:before{content:"";width:22px;height:1px;background:var(--b);flex-shrink:0}
 .hero{padding:62px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
 .hero>*{min-width:0}
-h1{font:700 clamp(48px,7vw,86px)/.98 "Space Grotesk";letter-spacing:-.075em;margin:18px 0;overflow-wrap:anywhere}
+h1{font:700 clamp(48px,7vw,86px)/.98 "DM Sans";letter-spacing:-.075em;margin:18px 0;overflow-wrap:anywhere}
 .gradient{background:linear-gradient(100deg,var(--text) 0%,var(--b) 45%,var(--a) 100%);color:transparent;-webkit-background-clip:text;background-clip:text}
 .hero-copy{color:var(--muted);max-width:560px;line-height:1.8;font-size:15px}
 .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
@@ -148,16 +147,16 @@ h1{font:700 clamp(48px,7vw,86px)/.98 "Space Grotesk";letter-spacing:-.075em;marg
 /* Projection Sorcery: hover (or tap) the figure and afterimages stutter by in frames. */
 .kanji-stage:hover .nz-ghost,.kanji-stage.projecting .nz-ghost{animation:nzTrail .9s steps(1,end) infinite}
 @keyframes nzTrail{0%{opacity:.45;translate:-12px 4px}25%{opacity:.3;translate:13px -3px}50%{opacity:.42;translate:-7px -6px}75%{opacity:.26;translate:10px 5px}100%{opacity:.45;translate:-12px 4px}}
-.hero-art-caption{display:flex;gap:13px;align-items:center;font:700 11px "Space Grotesk";letter-spacing:.25em;color:var(--text)}
+.hero-art-caption{display:flex;gap:13px;align-items:center;font:700 11px "DM Sans";letter-spacing:.25em;color:var(--text)}
 .hero-art-caption i{font-style:normal;color:var(--b);text-shadow:0 0 14px var(--b)}
-.hero-art-sub{font:10px "Space Grotesk";letter-spacing:.28em;color:var(--muted)}
+.hero-art-sub{font:10px "DM Sans";letter-spacing:.28em;color:var(--muted)}
 
 /* ---------- Cards & stats (no backdrop blur: it was the main source of lag) ---------- */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 34px}
-.stat,.feature,.tier,.premium,.modal,.gate-card,.theme-studio,.premium-member-note{background:var(--surf);border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.05)}
-.stat{padding:17px 19px;border-radius:15px}.stat strong{display:block;font:700 25px "Space Grotesk"}.stat span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.stat,.feature,.tier,.modal,.gate-card,.theme-studio{background:var(--surf);border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.05)}
+.stat{padding:17px 19px;border-radius:15px}.stat strong{display:block;font:700 25px "DM Sans"}.stat span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:45px 0 17px}
-.section-title h2{font:700 28px "Space Grotesk";letter-spacing:-.05em;margin:0}
+.section-title h2{font:700 28px "DM Sans";letter-spacing:-.05em;margin:0}
 .section-title p{color:var(--muted);font-size:12px;margin:6px 0 0;line-height:1.6}
 .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:12px;align-items:center;margin-bottom:17px}
 .search{position:relative;min-width:0}
@@ -169,7 +168,7 @@ h1{font:700 clamp(48px,7vw,86px)/.98 "Space Grotesk";letter-spacing:-.075em;marg
 .tier-list{display:grid;gap:12px}
 .tier{display:grid;grid-template-columns:62px minmax(0,1fr);border-radius:17px;overflow:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
 .tier:hover{transform:translateY(-5px);border-color:rgba(var(--b-rgb),.5);box-shadow:0 23px 55px rgba(0,0,0,.55),0 0 25px rgba(var(--a-rgb),.15)}
-.rank{display:grid;place-items:center;background:rgba(255,255,255,.04);border-right:1px solid var(--line);font:700 30px "Space Grotesk";color:var(--muted)}
+.rank{display:grid;place-items:center;background:rgba(255,255,255,.04);border-right:1px solid var(--line);font:700 30px "DM Sans";color:var(--muted)}
 .tier[data-rank="1"] .rank{background:linear-gradient(155deg,var(--b),var(--a));color:var(--ink)}
 .tier[data-rank="2"] .rank{background:linear-gradient(155deg,rgba(var(--b-rgb),.8),rgba(var(--a-rgb),.55));color:var(--ink)}
 .tier[data-rank="3"] .rank{background:linear-gradient(155deg,rgba(var(--b-rgb),.55),rgba(var(--a-rgb),.38));color:var(--ink)}
@@ -177,27 +176,22 @@ h1{font:700 clamp(48px,7vw,86px)/.98 "Space Grotesk";letter-spacing:-.075em;marg
 .poster{width:94px;height:112px;border-radius:10px;overflow:hidden;position:relative;flex-shrink:0;background:linear-gradient(145deg,rgba(var(--a-rgb),.3),rgba(var(--field),.9));border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform .4s}
 .tier:hover .poster img{transform:scale(1.06)}
-.poster-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:8px;color:var(--b);font:700 13px "Space Grotesk";overflow-wrap:anywhere}
+.poster-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:8px;color:var(--b);font:700 13px "DM Sans";overflow-wrap:anywhere}
 .info{min-width:0}
-.number{font:10px "Space Grotesk";letter-spacing:.14em;color:var(--b);text-transform:uppercase}
-.name{font:700 clamp(20px,3vw,27px) "Space Grotesk";letter-spacing:-.04em;margin:5px 0;overflow-wrap:anywhere}
+.number{font:10px "DM Sans";letter-spacing:.14em;color:var(--b);text-transform:uppercase}
+.name{font:700 clamp(20px,3vw,27px) "DM Sans";letter-spacing:-.04em;margin:5px 0;overflow-wrap:anywhere}
 .note{color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
-.tag{display:inline-flex;max-width:100%;margin-top:9px;border:1px solid var(--line);background:rgba(var(--a-rgb),.07);border-radius:6px;padding:5px 8px;color:var(--text);font:10px "Space Grotesk";letter-spacing:.07em;overflow-wrap:anywhere}
+.tag{display:inline-flex;max-width:100%;margin-top:9px;border:1px solid var(--line);background:rgba(var(--a-rgb),.07);border-radius:6px;padding:5px 8px;color:var(--text);font:10px "DM Sans";letter-spacing:.07em;overflow-wrap:anywhere}
 .card-actions{display:flex;gap:6px;align-self:start;flex-wrap:wrap}
 .empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);line-height:1.6}
 
-/* ---------- Features / premium ---------- */
+/* ---------- Features ---------- */
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
 .feature{padding:21px;border-radius:16px;transition:.25s}
 .feature:hover{transform:translateY(-6px);border-color:rgba(var(--b-rgb),.45);box-shadow:0 24px 55px rgba(0,0,0,.5),0 0 28px rgba(var(--a-rgb),.15)}
 .feature-icon{width:39px;height:39px;border-radius:12px;background:rgba(var(--a-rgb),.15);color:var(--b);display:grid;place-items:center;margin-bottom:16px}
-.feature h3{font:700 16px "Space Grotesk";margin-bottom:7px}.feature p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
-.premium{margin:60px 0 30px;padding:34px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:25px;background:radial-gradient(circle at 90% 0%,rgba(var(--b-rgb),.16),transparent 38%),var(--surf)}
-.premium h2{font:700 30px "Space Grotesk";letter-spacing:-.05em;margin:10px 0}.premium p{color:var(--muted);font-size:13px;line-height:1.7;max-width:600px;margin:0}.premium .btn{flex-shrink:0}
-.premium-member-note{display:flex;gap:16px;align-items:center;margin:22px 0;padding:20px 23px;border-radius:17px;animation:noticeIn .6s both}
+.feature h3{font:700 16px "DM Sans";margin-bottom:7px}.feature p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
 .member-note-mark{font-size:30px;color:var(--b);text-shadow:0 0 22px var(--a)}
-.premium-member-note p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.premium-list{display:grid;gap:10px;margin:20px 0}.premium-list div{display:flex;gap:9px;align-items:center;font-size:13px}.premium-list svg{color:var(--b);width:17px}
 .support-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .support-links a,.footer-right a{color:var(--b);text-decoration:none;border-bottom:1px solid rgba(var(--b-rgb),.35);padding-bottom:2px}
 .support-links a:hover,.footer-right a:hover{color:var(--text);border-color:var(--text)}
@@ -205,7 +199,7 @@ h1{font:700 clamp(48px,7vw,86px)/.98 "Space Grotesk";letter-spacing:-.075em;marg
 /* ---------- Theme studio (themes + lite mode) ---------- */
 .theme-studio{margin:24px 0;padding:24px;border-radius:22px}
 .theme-studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}
-.theme-studio h3{font:700 22px "Space Grotesk";margin:8px 0}.theme-studio p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+.theme-studio h3{font:700 22px "DM Sans";margin:8px 0}.theme-studio p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
 .theme-lock{white-space:nowrap;color:var(--b);border:1px solid var(--line);background:rgba(var(--a-rgb),.12);border-radius:99px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.08em}
 .theme-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .theme-studio.locked .theme-options{opacity:.45;pointer-events:none}
@@ -235,19 +229,37 @@ body.rankings-view footer{border-top:0}
 .modal-backdrop{position:fixed;inset:0;background:rgba(3,3,7,.8);z-index:100;display:none;place-items:center;padding:18px}
 .modal-backdrop.open{display:grid;animation:fadeIn .2s}
 .modal{width:min(520px,100%);max-height:90vh;max-height:90dvh;overflow:auto;border-radius:20px;padding:24px;background:linear-gradient(145deg,rgba(var(--a-rgb),.16),rgba(var(--field),.97));box-shadow:var(--shadow)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.modal-head h2{font:700 23px "Space Grotesk";margin:0}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.modal-head h2{font:700 23px "DM Sans";margin:0}
 .close{flex-shrink:0;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
 .form-grid{display:grid;gap:12px}.form-label{font-size:11px;color:var(--b);font-weight:700;display:grid;gap:7px}
 .form-help{font-size:10px;color:var(--muted);line-height:1.5}.modal .btn{width:100%;margin-top:7px}
-.welcome-modal{text-align:center;width:min(430px,100%)}.welcome-modal h2{font:700 28px "Space Grotesk";margin:10px 0}.welcome-symbol{font-size:42px;margin-bottom:14px}
+.welcome-modal{text-align:center;width:min(430px,100%)}.welcome-modal h2{font:700 28px "DM Sans";margin:10px 0}.welcome-symbol{font-size:42px;margin-bottom:14px}
 .welcome-message{color:var(--muted);line-height:1.75;font-size:13px;margin-bottom:24px}
-.login-gate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:22px;overflow:auto;background:radial-gradient(ellipse at 12% 12%,rgba(var(--k1),.3),transparent 36%),radial-gradient(ellipse at 88% 86%,rgba(var(--k2),.2),transparent 38%),rgb(var(--field))}
+.login-gate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:22px;overflow:auto;background:radial-gradient(ellipse at 12% 12%,rgba(var(--k1),.3),transparent 36%),radial-gradient(ellipse at 88% 86%,rgba(var(--k2),.2),transparent 38%),rgb(var(--field));transition:opacity .18s ease}
+/* Session restore happens before the gate is revealed, so an already signed-in
+   visitor never sees the login card flash on refresh. */
+body.auth-checking .login-gate{opacity:0;pointer-events:none}
+body.auth-checking .login-gate{animation:gateReveal 0s 9s forwards}
+@keyframes gateReveal{to{opacity:1;pointer-events:auto}}
 .gate-card{width:min(460px,100%);padding:clamp(24px,5vw,42px);border-radius:26px;box-shadow:0 35px 110px rgba(0,0,0,.7),0 0 65px rgba(var(--a-rgb),.15);animation:appear .5s both}
-.gate-brand{display:flex;align-items:center;gap:12px;font:700 24px "Space Grotesk";margin-bottom:35px}
-.gate-brand small{margin-left:auto;font:700 9px "Space Grotesk";letter-spacing:.16em;color:var(--muted)}
+.gate-brand{display:flex;align-items:center;gap:12px;font:700 24px "DM Sans";margin-bottom:35px}
+.gate-brand small{margin-left:auto;font:700 9px "DM Sans";letter-spacing:.16em;color:var(--muted)}
 .gate-card h1{font-size:clamp(44px,10vw,62px);margin:13px 0}
 .gate-copy{color:var(--muted);line-height:1.75;font-size:13px;margin-bottom:24px}.gate-help{margin-top:18px}
-.gate-foot{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;color:var(--muted);font:700 9px "Space Grotesk";letter-spacing:.2em}
+.gate-foot{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;color:var(--muted);font:700 9px "DM Sans";letter-spacing:.2em}
+/* Dual sign-in: same card, same palette, only a compact method switch is added. */
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(var(--field),.55);margin-bottom:14px}
+.auth-tab{border:0;background:transparent;color:var(--muted);padding:9px 10px;border-radius:9px;font:800 12px "DM Sans";white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
+.auth-tab:hover{color:var(--b)}
+.auth-tab[aria-selected="true"]{background:linear-gradient(120deg,rgba(var(--a-rgb),.22),rgba(var(--b-rgb),.1));color:var(--b);box-shadow:inset 0 0 0 1px var(--line)}
+.auth-tab:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.gate-status{margin:12px 0 0;font-size:12px;line-height:1.55;font-weight:700;border-radius:10px;padding:10px 12px;border:1px solid transparent}
+.gate-status:empty{display:none}
+.gate-status.success{color:var(--b);background:rgba(var(--a-rgb),.12);border-color:rgba(var(--a-rgb),.35)}
+.gate-status.error{color:#fca5a5;background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.28)}
+.magic-sent-copy{margin:0 0 4px;color:var(--text);font-weight:700}
+.magic-links{flex-wrap:wrap;margin-top:12px}
+.magic-links .text-link{font-size:11px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 28px);text-align:center;color:var(--text);background:rgb(var(--field));border:1px solid var(--line);padding:12px 17px;border-radius:11px;font-size:12px;font-weight:700;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;box-shadow:0 14px 42px rgba(0,0,0,.6),0 0 24px rgba(var(--a-rgb),.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .view-enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
@@ -274,7 +286,7 @@ html[data-lite="1"] .nz-float{filter:none;animation:none}
 html[data-lite="1"] .nz-ghost{display:none}
 html[data-lite="1"] .nz-rise{transition:none}
 html[data-lite="1"] .nav-wrap{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(var(--field),.97)}
-html[data-lite="1"] .stat,html[data-lite="1"] .feature,html[data-lite="1"] .tier,html[data-lite="1"] .premium,html[data-lite="1"] .modal,html[data-lite="1"] .gate-card,html[data-lite="1"] .theme-studio,html[data-lite="1"] .premium-member-note,html[data-lite="1"] .poster,html[data-lite="1"] .brand-mark,html[data-lite="1"] .btn,html[data-lite="1"] .btn.primary,html[data-lite="1"] .toast,html[data-lite="1"] .fab{box-shadow:none}
+html[data-lite="1"] .stat,html[data-lite="1"] .feature,html[data-lite="1"] .tier,html[data-lite="1"] .modal,html[data-lite="1"] .gate-card,html[data-lite="1"] .theme-studio-member-note,html[data-lite="1"] .poster,html[data-lite="1"] .brand-mark,html[data-lite="1"] .btn,html[data-lite="1"] .btn.primary,html[data-lite="1"] .toast,html[data-lite="1"] .fab{box-shadow:none}
 html[data-lite="1"] .tier:hover,html[data-lite="1"] .feature:hover,html[data-lite="1"] .btn:hover,html[data-lite="1"] .icon-btn:hover:not(:disabled),html[data-lite="1"] .theme-option:hover{transform:none;box-shadow:none}
 html[data-lite="1"] .tier:hover .poster img{transform:none}
 html[data-lite="1"] .theme-option.active{box-shadow:none}
@@ -284,11 +296,10 @@ html[data-lite="1"] .hero-art-caption i,html[data-lite="1"] .member-note-mark{te
 html[data-lite="1"] .modal-backdrop{background:rgba(3,3,7,.9)}
 html[data-lite="1"] .login-gate{background:rgb(var(--field))}
 html[data-lite="1"] .gate-card{animation:none}
-html[data-lite="1"] .premium-member-note{animation:none}
 
 /* ---------- Responsive ---------- */
 @media(max-width:1180px){
- .brand-jp,.nav-actions .login-label,.nav-actions .premium-badge,.logout-button span{display:none}
+ .brand-jp,.nav-actions .login-label,.logout-button span{display:none}
  .invite-button{font-size:0;gap:0}
  .nav-actions .btn.ghost,.nav-actions .logout-button,.nav-actions .invite-button{width:40px;padding:0;height:40px}
  .nav-link{padding:9px 11px;font-size:12px}
@@ -403,9 +414,6 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
  .feature-grid{grid-template-columns:1fr;gap:10px;margin-top:14px}
  .feature{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;padding:15px}
  .feature-icon{grid-row:1/3;margin:0}
- .premium{flex-direction:column;align-items:stretch;gap:18px;padding:22px;margin:30px 0 18px;border-radius:20px}
- .premium h2{font-size:24px}.premium .btn{width:100%;height:46px}
- .premium-member-note{padding:16px;gap:12px}
  .theme-studio{padding:16px;border-radius:20px;margin:16px 0}
  .theme-studio-head{display:block;margin-bottom:14px}.theme-lock{display:inline-block;margin-top:10px}
  .theme-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -455,11 +463,11 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
 .btn:active,.icon-btn:active{transform:scale(.97)}
 
 /* ---------- KIROKU Lab: theme-aware additions from the Original ---------- */
-#createUserModal{z-index:200}
+#resetModal,#newPassModal{z-index:200}
 .gate-register{display:flex;justify-content:center;gap:7px;align-items:center;margin:16px 0 0;color:var(--muted);font-size:12px}.text-link{border:0;background:transparent;color:var(--b);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px}
 .watch-status{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--a-rgb),.1);color:var(--b);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.watch-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status-watching{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#6ee7b7}.status-completed{color:var(--b)}.status-dropped{color:#fca5a5;border-color:rgba(248,113,113,.28)}
-.kx-panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(var(--a-rgb),.1),rgba(var(--field),.7));box-shadow:0 16px 48px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.kx-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}.kx-panel-head h3{font:700 21px "Space Grotesk";margin:3px 0 5px;letter-spacing:-.04em}.kx-panel-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.kx-live-dot{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(52,211,153,.28);background:rgba(52,211,153,.1);color:#6ee7b7;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.1em}.kx-live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.kx-group-watch{margin-top:24px}.kx-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kx-watch-card{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--field),.42)}.kx-watch-poster{width:42px;height:56px;flex:none;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,rgba(var(--a-rgb),.25),rgba(var(--b-rgb),.1));display:grid;place-items:center;color:var(--b);font:700 20px "Space Grotesk"}.kx-watch-poster img{width:100%;height:100%;object-fit:cover}.kx-watch-copy{min-width:0;flex:1}.kx-watch-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.kx-watch-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.kx-watch-empty,.kx-empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}.kx-fav-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}.kx-fav-filter input{accent-color:var(--b)}.kx-friend-meta{margin:-2px 0 14px}.kx-profile-strip{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}.kx-profile-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--b),var(--a));color:var(--ink);font:800 18px "Space Grotesk"}.kx-profile-copy{min-width:0;flex:1}.kx-profile-copy b,.kx-profile-copy small{display:block}.kx-profile-copy b{font-size:14px}.kx-profile-copy small{font-size:10px;color:var(--muted);margin-top:3px}.kx-profile-stat{text-align:center;min-width:46px}.kx-profile-stat b{display:block;font:700 17px "Space Grotesk"}.kx-profile-stat small{font-size:9px;color:var(--muted)}
-.kx-section-title{margin-top:54px}.kx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.kx-tool{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf);color:var(--text);text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}.kx-tool:hover{transform:translateY(-3px);border-color:rgba(var(--b-rgb),.5);box-shadow:0 12px 30px rgba(var(--a-rgb),.12)}.kx-tool>span:nth-child(2){min-width:0;flex:1}.kx-tool b,.kx-tool small{display:block}.kx-tool b{font:700 14px "Space Grotesk"}.kx-tool small{color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}.kx-tool>svg{width:15px;flex:none;color:var(--muted)}.kx-tool-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(var(--a-rgb),.15);color:var(--b)}.kx-tool-icon svg{width:19px}.kx-lab-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px}.kx-topics{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin}.kx-topic{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--field),.45);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap}.kx-topic.active{background:linear-gradient(120deg,var(--b),var(--a));color:var(--ink);border-color:transparent;box-shadow:0 6px 20px rgba(var(--a-rgb),.2)}.kx-tier-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px}.kx-tier-head h4,.kx-trophy-head h4{font:700 16px "Space Grotesk";margin:0}.kx-tier-head span,.kx-trophy-head span{font-size:10px;color:var(--muted)}.kx-tier-actions{display:flex;gap:4px}.kx-tier-actions .icon-btn{width:31px;height:31px}.kx-tier-board{display:grid;gap:9px}.kx-tier-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:9px;min-width:0}.kx-tier-label{display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(var(--a-rgb),.25),rgba(var(--b-rgb),.1));border:1px solid var(--line);color:var(--b);min-height:98px}.kx-tier-label b{font:800 21px "Space Grotesk"}.kx-tier-label.tier-s{background:linear-gradient(145deg,rgba(var(--b-rgb),.42),rgba(var(--a-rgb),.14));color:var(--b)}.kx-tier-label.tier-a{background:linear-gradient(145deg,rgba(var(--a-rgb),.3),rgba(var(--b-rgb),.08))}.kx-tier-label.tier-b{background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.25))}.kx-tier-label.tier-c{background:rgba(var(--a-rgb),.1)}.kx-tier-label.tier-d{background:rgba(var(--field),.4);color:var(--muted)}.kx-tier-drop{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:8px;min-height:98px;padding:8px;border:1px solid var(--line);border-radius:13px;background:rgba(var(--field),.32);transition:background .18s,border-color .18s}.kx-tier-drop.drag-over{background:rgba(var(--a-rgb),.14);border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}.kx-tier-drop.kx-drop-ready{background:rgba(var(--a-rgb),.1);border-color:rgba(var(--b-rgb),.55)}.kx-tier-empty{align-self:center;margin:auto;color:var(--muted);font-size:10px;opacity:.7}.kx-char{width:70px;min-width:0;padding:0;border:0;background:transparent;color:var(--text);text-align:center;cursor:grab}.kx-char.dragging{opacity:.35}.kx-char-poster{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:auto;overflow:hidden;border-radius:13px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.5));color:var(--b);font:700 24px "Space Grotesk"}.kx-char-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kx-char b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px;font-size:9px}.kx-char small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:8px;margin-top:2px}.kx-board-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.kx-board-foot>span{font-size:10px;color:var(--muted)}.kx-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:4px 0 22px}.kx-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--field),.35)}.kx-stat b{display:block;font:800 25px "Space Grotesk";color:var(--b)}.kx-stat small{font-size:10px;color:var(--muted)}.kx-trophy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.kx-trophies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kx-trophy{min-width:0;padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:13px;background:rgba(var(--field),.3);opacity:.52;filter:grayscale(.7)}.kx-trophy.unlocked{opacity:1;filter:none;background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.4));border-color:rgba(var(--b-rgb),.32)}.kx-trophy-icon{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 7px;border-radius:10px;background:rgba(var(--a-rgb),.15);color:var(--b)}.kx-trophy-icon svg{width:17px}.kx-trophy b{display:block;font-size:10px}.kx-trophy small{display:block;margin-top:4px;font-size:8px;line-height:1.35;color:var(--muted)}.kx-trophy-mark{font-size:28px;color:var(--b);text-shadow:0 0 20px rgba(var(--a-rgb),.5)}.kx-suggestions{display:flex;flex-wrap:wrap;gap:7px}.kx-suggestions button{border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(var(--a-rgb),.08);color:var(--b);font-size:10px;font-weight:700}.kx-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}.kx-delete-topic{justify-self:start;color:#fca5a5}.kx-duel-modal{width:min(720px,100%)}.kx-duel-box{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}.kx-duel-card{min-width:0;padding:0 0 13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(var(--field),.55);color:var(--text);text-align:left;transition:opacity .25s,transform .25s}.kx-duel-card:hover{border-color:var(--b);transform:translateY(-2px)}.kx-duel-card.winner{border-color:#6ee7b7;box-shadow:0 0 24px rgba(52,211,153,.15)}.kx-duel-card.loser{opacity:.25}.kx-duel-poster{display:grid;place-items:center;aspect-ratio:3/4;background:linear-gradient(135deg,rgba(var(--a-rgb),.2),rgba(var(--field),.6));color:var(--b);font:800 44px "Space Grotesk"}.kx-duel-poster img{width:100%;height:100%;object-fit:cover}.kx-duel-card strong{display:block;padding:10px 12px 0;font:700 14px "Space Grotesk"}.kx-vs{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--a));color:var(--ink);font:900 12px "Space Grotesk";box-shadow:0 0 24px rgba(var(--a-rgb),.4)}.kx-duel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.kx-roll-result{min-height:210px;display:grid;align-items:center;padding:10px 0}.kx-roll-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:17px;align-items:center}.kx-roll-poster{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,rgba(var(--a-rgb),.22),rgba(var(--field),.6));color:var(--b);font:800 38px "Space Grotesk"}.kx-roll-poster img{width:100%;height:100%;object-fit:cover}.kx-roll-card h3{font:700 23px "Space Grotesk";margin:5px 0}.kx-roll-card p{color:var(--muted);font-size:12px;line-height:1.5}.kx-roll-card small{color:var(--b);font-size:10px}.kx-roll-spin{font:800 clamp(22px,5vw,34px) "Space Grotesk";text-align:center;padding:35px 8px;animation:appear .2s}.kx-preview-image{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:13px;border:1px solid var(--line);background:var(--base1);margin:0 0 15px}
+.kx-panel{min-width:0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(var(--a-rgb),.1),rgba(var(--field),.7));box-shadow:0 16px 48px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.kx-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}.kx-panel-head h3{font:700 21px "DM Sans";margin:3px 0 5px;letter-spacing:-.04em}.kx-panel-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.kx-live-dot{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(52,211,153,.28);background:rgba(52,211,153,.1);color:#6ee7b7;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.1em}.kx-live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.kx-group-watch{margin-top:24px}.kx-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kx-watch-card{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--field),.42)}.kx-watch-poster{width:42px;height:56px;flex:none;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,rgba(var(--a-rgb),.25),rgba(var(--b-rgb),.1));display:grid;place-items:center;color:var(--b);font:700 20px "DM Sans"}.kx-watch-poster img{width:100%;height:100%;object-fit:cover}.kx-watch-copy{min-width:0;flex:1}.kx-watch-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.kx-watch-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.kx-watch-empty,.kx-empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}.kx-fav-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}.kx-fav-filter input{accent-color:var(--b)}.kx-friend-meta{margin:-2px 0 14px}.kx-profile-strip{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}.kx-profile-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--b),var(--a));color:var(--ink);font:800 18px "DM Sans"}.kx-profile-copy{min-width:0;flex:1}.kx-profile-copy b,.kx-profile-copy small{display:block}.kx-profile-copy b{font-size:14px}.kx-profile-copy small{font-size:10px;color:var(--muted);margin-top:3px}.kx-profile-stat{text-align:center;min-width:46px}.kx-profile-stat b{display:block;font:700 17px "DM Sans"}.kx-profile-stat small{font-size:9px;color:var(--muted)}
+.kx-section-title{margin-top:54px}.kx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.kx-tool{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf);color:var(--text);text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}.kx-tool:hover{transform:translateY(-3px);border-color:rgba(var(--b-rgb),.5);box-shadow:0 12px 30px rgba(var(--a-rgb),.12)}.kx-tool>span:nth-child(2){min-width:0;flex:1}.kx-tool b,.kx-tool small{display:block}.kx-tool b{font:700 14px "DM Sans"}.kx-tool small{color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}.kx-tool>svg{width:15px;flex:none;color:var(--muted)}.kx-tool-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(var(--a-rgb),.15);color:var(--b)}.kx-tool-icon svg{width:19px}.kx-lab-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px}.kx-topics{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin}.kx-topic{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--field),.45);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap}.kx-topic.active{background:linear-gradient(120deg,var(--b),var(--a));color:var(--ink);border-color:transparent;box-shadow:0 6px 20px rgba(var(--a-rgb),.2)}.kx-tier-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px}.kx-tier-head h4,.kx-trophy-head h4{font:700 16px "DM Sans";margin:0}.kx-tier-head span,.kx-trophy-head span{font-size:10px;color:var(--muted)}.kx-tier-actions{display:flex;gap:4px}.kx-tier-actions .icon-btn{width:31px;height:31px}.kx-tier-board{display:grid;gap:9px}.kx-tier-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:9px;min-width:0}.kx-tier-label{display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(var(--a-rgb),.25),rgba(var(--b-rgb),.1));border:1px solid var(--line);color:var(--b);min-height:98px}.kx-tier-label b{font:800 21px "DM Sans"}.kx-tier-label.tier-s{background:linear-gradient(145deg,rgba(var(--b-rgb),.42),rgba(var(--a-rgb),.14));color:var(--b)}.kx-tier-label.tier-a{background:linear-gradient(145deg,rgba(var(--a-rgb),.3),rgba(var(--b-rgb),.08))}.kx-tier-label.tier-b{background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.25))}.kx-tier-label.tier-c{background:rgba(var(--a-rgb),.1)}.kx-tier-label.tier-d{background:rgba(var(--field),.4);color:var(--muted)}.kx-tier-drop{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:8px;min-height:98px;padding:8px;border:1px solid var(--line);border-radius:13px;background:rgba(var(--field),.32);transition:background .18s,border-color .18s}.kx-tier-drop.drag-over{background:rgba(var(--a-rgb),.14);border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}.kx-tier-drop.kx-drop-ready{background:rgba(var(--a-rgb),.1);border-color:rgba(var(--b-rgb),.55)}.kx-tier-empty{align-self:center;margin:auto;color:var(--muted);font-size:10px;opacity:.7}.kx-char{width:70px;min-width:0;padding:0;border:0;background:transparent;color:var(--text);text-align:center;cursor:grab}.kx-char.dragging{opacity:.35}.kx-char-poster{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:auto;overflow:hidden;border-radius:13px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.5));color:var(--b);font:700 24px "DM Sans"}.kx-char-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kx-char b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px;font-size:9px}.kx-char small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:8px;margin-top:2px}.kx-board-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.kx-board-foot>span{font-size:10px;color:var(--muted)}.kx-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:4px 0 22px}.kx-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--field),.35)}.kx-stat b{display:block;font:800 25px "DM Sans";color:var(--b)}.kx-stat small{font-size:10px;color:var(--muted)}.kx-trophy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.kx-trophies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kx-trophy{min-width:0;padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:13px;background:rgba(var(--field),.3);opacity:.52;filter:grayscale(.7)}.kx-trophy.unlocked{opacity:1;filter:none;background:linear-gradient(145deg,rgba(var(--a-rgb),.2),rgba(var(--field),.4));border-color:rgba(var(--b-rgb),.32)}.kx-trophy-icon{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 7px;border-radius:10px;background:rgba(var(--a-rgb),.15);color:var(--b)}.kx-trophy-icon svg{width:17px}.kx-trophy b{display:block;font-size:10px}.kx-trophy small{display:block;margin-top:4px;font-size:8px;line-height:1.35;color:var(--muted)}.kx-trophy-mark{font-size:28px;color:var(--b);text-shadow:0 0 20px rgba(var(--a-rgb),.5)}.kx-suggestions{display:flex;flex-wrap:wrap;gap:7px}.kx-suggestions button{border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(var(--a-rgb),.08);color:var(--b);font-size:10px;font-weight:700}.kx-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}.kx-delete-topic{justify-self:start;color:#fca5a5}.kx-duel-modal{width:min(720px,100%)}.kx-duel-box{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}.kx-duel-card{min-width:0;padding:0 0 13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(var(--field),.55);color:var(--text);text-align:left;transition:opacity .25s,transform .25s}.kx-duel-card:hover{border-color:var(--b);transform:translateY(-2px)}.kx-duel-card.winner{border-color:#6ee7b7;box-shadow:0 0 24px rgba(52,211,153,.15)}.kx-duel-card.loser{opacity:.25}.kx-duel-poster{display:grid;place-items:center;aspect-ratio:3/4;background:linear-gradient(135deg,rgba(var(--a-rgb),.2),rgba(var(--field),.6));color:var(--b);font:800 44px "DM Sans"}.kx-duel-poster img{width:100%;height:100%;object-fit:cover}.kx-duel-card strong{display:block;padding:10px 12px 0;font:700 14px "DM Sans"}.kx-vs{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--a));color:var(--ink);font:900 12px "DM Sans";box-shadow:0 0 24px rgba(var(--a-rgb),.4)}.kx-duel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.kx-roll-result{min-height:210px;display:grid;align-items:center;padding:10px 0}.kx-roll-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:17px;align-items:center}.kx-roll-poster{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,rgba(var(--a-rgb),.22),rgba(var(--field),.6));color:var(--b);font:800 38px "DM Sans"}.kx-roll-poster img{width:100%;height:100%;object-fit:cover}.kx-roll-card h3{font:700 23px "DM Sans";margin:5px 0}.kx-roll-card p{color:var(--muted);font-size:12px;line-height:1.5}.kx-roll-card small{color:var(--b);font-size:10px}.kx-roll-spin{font:800 clamp(22px,5vw,34px) "DM Sans";text-align:center;padding:35px 8px;animation:appear .2s}.kx-preview-image{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:13px;border:1px solid var(--line);background:var(--base1);margin:0 0 15px}
 @media(max-width:860px){.kx-tool-grid{grid-template-columns:1fr}.kx-lab-grid{grid-template-columns:1fr}.kx-watch-grid{grid-template-columns:1fr}.kx-panel{padding:17px}.kx-trophies{grid-template-columns:repeat(3,minmax(0,1fr))}.kx-profile-strip{flex-wrap:wrap}.kx-profile-copy{min-width:calc(100% - 65px)}.kx-profile-stat{flex:1}.kx-section-title{margin-top:40px}}
 @media(max-width:520px){.kx-tier-row{grid-template-columns:42px minmax(0,1fr);gap:6px}.kx-tier-label{min-height:84px}.kx-tier-drop{min-height:84px;padding:6px;gap:6px}.kx-char{width:58px}.kx-char-poster{width:56px;height:56px}.kx-char b{font-size:8px}.kx-board-foot{align-items:flex-start;flex-direction:column}.kx-trophies{grid-template-columns:repeat(3,minmax(0,1fr))}.kx-trophy{padding:9px 5px}.kx-tool{padding:13px}.kx-roll-card{grid-template-columns:90px minmax(0,1fr)}.kx-fav-filter{font-size:10px}}
 
@@ -475,7 +483,7 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
 .share-row .lite-copy span{font-size:12px;line-height:1.5;color:var(--muted)}
 .kx-community-toolbar{margin-top:14px}
 .kx-community-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:14px;align-items:start}
-.kx-mini-title{margin:0 0 9px;font:700 12px "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kx-mini-title{margin:0 0 9px;font:700 12px "DM Sans";letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .kx-public-board .kx-char{cursor:default}
 .kx-public-board .kx-tier-drop{min-height:58px}
 .kx-public-board .kx-tier-empty{opacity:.45}
@@ -511,9 +519,44 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
 @media(hover:none){
  .kx-char.picked{outline:2px solid var(--b);outline-offset:2px}
 }
+
+/* ===== Minimal / Material-style override ===== */
+:root{--surf:var(--base2);--line:rgba(255,255,255,.10);--shadow:none}
+.aurora,.blob,.hero-art,.theme-lock,.brand-jp,.logout-button,.spark,.orbit{display:none!important}
+html,body{background:var(--base1)}
+.hero{grid-template-columns:1fr!important;padding-top:28px}
+.gradient{background:none!important;-webkit-text-fill-color:var(--a)!important;color:var(--a)!important}
+.nav-wrap{background:var(--base1)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid var(--line);box-shadow:none!important}
+.brand-mark{background:var(--a)!important;box-shadow:none!important;border-radius:10px}
+.nav-links:before{background:rgba(var(--a-rgb),.16)!important;border-radius:999px!important;box-shadow:none!important}
+.stat,.feature,.tier,.modal,.gate-card,.theme-studio,.kx-panel,.pf-card,.kx-tool{background:var(--base2)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:16px!important;backdrop-filter:none!important}
+.modal{box-shadow:0 8px 32px rgba(0,0,0,.5)!important}
+.btn{background:transparent!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:none!important;transform:none!important}
+.btn:hover{background:rgba(var(--a-rgb),.12)!important}
+.btn.primary{background:var(--a)!important;color:var(--ink)!important;border:0!important;box-shadow:0 1px 3px rgba(0,0,0,.4)!important}
+.btn.primary:hover{filter:brightness(1.1);box-shadow:0 2px 8px rgba(0,0,0,.5)!important}
+.icon-btn:hover:not(:disabled){transform:none!important}
+.field{background:var(--base1)!important;border-radius:12px!important;box-shadow:none}
+.field:focus{border-color:var(--a)!important;box-shadow:0 0 0 1px var(--a)!important}
+.eyebrow{letter-spacing:.08em}
+h1,h2,h3{letter-spacing:-.02em!important}
+.pf-card{display:flex;gap:28px;padding:24px;margin-bottom:16px;align-items:flex-start}
+.pf-avatar-wrap{position:relative;flex-shrink:0}
+.pf-avatar,.nav-avatar,.kx-profile-avatar{display:grid;place-items:center;overflow:hidden;border-radius:50%;background:rgba(var(--a-rgb),.22);color:var(--b);font-weight:700}
+.pf-avatar{width:112px;height:112px;font-size:44px}
+.nav-avatar{width:28px;height:28px;font-size:13px;flex-shrink:0}
+.pf-avatar img,.nav-avatar img,.kx-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;background:var(--a)!important;color:var(--ink)!important;border-radius:50%!important;width:36px;height:36px}
+.pf-form{flex:1;display:grid;gap:14px;min-width:0}
+.pf-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.pf-bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06)}
+.pf-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 24px}
+.pf-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+@media(max-width:640px){.pf-card{flex-direction:column;align-items:center}.pf-form{width:100%}}
 </style>
 </head>
-<body class="locked">
+<body class="locked auth-checking">
 
 <div class="aurora" aria-hidden="true"><div class="aurora-inner" id="auroraInner"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div></div>
 
@@ -521,30 +564,52 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
 <div class="login-gate" id="loginGate">
  <div class="gate-card">
   <div class="gate-brand"><span class="brand-mark"><i data-lucide="book-open"></i></span><span>KIROKU<span class="brand-dot">.</span></span><small>記録 · YOUR ANIME ARCHIVE</small></div>
-  <div class="eyebrow">Members only · Premium access</div>
+  <div class="eyebrow">Members only</div>
   <h1>Welcome <span class="gradient">back.</span></h1>
-  <p class="gate-copy">Sign in with your email to enter your archive. Everything is synced securely across your devices.</p>
-  <form class="form-grid" id="loginForm">
+  <p class="gate-copy" id="gateCopy">Sign in with your email to enter your archive. Everything is synced securely across your devices.</p>
+  <div class="auth-switch" role="tablist" aria-label="Sign-in method">
+   <button class="auth-tab" id="tabPassword" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Password</button>
+   <button class="auth-tab" id="tabMagic" type="button" role="tab" aria-selected="false" aria-controls="magicPane">Magic link</button>
+  </div>
+  <form class="form-grid" id="loginForm" role="tabpanel" aria-labelledby="tabPassword">
    <label class="form-label">Email<input class="field" id="gateEmail" type="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email"></label>
    <label class="form-label">Password<input class="field" id="gatePassword" type="password" autocomplete="current-password" required placeholder="Your password" aria-label="Password"></label>
    <button class="btn primary" type="submit" id="loginButton"><i data-lucide="log-in"></i> Enter KIROKU</button>
   </form>
-  <div class="gate-register"><span>New to the group?</span> <button class="text-link" type="button" id="openRegister">Create an account</button></div>
-  <p class="form-help gate-help">Email + password.</p>
+  <div id="magicPane" role="tabpanel" aria-labelledby="tabMagic" class="hidden">
+   <form class="form-grid" id="magicForm" novalidate>
+    <label class="form-label">Email<input class="field" id="magicEmail" type="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email for a magic link"></label>
+    <button class="btn primary" type="submit" id="magicButton"><i data-lucide="mail"></i> Send login link</button>
+   </form>
+   <div id="magicSent" class="hidden">
+    <p class="gate-copy magic-sent-copy" id="magicSentTitle">Check your email for your login link!</p>
+    <p class="form-help" id="magicSentTo"></p>
+    <form class="form-grid" id="magicCodeForm" novalidate>
+     <label class="form-label">Login code <span class="form-help">Paste the 6-digit code from the email if it contains one.</span><input class="field" id="magicCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" aria-label="6-digit login code"></label>
+     <button class="btn" type="submit" id="magicVerify"><i data-lucide="key-round"></i> Verify code</button>
+    </form>
+    <div class="gate-register magic-links"><button class="text-link" type="button" id="magicResend">Resend email</button><span>·</span><button class="text-link" type="button" id="magicBack">Use another email</button></div>
+   </div>
+  </div>
+  <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
+  <div class="gate-register"><button class="text-link" type="button" id="openReset">Forgot password?</button></div>
+  <p class="form-help gate-help">Accounts are created by the owner. Sign in with email + password or a one-time email link.</p>
   <div class="gate-foot">和 · KEEP YOUR PEAKLIST CLOSE</div>
  </div>
 </div>
 
 <!-- MODALS -->
-<div class="modal-backdrop" id="createUserModal" role="dialog" aria-modal="true" aria-labelledby="createUserTitle"><div class="modal">
- <div class="modal-head"><h2 id="createUserTitle">Create your KIROKU account</h2><button class="close" data-close="createUserModal" aria-label="Close"><i data-lucide="x"></i></button></div>
- <form class="form-grid" id="createUserForm">
-  <label class="form-label">Public username<input class="field" id="newUsername" required minlength="3" maxlength="28" autocomplete="username" placeholder="Choose a username"></label>
-  <label class="form-label">Email<input class="field" id="newEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-  <label class="form-label">Password<input class="field" id="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
-  <button class="btn primary" type="submit" id="registerButton"><i data-lucide="user-plus"></i> Join KIROKU</button>
- </form>
- <p class="form-help">Your username is public, your email is not. Password: at least 8 characters. If asked to confirm your email, open the link in your inbox to finish signup.</p>
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true"><div class="modal">
+ <div class="modal-head"><h2>Reset your password</h2><button class="close" data-close="resetModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <form class="form-grid" id="resetForm"><label class="form-label">Email of your KIROKU account<input class="field" id="resetEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+ <button class="btn primary" type="submit" id="resetButton"><i data-lucide="mail"></i> Send reset link</button></form>
+ <p class="form-help">If this email belongs to a KIROKU account, you will get a link to choose a new password. Accounts are created by the owner only.</p>
+</div></div>
+<div class="modal-backdrop" id="newPassModal" role="dialog" aria-modal="true"><div class="modal">
+ <div class="modal-head"><h2>Choose a new password</h2><button class="close" data-close="newPassModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <form class="form-grid" id="newPassForm"><label class="form-label">New password<input class="field" id="newPass1" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+ <label class="form-label">Repeat password<input class="field" id="newPass2" type="password" required minlength="8" autocomplete="new-password"></label>
+ <button class="btn primary" type="submit" id="newPassButton"><i data-lucide="check"></i> Save password</button></form>
 </div></div>
 
 <div class="modal-backdrop" id="welcomeNotice"><div class="modal welcome-modal">
@@ -566,14 +631,6 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
  </form>
 </div></div>
 
-<div class="modal-backdrop" id="premiumModal"><div class="modal">
- <div class="modal-head"><h2>Kiroku Premium ✦</h2><button class="close" data-close="premiumModal" aria-label="Close"><i data-lucide="x"></i></button></div>
- <p style="color:var(--muted);line-height:1.7">All invited accounts currently include the premium badge. For project support, contact @kirokuBYilyabot.</p>
- <div class="premium-list"><div><i data-lucide="circle-check"></i> Exclusive profile themes</div><div><i data-lucide="circle-check"></i> More ranking lists</div><div><i data-lucide="circle-check"></i> Premium supporter badge</div></div>
- <button class="btn primary" data-do="telegram"><i data-lucide="send"></i> Continue to Telegram</button>
- <p class="form-help">No payment is collected on this demo site.</p>
-</div></div>
-
 <!-- NAV -->
 <div class="nav-wrap"><nav class="nav">
  <a class="brand" href="#" data-go="home"><span class="brand-mark"><i data-lucide="book-open"></i></span>KIROKU<span class="brand-dot">.</span><span class="brand-jp">記録</span></a>
@@ -581,7 +638,6 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
   <button class="nav-link active" data-view="home" data-go="home">Explore</button>
   <button class="nav-link" data-view="builder" data-go="builder">My rankings</button>
   <button class="nav-link" data-view="features" data-go="features">Features</button>
-  <button class="nav-link" data-view="premium" data-go="premium">Premium ✦</button>
  </div>
  <div class="nav-actions">
   <button class="btn ghost small" id="userButton" aria-label="Account"><i data-lucide="user-round"></i><span class="login-label">Log in</span></button>
@@ -595,7 +651,7 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
  <button class="tab active" data-view="home" data-go="home"><i data-lucide="compass"></i><span>Explore</span></button>
  <button class="tab" data-view="builder" data-go="builder"><i data-lucide="layers"></i><span>Rankings</span></button>
  <button class="tab" data-view="features" data-go="features"><i data-lucide="sparkles"></i><span>Features</span></button>
- <button class="tab" data-view="premium" data-go="premium"><i data-lucide="crown"></i><span>Premium</span></button>
+ <button class="tab" data-view="profile" data-go="profile"><i data-lucide="user-round"></i><span>Profile</span></button>
 </nav>
 <button class="fab" id="fab" data-do="add" aria-label="Add a gem"><i data-lucide="plus"></i></button>
 
@@ -633,7 +689,6 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
  <div class="toolbar friend-toolbar"><select class="field select" id="friendSelect" aria-label="Choose a friend"><option value="">Loading friends…</option></select><select class="field select" id="friendStatusFilter" aria-label="Filter friend list"><option value="all">All statuses</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="plan_to_watch">Plan to watch</option><option value="on_hold">On hold</option><option value="dropped">Dropped</option></select><label class="kx-fav-filter" for="friendFavoritesOnly"><input type="checkbox" id="friendFavoritesOnly"><span class="kx-fav-box" aria-hidden="true"></span><span>♥ Favourites only</span></label></div>
  <div id="kxFriendMeta" class="kx-friend-meta"></div>
  <div class="tier-list" id="friendArchiveList"><div class="empty">Your friends’ archives will appear here.</div></div>
- <div class="premium"><div><div class="eyebrow">✦ Kiroku premium</div><h2>Make your rankings legendary.</h2><p>Unlock the premium experience: extra customization, more list slots, exclusive themes and a supporter badge. Contact us on Telegram to get access.</p></div><button class="btn primary" data-do="premium"><i data-lucide="crown"></i> Get Premium</button></div>
 </section>
 
 <!-- BUILDER -->
@@ -688,15 +743,24 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
   <div id="communityMeta" class="kx-friend-meta"></div>
   <div class="kx-community-grid"><div><h4 class="kx-mini-title">Character tierlist</h4><div id="communityBoard" class="kx-tier-board kx-public-board"><div class="empty">Pick a member to see their board.</div></div></div><div><h4 class="kx-mini-title">Achievements</h4><div id="communityTrophies" class="kx-trophies"><div class="empty">Pick a member to see their trophies.</div></div></div></div>
  </section>
- <div class="premium"><div><div class="eyebrow">✦ Support the project</div><h2>Want the premium badge?</h2><p>Premium access is currently handled manually. Message the project owner on Telegram for details.</p></div><button class="btn primary" data-do="premium"><i data-lucide="send"></i> Telegram</button></div>
 </section>
 
-<!-- PREMIUM -->
-<section id="view-premium" class="view hidden">
- <div class="section-title"><div><div class="eyebrow">Kiroku plus ✦</div><h2>Go beyond the ranking.</h2><p>Support development and unlock extra ways to show off your taste.</p></div></div>
- <div class="premium-member-note hidden" id="premiumMemberNote"><span class="member-note-mark">✦</span><div><strong>You're already a Premium member.</strong><p>Enjoy your perks, keep creating, and make every list a little masterpiece.</p></div></div>
+<!-- PROFILE -->
+<section id="view-profile" class="view hidden">
+ <div class="section-title"><div><div class="eyebrow">Account</div><h2>My profile</h2><p>Your name, photo and settings.</p></div></div>
+ <div class="pf-card">
+  <div class="pf-avatar-wrap"><div class="pf-avatar" id="pfAvatar"></div><button class="icon-btn pf-cam" id="pfPick" type="button" aria-label="Change photo"><i data-lucide="camera"></i></button><input type="file" id="pfFile" accept="image/*" class="hidden"></div>
+  <form id="pfForm" class="pf-form">
+   <label class="form-label">Display name<input class="field" id="pfName" maxlength="30" required></label>
+   <label class="form-label">Username<input class="field" id="pfUser" disabled></label>
+   <label class="form-label">Bio<textarea class="field" id="pfBio" rows="2" maxlength="160" placeholder="Favourite genre, current obsession…"></textarea></label>
+   <div class="pf-actions"><button class="btn primary" type="submit">Save profile</button><button class="btn" type="button" id="pfRemove">Remove photo</button><button class="btn" type="button" data-do="logout"><i data-lucide="log-out"></i> Log out</button></div>
+  </form>
+ </div>
+ <div class="pf-stats" id="pfStats"></div>
+ <div class="pf-bar" id="pfBar"></div><div class="pf-legend" id="pfLegend"></div>
  <div class="theme-studio" id="themeStudio">
-  <div class="theme-studio-head"><div><div class="eyebrow">Personalize KIROKU</div><h3>Choose your atmosphere</h3><p>Switch themes any time. Your choice is saved on this browser, per account.</p></div><span class="theme-lock">✦ PREMIUM THEMES</span></div>
+  <div class="theme-studio-head"><div><div class="eyebrow">Personalize KIROKU</div><h3>Choose your atmosphere</h3><p>Switch themes any time. Your choice is saved on this browser, per account.</p></div></div>
   <div class="theme-options">
    <button class="theme-option" type="button" data-theme-pick="midnight"><span class="theme-swatch sw-midnight"></span><strong>Midnight</strong><small>Black · Silver · Default</small></button>
    <button class="theme-option" type="button" data-theme-pick="sakura"><span class="theme-swatch sw-sakura"></span><strong>Sakura Night</strong><small>Purple · Pink</small></button>
@@ -718,13 +782,6 @@ select.field,.select{appearance:none;-webkit-appearance:none;-moz-appearance:non
   </div>
   <p class="theme-status" id="shareStatus" aria-live="polite">Sharing settings are synced with your account.</p>
  </section>
- <div class="feature-grid">
-  <div class="feature"><div class="feature-icon"><i data-lucide="palette"></i></div><h3>Exclusive themes</h3><p>More colour palettes and profile styling.</p></div>
-  <div class="feature"><div class="feature-icon"><i data-lucide="list-plus"></i></div><h3>More list slots</h3><p>Keep separate rankings for genres, seasons or all-time favourites.</p></div>
-  <div class="feature"><div class="feature-icon"><i data-lucide="badge-check"></i></div><h3>Premium profile badge</h3><p>Show support for the project with a special supporter mark.</p></div>
- </div>
- <div class="premium" style="margin-top:25px"><div><div class="eyebrow">Manual activation</div><h2>Get Kiroku Premium</h2><p>Tap below to contact us on Telegram. We'll share the current price and activation details there.</p></div><button class="btn primary" data-do="telegram"><i data-lucide="send"></i> Contact on Telegram</button></div>
- <div class="support-links"><a href="https://t.me/kirokuBYilyabot" target="_blank" rel="noopener">Project support · @kirokuBYilyabot</a><a href="https://t.me/naeci_NZ" target="_blank" rel="noopener">Report bugs · @naeci_NZ</a></div>
 </section>
 
 <footer><span>© 2026 KIROKU · アニメの記録</span><span class="footer-right"><a href="https://t.me/kirokuBYilyabot" target="_blank" rel="noopener">Support</a><a href="https://t.me/naeci_NZ" target="_blank" rel="noopener">Report a bug</a><span>Made by Ilya · 和の記録 ✦ <button class="easter-egg" data-do="easter" title="A tiny secret" aria-label="A tiny secret">?</button></span></span></footer>
@@ -806,10 +863,22 @@ function showToast(msg){
 /* ---------------- Supabase account + shared data ---------------- */
 const SUPABASE_URL = "https://qslpbgegrqdvolwiuuaf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UGmqV_qDl6cagFuRrniuJA_R3sttKJh";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+// Captured before Supabase consumes the magic-link hash/query, so the boot code
+// still knows that this page load came back from an email link.
+const AUTH_INITIAL_HASH = window.location.hash;
+const AUTH_INITIAL_SEARCH = window.location.search;
+// Email links must come back to this exact origin (trailing slash matches a "https://your-app.vercel.app/**"
+// entry in Supabase -> Authentication -> URL Configuration). Not usable from file://, so it is omitted there.
+let recoveryPending = /(^|[?&])recovery=1/.test(window.location.search);
+const AUTH_REDIRECT_TO = /^https?:$/.test(window.location.protocol) ? window.location.origin + "/" : undefined;
+const AUTH_HAD_IMPLICIT_TOKENS = /(^|[#&])(access_token|refresh_token)=/.test(AUTH_INITIAL_HASH);
+const AUTH_HAD_LINK_PARAMS = AUTH_HAD_IMPLICIT_TOKENS || /(^|[?&])(token_hash|code|error|error_code)=/.test(AUTH_INITIAL_SEARCH);
+// PKCE flow: the email link returns "?code=..." and the page exchanges it itself (completeEmailLinkFromUrl).
+// detectSessionInUrl is off so the library and our handler never both try to consume the same one-time code.
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{flowType:"pkce", detectSessionInUrl:false, persistSession:true, autoRefreshToken:true}});
 const SHARE_KEYS = ["share_anime","share_tiers","share_trophies"];
 const DEFAULT_SHARING = {share_anime:true, share_tiers:true, share_trophies:true};
-const state = {user:null, anime:[], search:"", sort:"rank", view:"home", friendLists:[], community:[], pendingSave:Promise.resolve(), savingCount:0, realtime:null, authBooted:false};
+const state = {user:null, anime:[], search:"", sort:"rank", view:"home", friendLists:[], community:[], pendingSave:Promise.resolve(), savingCount:0, realtime:null};
 const profileDecoration = username => SEEDS.find(x => x.username.toLowerCase() === String(username||"").toLowerCase()) || {};
 const uuid = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
 function mapDbAnime(row){
@@ -818,9 +887,9 @@ function mapDbAnime(row){
 function profileToUser(profile){
  const deco=profileDecoration(profile.username);
  const sharing={};SHARE_KEYS.forEach(k=>sharing[k]=profile[k]!==false);
- return {id:profile.id, username:profile.username, display_name:profile.display_name||profile.username, role:profile.role||"member", premium:profile.premium!==false, icon:deco.icon||"user-round", suffix:deco.suffix||"", sharing};
+ return {id:profile.id, username:profile.username, display_name:profile.display_name||profile.username, role:profile.role||"member", avatar_url:profile.avatar_url||"", bio:profile.bio||"", icon:deco.icon||"user-round", suffix:deco.suffix||"", sharing};
 }
-const PROFILE_FIELDS = "id,username,display_name,role,premium,share_anime,share_tiers,share_trophies";
+const PROFILE_FIELDS = "id,username,display_name,role,avatar_url,bio,share_anime,share_tiers,share_trophies";
 async function fetchProfile(userId, authUser){
  let {data:profile,error}=await db.from("profiles").select(PROFILE_FIELDS).eq("id",userId).maybeSingle();
  if(error) throw error;
@@ -828,7 +897,16 @@ async function fetchProfile(userId, authUser){
   // A signup can succeed before the profile trigger runs. Create the row from the auth user as a fallback.
   const meta=(authUser&&authUser.user_metadata)||{};
   const fallback=String(meta.username||meta.display_name||((authUser&&authUser.email)||"member").split("@")[0]).toLowerCase().replace(/[^a-z0-9_]/g,"_").slice(0,28)||"member";
-  const inserted=await db.from("profiles").insert({id:userId, username:fallback, display_name:meta.display_name||fallback, role:"member", premium:true}).select(PROFILE_FIELDS).single();
+  const create=name=>db.from("profiles").insert({id:userId, username:name, display_name:meta.display_name||name}).select(PROFILE_FIELDS).single();
+  let inserted=await create(fallback);
+  if(inserted.error&&inserted.error.code==="23505"){
+   // Either the profile trigger won the race, or the username is taken (common for magic-link signups
+   // that derive a name from the email). Re-read first; otherwise retry with a unique suffix.
+   const again=await db.from("profiles").select(PROFILE_FIELDS).eq("id",userId).maybeSingle();
+   if(again.error) throw again.error;
+   if(again.data) inserted=again;
+   else inserted=await create(fallback.slice(0,21)+"_"+String(userId).replace(/-/g,"").slice(0,6));
+  }
   if(inserted.error) throw inserted.error;
   profile=inserted.data;
  }
@@ -906,7 +984,7 @@ async function refreshFriendLists(){
  state.friendLists=people.map(p=>({user:profileToUser(p),anime:rows.filter(r=>r.user_id===p.id).map(mapDbAnime),lab:labs[p.id]||null}));
  if(select){
   const previous=select.value, withAnime=state.friendLists.filter(f=>f.user.sharing.share_anime);
-  select.innerHTML=withAnime.length?withAnime.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}${f.user.premium?" · ✦ PREMIUM":""}</option>`).join(""):`<option value="">No shared anime lists yet</option>`;
+  select.innerHTML=withAnime.length?withAnime.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}</option>`).join(""):`<option value="">No shared anime lists yet</option>`;
   if(withAnime.some(f=>f.user.id===previous))select.value=previous;
  }
  renderFriendArchive();
@@ -953,7 +1031,7 @@ function renderFriendArchive(){
  if(status!=="all")items=items.filter(a=>(a.status||"plan_to_watch")===status);
  if(favOnly)items=items.filter(a=>a.favorite);
  const favCount=chosen.anime.filter(a=>a.favorite).length, watching=chosen.anime.filter(a=>a.status==="watching").length;
- if(meta)meta.innerHTML=`<div class="kx-profile-strip"><span class="kx-profile-avatar">${esc((chosen.user.display_name||chosen.user.username).slice(0,1).toUpperCase())}</span><div class="kx-profile-copy"><b>${esc(chosen.user.display_name||chosen.user.username)}</b><small>@${esc(chosen.user.username)} · ${chosen.user.premium?"✦ PREMIUM":"MEMBER"}</small></div><span class="kx-profile-stat"><b>${chosen.anime.length}</b><small>Anime</small></span><span class="kx-profile-stat"><b>${favCount}</b><small>Favourites</small></span><span class="kx-profile-stat"><b>${watching}</b><small>Watching</small></span></div>`;
+ if(meta)meta.innerHTML=`<div class="kx-profile-strip"><span class="kx-profile-avatar">${avatarInner(chosen.user)}</span><div class="kx-profile-copy"><b>${esc(chosen.user.display_name||chosen.user.username)}</b><small>@${esc(chosen.user.username)} · ${chosen.user.bio?esc(chosen.user.bio.slice(0,60)):"Member"}</small></div><span class="kx-profile-stat"><b>${chosen.anime.length}</b><small>Anime</small></span><span class="kx-profile-stat"><b>${favCount}</b><small>Favourites</small></span><span class="kx-profile-stat"><b>${watching}</b><small>Watching</small></span></div>`;
  const localEntries=items.map((item,i)=>({item,rank:i+1}));   // friend lists use their own filters, not your search/sort
  target.innerHTML=localEntries.length?localEntries.map(e=>cardHTML(e,{readOnly:true,canMove:false,total:items.length,owned:new Set(state.anime.map(a=>String(a.title).toLowerCase()))})).join(''):`<div class="empty">No anime match these filters.</div>`;
  items.forEach(item=>{if(cleanImg(item.image))return;const poster=target.querySelector(`.poster[data-id="${CSS.escape(item.id)}"]`);if(poster)attachPoster(poster,item);});
@@ -986,20 +1064,40 @@ async function startRealtime(){
   })
   .subscribe();
 }
+let welcomeShownFor="";
 function handleSignedOut(message){
  state.user=null;state.anime=[];state.friendLists=[];state.community=[];
+ welcomeShownFor="";
  if(state.realtime){db.removeChannel(state.realtime);state.realtime=null;}
  if(typeof kxResetExtraData==="function")kxResetExtraData();
- document.body.classList.add("locked");$("loginGate").style.display="grid";
- const email=$("gateEmail");if(email)email.value="";
- const pass=$("gatePassword");if(pass)pass.value="";
+ document.body.classList.add("locked");
+ const gate=$("loginGate");if(gate)gate.style.display="grid";
+ resetLoginGate();
  closeAllModals();showView("home",true);updateUserButton();loadTheme();syncSharingUI();
  if(message)showToast(message);
 }
-let authLoading=false;
+// Every auth transition goes through one serial queue. This prevents a manual
+// sign-in and an onAuthStateChange callback from loading the same account twice,
+// and stops two different sessions from racing each other.
+let authQueue=Promise.resolve();
+function enqueueAuth(work){
+ authQueue=authQueue.then(work).catch(error=>{
+  console.error("KIROKU auth queue:",error);
+  showToast("Could not finish signing in. Please try again.");
+ });
+ return authQueue;
+}
+function syncSession(session,welcome){
+ return enqueueAuth(async()=>{
+  if(!session){handleSignedOut();return;}
+  if(state.user&&state.user.id===session.user.id){
+   if(welcome&&welcomeShownFor!==session.user.id){welcomeShownFor=session.user.id;showWelcome(state.user);}
+   return;
+  }
+  await loadAccount(session,welcome);
+ });
+}
 async function loadAccount(session, welcome){
- if(authLoading)return;
- authLoading=true;
  try{
   if(!session){const {data}=await db.auth.getSession();session=data.session;}
   if(!session){handleSignedOut();return;}
@@ -1011,36 +1109,45 @@ async function loadAccount(session, welcome){
   await Promise.allSettled([refreshFriendLists(),startRealtime()]);
   if(typeof kxLoadExtraData==="function")await kxLoadExtraData();
   kxRenderAll();syncSharingUI();renderCommunityBoard();
-  if(welcome)showWelcome(state.user);
+  if(welcome){welcomeShownFor=state.user.id;showWelcome(state.user);}
+  maybeShowRecovery();
  }catch(error){
   console.error("KIROKU account load:",error);
   handleSignedOut("Could not connect to KIROKU cloud. Check your connection and try again.");
- }finally{authLoading=false;}
+ }
 }
 function updateUserButton(){
  const btn=$("userButton"),out=$("logoutButton"),u=state.user;
  if(u){
-  btn.innerHTML=`<i data-lucide="${esc(u.icon||"user-round")}" class="${u.role==="admin"?"user-dev-icon":""}"></i><span class="login-label">${esc(u.username)}${esc(u.suffix||"")}</span><span class="premium-badge">${u.premium?"✦ PREMIUM":"MEMBER"}</span>`;
+  btn.innerHTML=`<span class="nav-avatar">${avatarInner(u)}</span><span class="login-label">${esc(u.display_name||u.username)}</span>`;
   out.style.display="inline-flex";
  }else{btn.innerHTML='<i data-lucide="user-round"></i><span class="login-label">Log in</span>';out.style.display="none";}
  icons();
 }
 function showWelcome(user){
  let title="Welcome back, "+user.username+"!",symbol="✦";
- let message="Your personal KIROKU archive is ready. Your list is synced with the group, and your Premium badge is active.";
+ let message="Your personal KIROKU archive is ready. Your list is synced with the group,.";
  if(user.role==="admin"){title="Developer access granted.";message="Welcome, Ilya. Developer mode is active: the homepage showcase is editable through your account. The code icon marks your account.";symbol="</>";}
  if(user.username.toLowerCase()==="asad_fem"){title="🌸 Welcome to KIROKU, asad_fem!";message="Your special sakura profile is active. Your personal gems list starts completely empty.";symbol="🌸";}
  $("welcomeTitle").textContent=title;$("welcomeMessage").textContent=message;$("welcomeSymbol").textContent=symbol;openModal("welcomeNotice");
 }
 async function logout(){
  try{await db.auth.signOut();}catch(error){console.warn("Sign out:",error);}
- handleSignedOut("Signed out safely.");
+ await enqueueAuth(async()=>handleSignedOut("Signed out safely."));
 }
-// Keeps tab/session changes in sync: a login or logout anywhere is reflected everywhere.
+// One listener for the whole page. INITIAL_SESSION covers a slow getSession()
+// during boot; the queue de-duplicates it with boot's own session check.
 db.auth.onAuthStateChange((event,session)=>{
- if(!state.authBooted)return;
- if(event==="SIGNED_IN"&&session&&(!state.user||state.user.id!==session.user.id))loadAccount(session,true);
- else if(event==="SIGNED_OUT"&&state.user)handleSignedOut("Your session ended.");
+ if(event==="PASSWORD_RECOVERY"){recoveryPending=true;if(session)syncSession(session,false);return;}
+ if((event==="SIGNED_IN"||event==="INITIAL_SESSION")&&session){
+  // welcome=false on purpose: supabase-js re-emits SIGNED_IN whenever a tab regains focus.
+  // Explicit sign-ins (password, code, email link, sign-up) pass welcome=true themselves.
+  syncSession(session,false);
+  return;
+ }
+ if(event==="SIGNED_OUT"){
+  enqueueAuth(async()=>{if(state.user)handleSignedOut("Your session ended.");});
+ }
 });
 
 /* ---------------- Themes ---------------- */
@@ -1068,13 +1175,9 @@ function applyTheme(theme){
 }
 
 function loadTheme(){
- const premium = !!(state.user && state.user.premium);
- let theme = premium ? rawGet(themeKey()) : rawGet("kiroku_theme_last");
+ let theme = rawGet(themeKey());
  if (!THEMES[theme]) theme = DEFAULT_THEME;
- if (state.user && !premium) theme = DEFAULT_THEME;
  applyTheme(theme);
- // The studio is always visible (Lite mode is for everyone); only the theme choices need Premium.
- $("themeStudio").classList.toggle("locked", !premium);
 }
 
 /* ---------------- Lite mode (performance) ---------------- */
@@ -1098,7 +1201,6 @@ function setLite(on){
 
 function pickTheme(theme){
  if (!THEMES[theme]) return;
- if (!state.user || !state.user.premium) { showToast("Premium membership is required to change themes."); return; }
  applyTheme(theme);
  rawSet(themeKey(), theme); rawSet("kiroku_theme_last", theme);
  showToast(THEMES[theme].name + " theme applied.");
@@ -1420,7 +1522,7 @@ function showView(name, force){
  moveNavIndicator(); moveTabIndicator();
  window.scrollTo({top:0, behavior: isLite() ? "instant" : "smooth"});
  moveTabIndicator();
- $("premiumMemberNote").classList.toggle("hidden", !(name === "premium" && state.user && state.user.premium));
+ if (name === "profile") renderProfile();
  if (name === "home" || name === "builder") renderAll();
 }
 function moveNavIndicator(){
@@ -1511,30 +1613,298 @@ async function toggleSharing(key){
  }finally{if(button)button.disabled=false;}
 }
 
-function openCreateUser(){
- $("newUsername").value="";$("newEmail").value="";$("newPassword").value="";
- openModal("createUserModal");
+/* ---------------- Dual sign-in UI + email-link handling ---------------- */
+let magicSending=false, magicVerifying=false, magicEmailSent="", magicResendTimer=null;
+let authWasRedirect=AUTH_HAD_LINK_PARAMS, authRedirectNotice=null;
+
+function setGateStatus(text, kind){
+ const el=$("gateStatus");if(!el)return;
+ el.textContent=text||"";
+ el.className="gate-status"+(kind?" "+kind:"");
 }
+function setBusy(btn,busy,label){
+ if(!btn)return;
+ if(busy){
+  if(!btn.dataset.idleHtml)btn.dataset.idleHtml=btn.innerHTML;
+  btn.disabled=true;btn.textContent=label||"Working…";
+ }else{
+  btn.disabled=false;
+  if(btn.dataset.idleHtml){btn.innerHTML=btn.dataset.idleHtml;delete btn.dataset.idleHtml;}
+  icons();
+ }
+}
+function setAuthMode(mode){
+ const magic=mode==="magic";
+ $("tabPassword").setAttribute("aria-selected",magic?"false":"true");
+ $("tabMagic").setAttribute("aria-selected",magic?"true":"false");
+ $("loginForm").classList.toggle("hidden",magic);
+ $("magicPane").classList.toggle("hidden",!magic);
+ $("gateCopy").textContent=magic
+  ? "No password needed. We'll email you a secure login link and a one-time code."
+  : "Sign in with your email to enter your archive. Everything is synced securely across your devices.";
+ setGateStatus("");
+}
+function resetMagicSent(){
+ clearInterval(magicResendTimer);magicResendTimer=null;
+ magicEmailSent="";
+ const form=$("magicForm"),sent=$("magicSent"),resend=$("magicResend"),to=$("magicSentTo");
+ if(form)form.classList.remove("hidden");
+ if(sent)sent.classList.add("hidden");
+ if(to)to.textContent="";
+ if(resend){resend.disabled=false;resend.textContent="Resend email";}
+}
+function resetLoginGate(){
+ const email=$("gateEmail");if(email)email.value="";
+ const pass=$("gatePassword");if(pass)pass.value="";
+ const magicEmail=$("magicEmail");if(magicEmail)magicEmail.value="";
+ const code=$("magicCode");if(code)code.value="";
+ resetMagicSent();
+ setAuthMode("password");
+ setGateStatus("");
+}
+function startResendCooldown(seconds){
+ clearInterval(magicResendTimer);
+ const btn=$("magicResend");if(!btn)return;
+ let left=seconds;
+ btn.disabled=true;btn.textContent="Resend in "+left+"s";
+ magicResendTimer=setInterval(()=>{
+  left--;
+  if(left<=0){
+   clearInterval(magicResendTimer);magicResendTimer=null;
+   btn.disabled=false;btn.textContent="Resend email";
+  }else btn.textContent="Resend in "+left+"s";
+ },1000);
+}
+function showMagicSent(email){
+ magicEmailSent=email;
+ $("magicForm").classList.add("hidden");
+ $("magicSent").classList.remove("hidden");
+ $("magicSentTo").textContent="Sent to "+email+".";
+ setGateStatus("");
+ startResendCooldown(20);
+}
+function magicErrorText(error){
+ const m=String(error&&error.message||error||"").toLowerCase();
+ if(/rate|too many|429|over_email_send_rate_limit/.test(m))return "Too many attempts. Please wait a minute and try again.";
+ if(/fetch|network|failed to fetch|load failed|timeout/.test(m))return "Could not reach the server. Check your connection and try again.";
+ if(/invalid.*email|email.*invalid/.test(m))return "Enter a valid email address.";
+ return "We could not send the login email. Please try again.";
+}
+async function sendMagicLink(email){
+ if(magicSending)return false;
+ email=String(email||"").trim();
+ if(!isEmail(email)){setGateStatus("Enter a valid email address.","error");return false;}
+ magicSending=true;
+ const btn=$("magicButton");
+ setBusy(btn,true,"Sending…");
+ setGateStatus("");
+ try{
+  // Supabase's default shouldCreateUser:true keeps the response identical for
+  // known and unknown addresses, so this screen cannot be used to enumerate
+  // accounts. Turn signups off in the dashboard for an invite-only project.
+  const {error}=await db.auth.signInWithOtp({
+   email:email,
+   options:{emailRedirectTo:AUTH_REDIRECT_TO,shouldCreateUser:false}
+  });
+  if(error)throw error;
+  showMagicSent(email);
+  return true;
+ }catch(error){
+  console.warn("KIROKU magic link:",error);
+  if(/signups? not allowed|not found|user.*not/i.test(String(error&&error.message||""))){showMagicSent(email);return true;}
+  setGateStatus(magicErrorText(error),"error");
+  return false;
+ }finally{
+  magicSending=false;
+  setBusy(btn,false);
+ }
+}
+async function verifyMagicCode(){
+ if(magicVerifying)return;
+ const email=String(magicEmailSent||$("magicEmail").value||"").trim();
+ const token=$("magicCode").value.replace(/\D/g,"").slice(0,6);
+ if(!isEmail(email)){setGateStatus("Enter a valid email address.","error");return;}
+ if(token.length!==6){setGateStatus("Enter the 6-digit code from your email.","error");return;}
+ magicVerifying=true;
+ const btn=$("magicVerify");
+ setBusy(btn,true,"Checking…");
+ setGateStatus("");
+ try{
+  const {data,error}=await db.auth.verifyOtp({email:email,token:token,type:"email"});
+  if(error)throw error;
+  if(!data||!data.session)throw new Error("No session returned");
+  cleanAuthUrl();
+  $("magicCode").value="";
+  await syncSession(data.session,true);
+  setGateStatus("");
+ }catch(error){
+  console.warn("KIROKU code verification:",error);
+  setGateStatus("That code is invalid or has expired. Request a new one.","error");
+ }finally{
+  magicVerifying=false;
+  setBusy(btn,false);
+ }
+}
+function cleanAuthUrl(){
+ try{
+  const url=new URL(window.location.href);
+  let changed=false;
+  ["code","token_hash","type","error","error_code","error_description","error_uri"].forEach(k=>{
+   if(url.searchParams.has(k)){url.searchParams.delete(k);changed=true;}
+  });
+  if(url.hash&&url.hash.length>1){
+   const h=new URLSearchParams(url.hash.slice(1));
+   ["access_token","refresh_token","expires_in","expires_at","token_type","provider_token","provider_refresh_token","error","error_code","error_description","error_uri"].forEach(k=>{
+    if(h.has(k)){h.delete(k);changed=true;}
+   });
+   const rest=h.toString();
+   if(rest)url.hash="#"+rest;
+   else if(url.hash){url.hash="";changed=true;}
+  }
+  if(changed)history.replaceState(null,"",url.pathname+url.search+url.hash);
+ }catch(error){/* file:// or an old browser: the URL is cosmetic here */}
+}
+function readAuthErrorFromUrl(){
+ const h=new URLSearchParams(String(AUTH_INITIAL_HASH||"").replace(/^#/,""));
+ const q=new URLSearchParams(String(AUTH_INITIAL_SEARCH||"").replace(/^\?/,""));
+ const description=h.get("error_description")||q.get("error_description")||"";
+ const code=h.get("error_code")||q.get("error_code")||"";
+ const error=h.get("error")||q.get("error")||"";
+ if(!description&&!code&&!error)return null;
+ return {code:code,description:description||error};
+}
+function authErrorMessage(info){
+ const text=String((info&&info.code)||"")+" "+String((info&&info.description)||"");
+ const m=text.toLowerCase();
+ if(/code verifier|flow state|different browser/.test(m))return "Open the link in the same browser where you requested it, or request a new link here.";
+ if(/fetch|network|timeout|load failed/.test(m))return "Could not reach the server. Check your connection and request a new link.";
+ if(/expired|otp_expired/.test(m))return "That login link has expired or was already used. Request a new one.";
+ if(/access_denied|invalid|token/.test(m))return "That login link is invalid. Request a new one.";
+ return "That login link could not be used. Request a new one.";
+}
+async function completeEmailLinkFromUrl(){
+ const url=new URL(window.location.href);
+ if(AUTH_HAD_IMPLICIT_TOKENS){
+  authWasRedirect=true;
+  try{
+   const h=new URLSearchParams(String(AUTH_INITIAL_HASH).replace(/^#/,""));
+   const at=h.get("access_token"),rt=h.get("refresh_token");
+   if(!at||!rt)throw new Error("invalid token");
+   const {data,error}=await db.auth.setSession({access_token:at,refresh_token:rt});
+   cleanAuthUrl();
+   if(error)throw error;
+   if(data&&data.session){await syncSession(data.session,true);return true;}
+   authRedirectNotice="That login link could not be used. Request a new one.";
+  }catch(error){
+   console.warn("KIROKU legacy link:",error);
+   authRedirectNotice=authErrorMessage({code:error&&error.code,description:error&&error.message});
+  }
+  return false;
+ }
+ const tokenHash=url.searchParams.get("token_hash");
+ const type=url.searchParams.get("type");
+ if(tokenHash&&type){
+  authWasRedirect=true;
+  try{
+   const {data,error}=await db.auth.verifyOtp({token_hash:tokenHash,type:type});
+   cleanAuthUrl();
+   if(error)throw error;
+   if(data&&data.session){await syncSession(data.session,true);return true;}
+   authRedirectNotice="That login link could not be used. Request a new one.";
+  }catch(error){
+   console.warn("KIROKU email link:",error);
+   authRedirectNotice=authErrorMessage({code:error&&error.code,description:error&&error.message});
+  }
+  return false;
+ }
+ const code=url.searchParams.get("code");
+ if(code){
+  authWasRedirect=true;
+  try{
+   const {data,error}=await db.auth.exchangeCodeForSession(code);
+   cleanAuthUrl();
+   if(error)throw error;
+   if(data&&data.session){await syncSession(data.session,true);return true;}
+   authRedirectNotice="That login link could not be used. Request a new one.";
+  }catch(error){
+   console.warn("KIROKU PKCE link:",error);
+   authRedirectNotice=authErrorMessage({code:error&&error.code,description:error&&error.message});
+  }
+  return false;
+ }
+ const info=readAuthErrorFromUrl();
+ if(info){
+  authWasRedirect=true;
+  authRedirectNotice=authErrorMessage(info);
+  cleanAuthUrl();
+ }
+ return false;
+}
+function withTimeout(promise,ms,message){
+ let timer;
+ return Promise.race([
+  promise,
+  new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})
+ ]).finally(()=>clearTimeout(timer));
+}
+async function bootAuth(){
+ let session=null;
+ try{
+  try{
+   await completeEmailLinkFromUrl();
+   const result=await withTimeout(db.auth.getSession(),8000,"Session check timed out");
+   if(result&&result.error)throw result.error;
+   session=result&&result.data?result.data.session:null;
+  }catch(error){
+   console.error("KIROKU auth boot:",error);
+   if(!authRedirectNotice)authRedirectNotice="Could not check your session. Check your connection and refresh the page.";
+  }
+  if(AUTH_HAD_LINK_PARAMS)cleanAuthUrl();
+  // If INITIAL_SESSION already restored the account while getSession() was
+  // timing out, do not clear it just because the direct call returned null.
+  if(session||!state.user)await syncSession(session,authWasRedirect);
+  if(state.user){
+   if(authRedirectNotice)showToast(authRedirectNotice);
+   else if(authWasRedirect)showToast("Signed in as "+state.user.username+".");
+   liteNotice();
+  }else if(authRedirectNotice){
+   setGateStatus(authRedirectNotice,"error");
+  }else if(authWasRedirect){
+   setGateStatus("That login link could not be used. Request a new one.","error");
+  }
+ }finally{
+  document.body.classList.remove("auth-checking");
+ }
+}
+
 const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim());
-async function createUserSubmit(event){
+function openReset(){$("resetEmail").value=$("gateEmail").value||"";openModal("resetModal");}
+async function resetSubmit(event){
  event.preventDefault();
- const username=$("newUsername").value.trim(),email=$("newEmail").value.trim(),password=$("newPassword").value,btn=$("registerButton");
- if(!/^[a-zA-Z0-9_]{3,28}$/.test(username)){showToast("Use 3–28 letters, numbers, or underscores for your public username.");return;}
+ const email=$("resetEmail").value.trim(),btn=$("resetButton");
  if(!isEmail(email)){showToast("Enter a valid email address.");return;}
- if(password.length<8){showToast("Password must be at least 8 characters.");return;}
  btn.disabled=true;
  try{
-  const {data,error}=await db.auth.signUp({email:email,password:password,options:{data:{username:username.toLowerCase(),display_name:username}}});
+  await db.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT_TO?AUTH_REDIRECT_TO+"?recovery=1":undefined});
+ }catch(error){console.warn("KIROKU reset:",error);}
+ btn.disabled=false;closeModal("resetModal");
+ showToast("If that email has an account, a reset link is on its way.");
+}
+function maybeShowRecovery(){
+ if(recoveryPending&&state.user){recoveryPending=false;closeAllModals();$("newPass1").value="";$("newPass2").value="";openModal("newPassModal");}
+}
+async function newPassSubmit(event){
+ event.preventDefault();
+ const a=$("newPass1").value,b=$("newPass2").value,btn=$("newPassButton");
+ if(a.length<8){showToast("Password must be at least 8 characters.");return;}
+ if(a!==b){showToast("The two passwords do not match.");return;}
+ btn.disabled=true;
+ try{
+  const {error}=await db.auth.updateUser({password:a});
   if(error)throw error;
-  closeModal("createUserModal");
-  if(!data.session){showToast("Account created. Open the confirmation link in your inbox to enter KIROKU.");return;}
-  await loadAccount(data.session,true);
-  showToast("Welcome to KIROKU, "+username+"!");
- }catch(error){
-  console.warn("KIROKU signup:",error);
-  const message=String(error&&error.message||"");
-  showToast(/already|registered|unique|duplicate/i.test(message)?"That email is already registered.":"Could not create the account. Check the details and try again.");
- }finally{btn.disabled=false;}
+  closeModal("newPassModal");showToast("Password updated.");
+ }catch(error){console.warn("KIROKU new password:",error);showToast("Could not update the password. Request a new reset link.");}
+ finally{btn.disabled=false;}
 }
 async function loginSubmit(event){
  event.preventDefault();
@@ -1545,7 +1915,7 @@ async function loginSubmit(event){
   const {data,error}=await db.auth.signInWithPassword({email:email,password:password});
   if(error)throw error;
   $("gatePassword").value="";
-  await loadAccount(data.session,true);
+  await syncSession(data.session,true);
  }catch(error){console.warn("KIROKU sign-in:",error);showToast("Wrong email or password.");}
  finally{btn.disabled=false;}
 }
@@ -1578,8 +1948,6 @@ document.addEventListener("click", e => {
   case "share-anime": toggleSharing("share_anime"); break;
   case "share-tiers": toggleSharing("share_tiers"); break;
   case "share-trophies": toggleSharing("share_trophies"); break;
-  case "create-user": openCreateUser(); break;
-  case "premium": openModal("premiumModal"); break;
   case "telegram": window.open(TELEGRAM, "_blank", "noopener,noreferrer"); break;
   case "easter": showToast("✦ NAOYA ZENIN // Projection Sorcery. Hidden gem found."); break;
  }
@@ -1587,8 +1955,15 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllModals(); });
 
 $("loginForm").addEventListener("submit", loginSubmit);
-$("createUserForm").addEventListener("submit", createUserSubmit);
-$("openRegister").addEventListener("click", openCreateUser);
+$("openReset").addEventListener("click", openReset);
+$("resetForm").addEventListener("submit", resetSubmit);
+$("newPassForm").addEventListener("submit", newPassSubmit);
+$("tabPassword").addEventListener("click", () => { setAuthMode("password"); $("gateEmail").focus(); });
+$("tabMagic").addEventListener("click", () => { setAuthMode("magic"); $("magicEmail").focus(); });
+$("magicForm").addEventListener("submit", event => { event.preventDefault(); sendMagicLink($("magicEmail").value); });
+$("magicCodeForm").addEventListener("submit", event => { event.preventDefault(); verifyMagicCode(); });
+$("magicResend").addEventListener("click", () => { if(magicEmailSent) sendMagicLink(magicEmailSent); });
+$("magicBack").addEventListener("click", () => { resetMagicSent(); $("magicEmail").value=""; setGateStatus(""); $("magicEmail").focus(); });
 $("friendSelect").addEventListener("change", renderFriendArchive);
 $("friendStatusFilter").addEventListener("change", renderFriendArchive);
 $("friendFavoritesOnly").addEventListener("change", renderFriendArchive);
@@ -1596,9 +1971,44 @@ $("communitySelect").addEventListener("change", () => renderCommunityBoard());
 $("communityRefresh").addEventListener("click", async () => { await refreshFriendLists(); showToast("Community boards refreshed."); });
 $("cardForm").addEventListener("submit", saveCard);
 $("jsonImport").addEventListener("change", importList);
+
+/* ---------------- Profile ---------------- */
+function avatarInner(u){
+ const a=u&&u.avatar_url;
+ return /^(data:image\/|https:\/\/)/.test(a||"")?`<img src="${esc(a)}" alt="">`:esc(String((u&&(u.display_name||u.username))||"?").slice(0,1).toUpperCase());
+}
+function renderProfile(){
+ const u=state.user; if(!u) return;
+ $("pfAvatar").innerHTML=avatarInner(u);
+ $("pfName").value=u.display_name||""; $("pfUser").value="@"+u.username; $("pfBio").value=u.bio||"";
+ $("pfRemove").style.display=u.avatar_url?"":"none";
+ const L=state.anime, c=k=>L.filter(a=>a.status===k).length;
+ const rows=[["watching","Watching","var(--a)"],["completed","Completed","var(--b)"],["plan_to_watch","Plan to watch","#8a93a6"],["on_hold","On hold","#ffb74d"],["dropped","Dropped","#e57373"]];
+ const fav=L.filter(a=>a.favorite).length, done=c("completed");
+ $("pfStats").innerHTML=[["Total",L.length],["Favourites",fav],["Completed",done],["Completion",(L.length?Math.round(done/L.length*100):0)+"%"]].map(x=>`<div class="stat"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join("");
+ $("pfBar").innerHTML=L.length?rows.map(r=>`<span style="flex:${c(r[0])};background:${r[2]}"></span>`).join(""):"";
+ $("pfLegend").innerHTML=L.length?rows.filter(r=>c(r[0])).map(r=>`<span><i style="background:${r[2]}"></i>${r[1]} · ${c(r[0])}</span>`).join(""):"";
+ icons();
+}
+function fileToAvatar(file){return new Promise((ok,no)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const S=256,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.85));};img.onerror=()=>no(new Error("bad image"));img.src=url;});}
+async function saveProfile(patch){
+ const {error}=await db.from("profiles").update(patch).eq("id",state.user.id);
+ if(error){console.warn(error);showToast("Could not save profile. Run KIROKU-PROFILE-MIGRATION.sql in Supabase first.");return false;}
+ Object.assign(state.user,patch);updateUserButton();renderProfile();return true;
+}
+$("pfPick").addEventListener("click",()=>$("pfFile").click());
+$("pfFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{if(await saveProfile({avatar_url:await fileToAvatar(f)}))showToast("Photo updated.");}catch(_){showToast("That file is not a usable image.");}
+});
+$("pfRemove").addEventListener("click",async()=>{if(await saveProfile({avatar_url:""}))showToast("Photo removed.");});
+$("pfForm").addEventListener("submit",async e=>{
+ e.preventDefault();const name=$("pfName").value.trim();if(!name)return;
+ if(await saveProfile({display_name:name,bio:$("pfBio").value.trim()}))showToast("Profile saved.");
+});
 $("userButton").addEventListener("click", () => {
- if (state.user) showToast("Signed in as " + state.user.username + " · Premium ✦");
- else $("loginGate").style.display = "grid";
+ if (state.user) showView("profile");
+ else { document.body.classList.add("locked"); $("loginGate").style.display = "grid"; }
 });
 
 let searchTimer;
@@ -1937,11 +2347,11 @@ exportList=function(){if(!state.user){showToast("Log in first.");return;}const p
 function liteNotice(){
  if (!isLite() || !document.documentElement.hasAttribute("data-lite-auto") || rawGet("kiroku_lite_told")) return;
  rawSet("kiroku_lite_told", "1");
- setTimeout(() => showToast("Lite mode is on for smoother speed. Change it in Premium → Themes."), 2200);
+ setTimeout(() => showToast("Lite mode is on for smoother speed. Change it in Profile → Appearance."), 2200);
 }
 syncLiteUI();
 loadFigure();
-loadAccount().then(() => { state.authBooted = true; if (state.user) liteNotice(); });
+bootAuth();
 moveNavIndicator();
 icons();
 window.addEventListener("load", icons);   // lucide is loaded with `defer`, so draw icons again once it is ready
