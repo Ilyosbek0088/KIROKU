@@ -942,8 +942,8 @@ footer>*{min-width:0}
 
 /* ---------- Bottom bar ---------- */
 @media(max-width:860px){
- .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + var(--safe));z-index:45;height:var(--tabh);padding:6px;background:var(--bg);border:1px solid var(--bd2);border-radius:22px;isolation:isolate;transition:transform .28s var(--ease),opacity .2s}
- .tabbar:before{content:"";position:absolute;z-index:0;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 4);border-radius:16px;background:var(--fg);opacity:0;transform:translate3d(calc(var(--tab-i,0) * 100%),0,0);transition:transform .34s var(--ease),opacity .2s;will-change:transform}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + var(--safe));z-index:45;height:var(--tabh);padding:6px;background:var(--bg);border:1px solid var(--bd2);border-radius:22px;isolation:isolate;transition:transform .28s var(--ease),opacity .2s}
+ .tabbar:before{content:"";position:absolute;z-index:0;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 5);border-radius:16px;background:var(--fg);opacity:0;transform:translate3d(calc(var(--tab-i,0) * 100%),0,0);transition:transform .34s var(--ease),opacity .2s;will-change:transform}
  .tabbar.has-indicator:before{opacity:1}
  .tabbar.has-indicator[data-none]:before{opacity:0}
  .tabbar.instant:before{transition:none}
@@ -1062,6 +1062,190 @@ footer>*{min-width:0}
  .logout-button span{display:none}
  .nav-actions #userButton{max-width:150px}
 }
+
+/* ============================================================
+   v5 — Explore (AniList). Built only from existing tokens and
+   components: .seg, .search/.field, .fa-chip, .tag, .watch-status,
+   .kx-move-tier, .modal, .empty — so it reads as the same site.
+   ============================================================ */
+.ex-credit{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 13px;border:1px solid var(--bd2);border-radius:999px;color:var(--mut);font:600 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .16s,border-color .16s}
+.ex-credit svg{width:13px;height:13px}
+@media(hover:hover) and (pointer:fine){.ex-credit:hover{color:var(--fg);border-color:var(--ac)}}
+
+/* controls */
+.ex-bar{display:grid;grid-template-columns:auto minmax(0,1fr) 176px;gap:10px;align-items:center;margin-bottom:14px}
+.ex-bar.no-sort{grid-template-columns:auto minmax(0,1fr)}
+.ex-types .seg-btn{min-height:40px;padding:8px 18px}
+.ex-bar .search .field{height:48px;padding-right:46px}
+.ex-bar>.select{height:48px;width:100%}
+.ex-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent}
+.ex-clear svg{width:16px;height:16px}
+.ex-genres{margin:2px 0 8px}
+.ex-status{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:8px 2px 16px;color:var(--mut);font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ex-status:empty{display:none}
+.ex-status b{color:var(--fg);font:700 13px/1.3 var(--sans);letter-spacing:-.01em;text-transform:none}
+.ex-status small{font:600 10px/1 var(--mono);letter-spacing:.06em}
+
+/* cards */
+.ex-card{position:relative;min-width:0}
+.ex-pw{position:relative}
+.ex-poster{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;overflow:hidden;background:var(--soft2);color:var(--mut);border:1px solid var(--bd);border-radius:var(--r-m);transition:border-color .2s,transform .25s var(--ease)}
+.ex-poster:active{transform:scale(.98)}
+.ex-poster img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;animation:fadeIn .4s both;transition:transform .35s var(--ease)}
+.ex-fb{position:absolute;inset:0;display:grid;place-items:center;font:700 34px/1 var(--serif);color:var(--mut)}
+@media(hover:hover) and (pointer:fine){.ex-card:hover .ex-poster{border-color:var(--bd2)}.ex-card:hover .ex-poster img{transform:scale(1.05)}}
+.ex-score{position:absolute;z-index:2;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--bd2);color:var(--fg);font:700 10px/1 var(--mono)}
+.ex-score svg{width:11px;height:11px;color:var(--gold);fill:currentColor}
+.ex-add{position:absolute;z-index:3;right:8px;bottom:8px;width:38px;height:38px;background:var(--bg);border-color:var(--bd2)}
+.ex-add svg{width:18px;height:18px}
+@media(hover:hover) and (pointer:fine){.ex-add:hover:not(:disabled){background:var(--fg);color:var(--bg);border-color:var(--fg)}}
+.ex-meta{min-width:0;padding:9px 2px 0}
+.ex-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 13px/1.25 var(--sans);letter-spacing:-.01em;overflow-wrap:anywhere}
+.ex-meta small{display:block;margin-top:4px;color:var(--mut);font:600 9px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* add-button states (card, spotlight, dialog) */
+[data-ex-add] .ic-done,[data-ex-add] .t-done{display:none}
+.is-added [data-ex-add] .ic-add,.is-added [data-ex-add] .t-add{display:none}
+.is-added [data-ex-add] .ic-done{display:inline-grid}
+.is-added [data-ex-add] .t-done{display:inline}
+.is-added .ex-add,.ex-spot.is-added .btn[data-ex-add]{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.ex-modal.is-added .ex-d-add:disabled{opacity:.7}
+
+/* grid + rails */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px}
+.ex-rail{margin:0 0 30px;content-visibility:auto;contain-intrinsic-size:auto 330px}
+.ex-rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ex-rail-head h3{font:700 20px/1.15 var(--sans);letter-spacing:-.03em;margin:8px 0 0}
+.ex-rail-nav{display:flex;gap:6px;flex:none}
+.ex-strip{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 4px 12px;scroll-padding-inline:4px}
+.ex-strip::-webkit-scrollbar{display:none}
+.ex-strip>.ex-card{flex:none;width:150px;scroll-snap-align:start}
+.ex-more{display:flex;justify-content:center;margin-top:28px}
+.ex-empty .btn{margin-top:14px}
+
+/* spotlight */
+.ex-spot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;min-height:280px;padding:28px;margin:0 0 30px;overflow:hidden;isolation:isolate;border:1px solid var(--bd);border-radius:var(--r-xl);background:var(--soft)}
+.ex-spot-bg{position:absolute;inset:0;z-index:-2}
+.ex-spot-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.ex-spot:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 72%,transparent) 50%,color-mix(in srgb,var(--bg) 16%,transparent)),linear-gradient(0deg,var(--bg),transparent 55%)}
+.ex-spot-body{min-width:0;max-width:56ch}
+.ex-spot-title{font:700 clamp(24px,3.6vw,38px)/1.08 var(--sans);letter-spacing:-.04em;margin:12px 0 10px}
+.ex-spot .chip-row{margin:0 0 12px}
+.ex-spot-desc{margin:0 0 18px;color:var(--mut);font-size:13px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ex-spot-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ex-spot-cover{position:relative;width:150px;aspect-ratio:2/3;overflow:hidden;border-radius:var(--r-m);border:1px solid var(--bd2);background:var(--soft2);box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.ex-spot-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* skeletons (animated on desktop full-effects only, like the rest of the site) */
+.ex-skel .ex-poster-s{aspect-ratio:2/3;border-radius:var(--r-m);background:var(--soft2);border:1px solid var(--bd)}
+.ex-skel i{display:block;width:80%;height:10px;margin-top:10px;border-radius:6px;background:var(--soft2)}
+.ex-skel i+i{width:48%;height:8px;margin-top:7px}
+@keyframes exPulse{50%{opacity:.45}}
+@media(min-width:861px){html[data-lite="0"] .ex-skel .ex-poster-s,html[data-lite="0"] .ex-skel i{animation:exPulse 1.4s ease-in-out infinite}}
+
+/* detail dialog */
+.ex-modal{width:min(680px,100%)}
+.ex-modal .modal-head{align-items:flex-start}
+.ex-modal .modal-head h2{margin-top:8px;overflow-wrap:anywhere}
+.ex-d-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:16px}
+.ex-d-cover{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:var(--r-m);border:1px solid var(--bd2);background:var(--soft2)}
+.ex-d-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex-d-info{min-width:0}
+.ex-d-sub{margin:0 0 4px;color:var(--mut);font-size:12px;line-height:1.5}
+.ex-d-info .chip-row{margin-top:8px}
+.ex-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ex-pill{padding:5px 10px;border:1px solid var(--bd);border-radius:999px;color:var(--mut);font:600 10px/1 var(--sans)}
+.ex-d-desc{margin:0 0 16px;color:var(--mut);font-size:13px;line-height:1.7;white-space:pre-line}
+.ex-d-desc.is-loading{opacity:.6}
+.ex-d-form{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--bd)}
+.ex-d-form .btn{width:100%}
+.ex-d-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--mut);font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.ex-d-link svg{width:13px;height:13px}
+@media(hover:hover) and (pointer:fine){.ex-d-link:hover{color:var(--fg)}}
+.ex-tierpick .kx-move-tier{--tcl:var(--mut);border-color:color-mix(in srgb,var(--tcl) 45%,transparent);color:var(--tcl)}
+.ex-tierpick .kx-move-tier[data-tier="S"]{--tcl:var(--s-s)}.ex-tierpick .kx-move-tier[data-tier="A"]{--tcl:var(--s-a)}.ex-tierpick .kx-move-tier[data-tier="B"]{--tcl:var(--s-b)}.ex-tierpick .kx-move-tier[data-tier="C"]{--tcl:var(--s-c)}.ex-tierpick .kx-move-tier[data-tier="D"]{--tcl:var(--s-d)}
+.ex-tierpick .kx-move-tier[aria-pressed="true"]{background:var(--tcl);border-color:var(--tcl);color:#0a0a0a}
+html[data-lite="0"] .ex-spot{background:var(--glass)}
+
+/* header with a 4th tab: keep it on one line between phone and desktop widths */
+@media(min-width:861px) and (max-width:1000px){
+ .nav-link{padding:0 12px}
+ .nav-link .i{display:none}
+ .nav-actions .btn:not(.lang-btn){width:40px;height:40px;min-height:40px;padding:0;font-size:0;gap:0}
+ .nav-actions .login-label,.nav-actions .logout-button{display:none!important}
+ .nav-actions .btn svg{width:18px;height:18px}
+}
+
+@media(max-width:860px){
+ .ex-bar{grid-template-columns:minmax(0,1fr) 128px;gap:8px}
+ .ex-bar .ex-types{grid-column:1/-1}
+ .ex-bar.no-sort{grid-template-columns:minmax(0,1fr)}
+ .ex-credit{align-self:flex-start}
+ .ex-spot{grid-template-columns:1fr;min-height:0;padding:20px 16px;margin-bottom:24px;border-radius:var(--r-l)}
+ .ex-spot-cover{display:none}
+ .ex-spot:before{background:linear-gradient(0deg,var(--bg) 14%,color-mix(in srgb,var(--bg) 78%,transparent) 62%,color-mix(in srgb,var(--bg) 42%,transparent))}
+ .ex-spot-actions .btn{flex:1 1 auto}
+ .ex-rail{margin-bottom:24px}
+ .ex-rail-nav{display:none}
+ .ex-strip{margin:0 -14px;padding-inline:14px;scroll-padding-inline:14px}
+ .ex-strip>.ex-card{width:124px}
+ .ex-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px}
+ .ex-add{width:40px;height:40px;right:6px;bottom:6px}
+ .ex-more .btn{width:100%}
+ .ex-d-top{grid-template-columns:92px minmax(0,1fr);gap:14px}
+}
+
+/* ---- v5.1 ---- */
+/* search clear button: .search svg is absolutely positioned for the magnifier — reset it for the X */
+.ex-clear svg{position:static;left:auto;top:auto;transform:none;width:16px;height:16px;color:var(--mut)}
+@media(hover:hover) and (pointer:fine){.ex-clear:hover svg{color:var(--fg)}}
+.ex-clear.icon-btn{border:0}
+/* sliding type switch */
+.ex-types{position:relative;gap:0}
+.ex-types:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px) / 3);border-radius:10px;background:var(--fg);transform:translate3d(calc(var(--ex-i,0) * 100%),0,0);transition:transform .34s var(--ease)}
+.ex-types .seg-btn{position:relative;z-index:1;animation:none}
+.ex-types .seg-btn[aria-pressed="true"]{background:transparent;color:var(--bg)}
+html[data-lite="1"] .ex-types:before{transition:none}
+/* content transitions: slide in the direction of the tab you chose */
+@keyframes exUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes exInR{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+@keyframes exInL{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+.ex-body>*{animation:exUp .34s var(--ease) both}
+.ex-body.sw-r>*{animation:exInR .44s var(--ease) both}
+.ex-body.sw-l>*{animation:exInL .44s var(--ease) both}
+.ex-body>[aria-hidden="true"]{animation:none}
+html[data-lite="1"] .ex-body>*,html[data-lite="1"] .ex-body.sw-r>*,html[data-lite="1"] .ex-body.sw-l>*{animation:fadeIn .2s both}
+/* character cards: 4:5 and face-first crop instead of a stretched 2:3 */
+.ex-char .ex-poster,.ex-char .ex-poster-s{aspect-ratio:4/5}
+.ex-char .ex-poster img{object-position:50% 16%}
+.ex-grid-c{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.ex-strip>.ex-char{width:140px}
+.ex-d-cover.is-char{aspect-ratio:4/5}
+.ex-d-cover.is-char img{object-position:50% 16%}
+.kx-char-poster img{object-position:50% 18%}
+/* community pills */
+.kx-community-bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.kx-community-bar .fa-people{flex:1;min-width:0}
+.kx-community-bar .icon-btn{flex:none;width:44px;height:44px;border-radius:999px}
+#communityTopics{padding-bottom:12px}
+#communityTopics:empty{display:none}
+@media(max-width:860px){
+ .ex-grid-c{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+ .ex-strip>.ex-char{width:120px}
+ .kx-community-bar .fa-people{margin:0;padding-inline:2px}
+}
+
+/* ---- v5.2 ---- */
+/* DEV title: shown next to the developer's name everywhere members are listed */
+.dev-badge{display:inline-flex;align-items:center;flex:none;margin-left:7px;padding:3px 6px;border:1px solid var(--ac);border-radius:6px;background:var(--ac-soft);color:var(--ac);font:700 8px/1 var(--mono);letter-spacing:.14em;vertical-align:middle;text-transform:uppercase}
+.fa-person .dev-badge{margin-left:0}
+.member-chip b .dev-badge{margin:0 0 0 4px;padding:2px 4px;font-size:7px}
+.mp-name .dev-badge{font-size:11px;padding:5px 8px;border-radius:8px;margin-left:12px;letter-spacing:.16em;position:relative;top:-3px}
+.nav-actions #userButton .dev-badge{margin-left:2px}
+@media(max-width:860px){.nav-actions #userButton .dev-badge{display:none}}
+/* explore search: the magnifier wrapper is taken out of flow so it can't add an invisible line above the input */
+.ex-bar .search>i[data-lucide]{position:absolute;left:15px;top:0;bottom:0;width:18px;display:grid;place-items:center;pointer-events:none}
+.ex-bar .search>i[data-lucide] svg{position:static;left:auto;top:auto;transform:none;width:18px;height:18px}
 </style>
 </head>
 <body class="locked auth-checking">
@@ -1213,7 +1397,8 @@ footer>*{min-width:0}
 <div class="nav-wrap"><nav class="nav">
  <a class="brand" href="#" data-go="home"><span class="brand-mark" aria-hidden="true"><i class="logo-mask"></i></span>KIROKU<span class="brand-dot">.</span><span class="brand-jp">ARCHIVE</span></a>
  <div class="nav-links" id="navLinks">
-  <button class="nav-link active" data-view="home" data-go="home"><i data-lucide="compass"></i>Explore</button>
+  <button class="nav-link active" data-view="home" data-go="home"><i data-lucide="home"></i>Home</button>
+  <button class="nav-link" data-view="explore" data-go="explore"><i data-lucide="compass"></i>Explore</button>
   <button class="nav-link" data-view="builder" data-go="builder"><i data-lucide="layers"></i>Rankings</button>
   <button class="nav-link" data-view="features" data-go="features"><i data-lucide="flask-conical"></i>Lab</button>
  </div>
@@ -1234,7 +1419,8 @@ footer>*{min-width:0}
 
 <!-- PHONE NAVIGATION: bottom tab bar + floating add button (hidden on desktop) -->
 <nav class="tabbar" id="tabbar" aria-label="Main">
- <button class="tab active" data-view="home" data-go="home"><i data-lucide="compass"></i><span>Explore</span></button>
+ <button class="tab active" data-view="home" data-go="home"><i data-lucide="home"></i><span>Home</span></button>
+ <button class="tab" data-view="explore" data-go="explore"><i data-lucide="compass"></i><span>Explore</span></button>
  <button class="tab" data-view="builder" data-go="builder"><i data-lucide="layers"></i><span>Rankings</span></button>
  <button class="tab" data-view="features" data-go="features"><i data-lucide="flask-conical"></i><span>Lab</span></button>
  <button class="tab" data-view="profile" data-go="profile"><i data-lucide="user-round"></i><span>Profile</span></button>
@@ -1249,7 +1435,7 @@ footer>*{min-width:0}
    <div class="eyebrow ic"><i data-lucide="sparkles"></i>YOUR TASTE · YOUR RULES</div>
    <h1>CREATE YOUR<br><span class="gradient">LIST OF GEMS.</span></h1>
    <p class="hero-copy">A personal archive for the shows that matter. Rank your favourites, give every gem its own cover, and export your peaklist whenever you want.</p>
-   <div class="hero-actions"><button class="btn primary" data-go="builder"><i data-lucide="layers"></i> Open rankings</button><button class="btn" data-do="add"><i data-lucide="circle-plus"></i> Add a gem</button></div>
+   <div class="hero-actions"><button class="btn primary" data-go="builder"><i data-lucide="layers"></i> Open rankings</button><button class="btn" data-do="add"><i data-lucide="circle-plus"></i> Add a gem</button><button class="btn" data-go="explore"><i data-lucide="compass"></i> Explore anime</button></div>
   </div>
   <div class="hero-art"><div class="naoya-stage" id="kanjiStage" role="img" aria-label="Naoya Zenin, KIROKU mascot">
     <span class="n-kanji" aria-hidden="true"></span>
@@ -1277,6 +1463,24 @@ footer>*{min-width:0}
  <div class="toolbar friend-toolbar fa-legacy" hidden aria-hidden="true"><select class="field select" id="friendSelect" aria-label="Choose a friend"><option value="">Loading friends…</option></select><select class="field select" id="friendStatusFilter" aria-label="Filter friend list"><option value="all">All statuses</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="plan_to_watch">Plan to watch</option><option value="on_hold">On hold</option><option value="dropped">Dropped</option></select><label class="kx-fav-filter" for="friendFavoritesOnly"><input type="checkbox" id="friendFavoritesOnly"><span class="kx-fav-box" aria-hidden="true"></span><span>♥ Favourites only</span></label></div>
  <div id="kxFriendMeta" class="kx-friend-meta"></div>
  <div class="tier-list" id="friendArchiveList"><div class="empty">Your friends’ archives will appear here.</div></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="view-explore" class="view hidden">
+ <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="compass"></i>Discover</div><h2>Explore</h2><p>Browse trending anime and manga, or search any character — then add it straight to your rankings and tierlists.</p></div></div>
+ <div class="ex-bar">
+  <div class="seg three ex-types" role="group" aria-label="Browse type">
+   <button class="seg-btn" type="button" data-ex-type="ANIME" aria-pressed="true"><i data-lucide="tv"></i>Anime</button>
+   <button class="seg-btn" type="button" data-ex-type="MANGA" aria-pressed="false"><i data-lucide="book-open"></i>Manga</button>
+   <button class="seg-btn" type="button" data-ex-type="CHAR" aria-pressed="false"><i data-lucide="users"></i>Characters</button>
+  </div>
+  <div class="search"><i data-lucide="search"></i><input class="field" id="exSearch" type="text" inputmode="search" enterkeyhint="search" placeholder="Search anime…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search AniList"><button class="ex-clear icon-btn" type="button" id="exClear" hidden aria-label="Clear search"><i data-lucide="x"></i></button></div>
+  <select class="field select" id="exSort" aria-label="Sort"><option value="SEARCH_MATCH">Best match</option><option value="POPULARITY_DESC">Popularity</option><option value="SCORE_DESC">Top rated</option><option value="TRENDING_DESC">Trending</option><option value="START_DATE_DESC">Newest</option></select>
+ </div>
+ <div class="fa-chips ex-genres" id="exGenres" role="group" aria-label="Genres"></div>
+ <div class="ex-status" id="exStatus" aria-live="polite"></div>
+ <div id="exBody" class="ex-body" role="region" aria-label="Explore results"></div>
+ <div class="ex-more"><button class="btn" type="button" id="exMore" hidden>Load more</button></div>
 </section>
 
 <!-- BUILDER -->
@@ -1318,9 +1522,9 @@ footer>*{min-width:0}
  </div>
  <section class="kx-panel kx-community" id="kxCommunity">
   <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="globe"></i>THE GROUP</div><h3>Community boards & trophies</h3><p>Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.</p></div><span class="kx-community-mark">✦</span></div>
-  <div class="toolbar kx-community-toolbar"><select class="field select" id="communitySelect" aria-label="Choose a member"><option value="">Loading members…</option></select><button class="btn small" type="button" id="communityRefresh"><i data-lucide="refresh-cw"></i> Refresh</button></div>
+  <div class="kx-community-bar"><div class="fa-people" id="communityPeople" role="radiogroup" aria-label="Choose a member"></div><select id="communitySelect" hidden aria-hidden="true" tabindex="-1"><option value="">Loading members…</option></select><button class="icon-btn" type="button" id="communityRefresh" aria-label="Refresh" title="Refresh"><i data-lucide="refresh-cw"></i></button></div>
   <div id="communityMeta" class="kx-friend-meta"></div>
-  <div class="kx-community-grid"><div><h4 class="kx-mini-title">Character tierlist</h4><div id="communityBoard" class="kx-tier-board kx-public-board"><div class="empty">Pick a member to see their board.</div></div></div><div><h4 class="kx-mini-title">Achievements</h4><div id="communityTrophies" class="kx-trophies"><div class="empty">Pick a member to see their trophies.</div></div></div></div>
+  <div class="kx-community-grid"><div><h4 class="kx-mini-title">Character tierlist</h4><div class="kx-topics" id="communityTopics" role="tablist" aria-label="Topics"></div><div id="communityBoard" class="kx-tier-board kx-public-board"><div class="empty">Pick a member to see their board.</div></div></div><div><h4 class="kx-mini-title">Achievements</h4><div id="communityTrophies" class="kx-trophies"><div class="empty">Pick a member to see their trophies.</div></div></div></div>
  </section>
 </section>
 
@@ -1393,6 +1597,11 @@ footer>*{min-width:0}
 <div class="modal-backdrop" id="kxRollModal"><div class="modal"><div class="modal-head"><h2>Tonight you watch…</h2><button class="close" data-close="kxRollModal" aria-label="Close"><i data-lucide="x"></i></button></div><div class="kx-roll-filters" id="kxRollFilters" role="group" aria-label="Roll filters"><button class="kx-roll-chip" type="button" data-roll-status="plan_to_watch">Plan to watch</button><button class="kx-roll-chip" type="button" data-roll-status="watching">Watching</button><button class="kx-roll-chip" type="button" data-roll-status="on_hold">On hold</button><button class="kx-roll-chip" type="button" data-roll-status="completed">Completed</button><button class="kx-roll-chip" type="button" data-roll-status="dropped">Dropped</button><button class="kx-roll-chip" type="button" data-roll-extra="favorites">♥ Faves</button><button class="kx-roll-chip" type="button" data-roll-extra="avoidRecent">No repeats</button></div><p class="kx-roll-meta" id="kxRollMeta" aria-live="polite"></p><div id="kxRollResult" class="kx-roll-result"></div><button class="btn primary" type="button" id="kxRollAgain"><i data-lucide="dice-5"></i> Roll again</button></div></div>
 <div class="modal-backdrop" id="kxImageModal"><div class="modal"><div class="modal-head"><h2>Your KIROKU image</h2><button class="close" data-close="kxImageModal" aria-label="Close"><i data-lucide="x"></i></button></div><img id="kxPreviewImage" class="kx-preview-image" alt="KIROKU export preview"><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxImageModal">Close</button><button class="btn" type="button" id="kxShareImage"><i data-lucide="share-2"></i> Share</button><button class="btn primary" type="button" id="kxDownloadImage"><i data-lucide="download"></i> Save image</button></div></div></div>
 
+<div class="modal-backdrop" id="exModal" role="dialog" aria-modal="true" aria-labelledby="exModalTitle"><div class="modal ex-modal">
+ <div class="modal-head"><div><div class="eyebrow" id="exModalKind">Anime</div><h2 id="exModalTitle">Title</h2></div><button class="close" data-close="exModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <div id="exModalBody"></div>
+</div></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1403,6 +1612,93 @@ footer>*{min-width:0}
 var LANGS=["en","ru","uz"],cur="en";
 var ENTRIES=[["YOUR ANIME ARCHIVE","ТВОЙ АНИМЕ-АРХИВ","SENING ANIME ARXIVING"],["Members only","Только для участников","Faqat aʼzolar uchun"],["Welcome","С","Xush"],["back.","возвращением.","kelibsiz."],["Sign in with your email to enter your archive. Everything is synced securely across your devices.","Войдите по email, чтобы открыть свой архив. Всё надёжно синхронизируется между вашими устройствами.","Arxivingizga kirish uchun email orqali tizimga kiring. Hammasi qurilmalaringiz oʻrtasida xavfsiz sinxronlanadi."],["No password needed. We'll email you a secure login link and a one-time code.","Пароль не нужен. Мы пришлём на почту безопасную ссылку для входа и одноразовый код.","Parol kerak emas. Emailingizga xavfsiz kirish havolasi va bir martalik kod yuboramiz."],["Password","Пароль","Parol"],["Magic link","Ссылка для входа","Kirish havolasi"],["Email","Email","Email"],["Enter KIROKU","Войти в KIROKU","KIROKUga kirish"],["Send login link","Отправить ссылку для входа","Kirish havolasini yuborish"],["Check your email for your login link!","Проверьте почту — мы отправили ссылку для входа!","Kirish havolasi uchun pochtangizni tekshiring!"],["Login code","Код входа","Kirish kodi"],["Paste the 6-digit code from the email if it contains one.","Вставьте 6-значный код из письма, если он там есть.","Xatda 6 xonali kod boʻlsa, uni shu yerga qoʻying."],["Verify code","Проверить код","Kodni tekshirish"],["Resend email","Отправить письмо ещё раз","Xatni qayta yuborish"],["Use another email","Другой email","Boshqa email ishlatish"],["Forgot password?","Забыли пароль?","Parolni unutdingizmi?"],["Accounts are created by the owner. Sign in with email + password or a one-time email link.","Аккаунты создаёт только владелец. Входите по email и паролю или по одноразовой ссылке из письма.","Akkauntlarni faqat egasi yaratadi. Email va parol yoki bir martalik havola orqali kiring."],["KEEP YOUR PEAKLIST CLOSE","ДЕРЖИ СВОЙ ПИК-ЛИСТ ПОД РУКОЙ","PEAKLISTINGNI YONINGDA SAQLA"],["Reset your password","Сброс пароля","Parolni tiklash"],["Email of your KIROKU account","Email вашего аккаунта KIROKU","KIROKU akkauntingiz emaili"],["Send reset link","Отправить ссылку для сброса","Tiklash havolasini yuborish"],["If this email belongs to a KIROKU account, you will get a link to choose a new password. Accounts are created by the owner only.","Если этот email привязан к аккаунту KIROKU, вы получите ссылку для выбора нового пароля. Аккаунты создаёт только владелец.","Agar bu email KIROKU akkauntiga tegishli boʻlsa, yangi parol tanlash uchun havola yuboriladi. Akkauntlarni faqat egasi yaratadi."],["Choose a new password","Выберите новый пароль","Yangi parol tanlang"],["New password","Новый пароль","Yangi parol"],["Repeat password","Повторите пароль","Parolni takrorlang"],["Save password","Сохранить пароль","Parolni saqlash"],["KIROKU · LOGIN NOTICE","KIROKU · УВЕДОМЛЕНИЕ","KIROKU · KIRISH XABARI"],["Welcome back","С возвращением","Qaytganingiz bilan"],["Let's go","Поехали","Ketdik"],["Add a gem","Добавить жемчужину","Gavhar qoʻshish"],["Edit gem","Изменить жемчужину","Gavharni tahrirlash"],["Anime title","Название аниме","Anime nomi"],["Short description","Краткое описание","Qisqa tavsif"],["Tag","Тег","Teg"],["Watch status","Статус просмотра","Koʻrish holati"],["Watching","Смотрю","Koʻryapman"],["Completed","Просмотрено","Tugatilgan"],["Plan to Watch","В планах","Rejada"],["Plan to watch","В планах","Rejada"],["Dropped","Брошено","Tashlab ketilgan"],["On Hold","Отложено","Toʻxtatilgan"],["On hold","Отложено","Toʻxtatilgan"],["Cover image URL","Ссылка на обложку","Muqova rasmi havolasi"],["Optional. Paste a direct image link, or upload below. With no cover, KIROKU looks one up automatically.","Необязательно. Вставьте прямую ссылку на изображение или загрузите файл ниже. Без обложки KIROKU найдёт её сам.","Ixtiyoriy. Rasmga toʻgʻridan-toʻgʻri havolani qoʻying yoki quyida yuklang. Muqova boʻlmasa, KIROKU uni oʻzi topadi."],["Or upload poster","Или загрузите постер","Yoki poster yuklang"],["⚠ Uploading from a phone gallery can fail — not recommended. Paste an image link above instead (more reliable).","⚠ Загрузка из галереи телефона может не сработать — не рекомендуется. Лучше вставьте ссылку на изображение выше (надёжнее).","⚠ Telefon galereyasidan yuklash xato berishi mumkin — tavsiya etilmaydi. Yuqoriga rasm havolasini qoʻying (ishonchliroq)."],["Save card","Сохранить карточку","Kartani saqlash"],["Your uploaded poster is kept unless you add a link or a new file.","Загруженный постер сохранится, пока вы не добавите ссылку или новый файл.","Yuklangan poster siz havola yoki yangi fayl qoʻshmaguningizcha saqlanadi."],["Could not read that image (HEIC or a huge photo?). Please paste an image link instead.","Не удалось прочитать изображение (HEIC или слишком большое фото?). Вставьте ссылку на изображение.","Rasmni oʻqib boʻlmadi (HEIC yoki juda katta rasmmi?). Oʻrniga rasm havolasini qoʻying."],["ARCHIVE","АРХИВ","ARXIV"],["Explore","Обзор","Kashf etish"],["Rankings","Рейтинги","Reytinglar"],["Lab","Лаб","Lab"],["Log in","Войти","Kirish"],["Log out","Выйти","Chiqish"],["My gems","Мои жемчужины","Gavharlarim"],["Profile","Профиль","Profil"],["YOUR TASTE · YOUR RULES","ТВОЙ ВКУС · ТВОИ ПРАВИЛА","SENING DIDING · SENING QOIDALARING"],["CREATE YOUR","СОЗДАЙ СВОЙ","GAVHARLARING"],["LIST OF GEMS.","СПИСОК ЖЕМЧУЖИН.","ROʻYXATINI TUZ."],["A personal archive for the shows that matter. Rank your favourites, give every gem its own cover, and export your peaklist whenever you want.","Личный архив для тех шоу, что важны именно вам. Ранжируйте любимое, дайте каждой жемчужине свою обложку и экспортируйте пик-лист, когда захотите.","Siz uchun muhim animelarning shaxsiy arxivi. Sevimlilaringizni reytingga qoʻying, har bir gavharga oʻz muqovasini bering va peaklistni xohlagan vaqtda eksport qiling."],["Open rankings","Открыть рейтинги","Reytinglarni ochish"],["CREATE","СОЗДАЙ","YARAT"],["RANK","РАНЖИРУЙ","REYTING QIL"],["SHARE","ДЕЛИСЬ","ULASH"],["YOUR STORY, YOUR ARCHIVE","ТВОЯ ИСТОРИЯ, ТВОЙ АРХИВ","SENING HIKOYANG, SENING ARXIVING"],["Anime in your list","Аниме в вашем списке","Roʻyxatingizdagi anime"],["Favourites","Избранное","Sevimlilar"],["Your ranking potential","Ваш рейтинговый потенциал","Reyting salohiyatingiz"],["Showcase","Витрина","Vitrina"],["KIROKU showcase","Витрина KIROKU","KIROKU vitrinasi"],["This tier list belongs to the developer, Ilya — only he can edit it. Like a gem? Add it to your own list.","Этот тир-лист принадлежит разработчику Илье — редактировать его может только он. Понравилась жемчужина? Добавьте её в свой список.","Bu tier list dasturchi Ilyaga tegishli — uni faqat u tahrirlay oladi. Gavhar yoqdimi? Oʻz roʻyxatingizga qoʻshing."],["This is your public showcase, Ilya — only you (the developer) can edit it. Everyone else can add its gems to their own list.","Это ваша публичная витрина, Илья — редактировать её можете только вы (разработчик). Остальные могут добавлять её жемчужины в свои списки.","Bu sizning ochiq vitrinangiz, Ilya — uni faqat siz (dasturchi) tahrirlay olasiz. Boshqalar uning gavharlarini oʻz roʻyxatlariga qoʻshishi mumkin."],["Export peaklist","Экспорт пик-листа","Peaklistni eksport qilish"],["Rank order","По рангу","Reyting boʻyicha"],["A – Z","А – Я","A – Z"],["Favourites first","Сначала избранное","Avval sevimlilar"],["Community","Сообщество","Hamjamiyat"],["Friends’ archives","Архивы друзей","Doʻstlar arxivi"],["Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.","Смотрите рейтинги всех участников. Жемчужину друга можно добавить в свой список, но редактировать её может только владелец.","Hammaning reytinglarini koʻring. Doʻstingiz gavharini oʻz roʻyxatingizga qoʻshishingiz mumkin, lekin uni faqat egasi tahrirlay oladi."],["GROUP ACTIVITY","АКТИВНОСТЬ ГРУППЫ","GURUH FAOLLIGI"],["Currently watching","Сейчас смотрят","Hozir koʻrilmoqda"],["See what members have marked as watching, synced across devices.","Смотрите, что участники отметили как «смотрю». Синхронизируется между устройствами.","Aʼzolar nimani «koʻryapman» deb belgilaganini koʻring. Qurilmalar oʻrtasida sinxronlanadi."],["SYNCED","СИНХРОН.","SINXRON"],["Loading group activity…","Загрузка активности группы…","Guruh faolligi yuklanmoqda…"],["Loading friends…","Загрузка друзей…","Doʻstlar yuklanmoqda…"],["All statuses","Все статусы","Barcha holatlar"],["♥ Favourites only","♥ Только избранное","♥ Faqat sevimlilar"],["Your friends’ archives will appear here.","Здесь появятся архивы ваших друзей.","Doʻstlaringiz arxivi shu yerda paydo boʻladi."],["Your workspace","Ваше рабочее место","Ish maydoningiz"],["My rankings","Мои рейтинги","Mening reytinglarim"],["Create your list of gems from zero. Add covers, notes, and your own ranking.","Создайте список жемчужин с нуля. Добавляйте обложки, заметки и свой рейтинг.","Gavharlar roʻyxatini noldan yarating. Muqovalar, izohlar va oʻz reytingingizni qoʻshing."],["Add gem","Добавить","Qoʻshish"],["Import JSON","Импорт JSON","JSON import"],["Copy as text","Копировать как текст","Matn sifatida nusxalash"],["KIROKU LAB","ЛАБОРАТОРИЯ KIROKU","KIROKU LABORATORIYASI"],["Tools, boards & trophies","Инструменты, доски и трофеи","Vositalar, taxtalar va kuboklar"],["Duels, random picks, character tierlists, achievements and community boards — all saved to your account.","Дуэли, случайный выбор, тир-листы персонажей, достижения и доски сообщества — всё сохраняется в вашем аккаунте.","Duellar, tasodifiy tanlov, personajlar tier listlari, yutuqlar va hamjamiyat taxtalari — hammasi akkauntingizda saqlanadi."],["Anime Duel","Аниме-дуэль","Anime duel"],["Choose the better anime and build an Elo ranking.","Выбирайте лучшее аниме и стройте рейтинг Эло.","Eng yaxshi animeni tanlang va Elo reytingini tuzing."],["Random Roll","Случайный выбор","Tasodifiy tanlov"],["Let fate choose what you watch next.","Пусть судьба решит, что смотреть дальше.","Keyingi nimani koʻrishni taqdir hal qilsin."],["Top 5 Card","Карточка топ-5","Top 5 kartasi"],["Generate a themed image of your top anime.","Создайте тематическое изображение с вашим топом аниме.","Eng yaxshi animelaringizdan mavzuli rasm yarating."],["YOUR CHARACTERS","ВАШИ ПЕРСОНАЖИ","PERSONAJLARINGIZ"],["Character tierlists","Тир-листы персонажей","Personajlar tier listlari"],["Create custom topics and rank characters from S to D.","Создавайте свои темы и ранжируйте персонажей от S до D.","Oʻz mavzularingizni yarating va personajlarni S dan D gacha reytingga qoʻying."],["New topic","Новая тема","Yangi mavzu"],["Edit topic","Изменить тему","Mavzuni tahrirlash"],["Best villains","Лучшие злодеи","Eng yaxshi yovuzlar"],["Best heroes","Лучшие герои","Eng yaxshi qahramonlar"],["Strongest","Сильнейшие","Eng kuchlilar"],["Favourite characters","Любимые персонажи","Sevimli personajlar"],["Loading your character boards…","Загрузка ваших досок персонажей…","Personajlar taxtalari yuklanmoqda…"],["Add character","Добавить персонажа","Personaj qoʻshish"],["Edit character","Изменить персонажа","Personajni tahrirlash"],["Tap a character to move, edit or delete · Drag to move","Нажмите на персонажа, чтобы переместить, изменить или удалить · Перетащите для перемещения","Koʻchirish, tahrirlash yoki oʻchirish uchun personajga bosing · Sudrab koʻchiring"],["YOUR PROGRESS","ВАШ ПРОГРЕСС","SIZNING YUTUQLARINGIZ"],["Stats & trophies","Статистика и трофеи","Statistika va kuboklar"],["Achievements are private to your account and sync across devices.","Достижения видны только вам и синхронизируются между устройствами.","Yutuqlar faqat akkauntingizga tegishli va qurilmalar oʻrtasida sinxronlanadi."],["Achievements","Достижения","Yutuqlar"],["THE GROUP","ГРУППА","GURUH"],["Community boards & trophies","Доски и трофеи сообщества","Hamjamiyat taxtalari va kuboklari"],["Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.","Смотрите тир-листы и достижения других участников. Только чтение — редактировать может лишь владелец.","Boshqa aʼzolar ulashgan tier listlar va yutuqlarni koʻring. Faqat koʻrish uchun — tahrirlashni faqat egasi qila oladi."],["Loading members…","Загрузка участников…","Aʼzolar yuklanmoqda…"],["Refresh","Обновить","Yangilash"],["Character tierlist","Тир-лист персонажей","Personajlar tier listi"],["Pick a member to see their board.","Выберите участника, чтобы увидеть его доску.","Taxtasini koʻrish uchun aʼzoni tanlang."],["Pick a member to see their trophies.","Выберите участника, чтобы увидеть его трофеи.","Kuboklarini koʻrish uchun aʼzoni tanlang."],["Anime","Аниме","Anime"],["Characters","Персонажи","Personajlar"],["Duels","Дуэли","Duellar"],["Total","Всего","Jami"],["Completion","Завершено","Bajarilgan"],["Account","Аккаунт","Akkaunt"],["My profile","Мой профиль","Mening profilim"],["Your name, photo and settings.","Ваше имя, фото и настройки.","Ismingiz, rasmingiz va sozlamalar."],["Display name","Отображаемое имя","Koʻrinadigan ism"],["Username","Имя пользователя","Foydalanuvchi nomi"],["Bio","О себе","Oʻzim haqimda"],["Save profile","Сохранить профиль","Profilni saqlash"],["Remove photo","Удалить фото","Rasmni oʻchirish"],["Personalize KIROKU","Персонализация KIROKU","KIROKUni sozlash"],["Appearance","Внешний вид","Koʻrinish"],["Pure black by default. Light is the only alternative. Your choice is saved on this browser, per account.","По умолчанию — чистый чёрный. Единственная альтернатива — светлая тема. Выбор сохраняется в этом браузере для каждого аккаунта.","Standart holatda sof qora. Yagona muqobil — yorugʻ mavzu. Tanlovingiz shu brauzerda, har bir akkaunt uchun saqlanadi."],["AMOLED · Black","AMOLED · Чёрная","AMOLED · Qora"],["Light · Paper","Светлая · Бумага","Yorugʻ · Qogʻoz"],["AMOLED is active.","AMOLED активна.","AMOLED faol."],["Light is active.","Светлая тема активна.","Yorugʻ mavzu faol."],["Accent colour","Акцентный цвет","Aksent rangi"],["Accent colour updated.","Акцентный цвет изменён.","Aksent rangi oʻzgartirildi."],["Vermilion","Киноварь","Qizil"],["Amber","Янтарь","Amber"],["Lime","Лайм","Laym"],["Emerald","Изумруд","Zumrad"],["Cyan","Циан","Zangori"],["Blue","Синий","Koʻk"],["Violet","Фиолетовый","Binafsha"],["Pink","Розовый","Pushti"],["Language","Язык","Til"],["Lite mode","Лёгкий режим","Yengil rejim"],["Skips the heavier animations so KIROKU feels snappier on phones and older devices.","Отключает тяжёлые анимации, чтобы KIROKU работал быстрее на телефонах и старых устройствах.","Ogʻir animatsiyalarni oʻchiradi, shunda KIROKU telefonlar va eski qurilmalarda tezroq ishlaydi."],["Lite mode is on: heavier animations are skipped. Best for phones and older devices.","Лёгкий режим включён: тяжёлые анимации отключены. Лучше всего для телефонов и старых устройств.","Yengil rejim yoqilgan: ogʻir animatsiyalar oʻchirilgan. Telefonlar va eski qurilmalar uchun eng yaxshisi."],["Lite mode is on: heavier animations are skipped. Best for phones and older devices. (Switched on automatically for this device.)","Лёгкий режим включён: тяжёлые анимации отключены. Лучше всего для телефонов и старых устройств. (Включён автоматически для этого устройства.)","Yengil rejim yoqilgan: ogʻir animatsiyalar oʻchirilgan. Telefonlar va eski qurilmalar uchun eng yaxshisi. (Bu qurilma uchun avtomatik yoqilgan.)"],["Lite mode on — smoother and lighter.","Лёгкий режим включён — плавнее и легче.","Yengil rejim yoqildi — silliqroq va yengilroq."],["Lite mode off — full effects.","Лёгкий режим выключен — все эффекты.","Yengil rejim oʻchirildi — barcha effektlar."],["Lite mode is on for smoother speed. Change it in Profile → Appearance.","Лёгкий режим включён для плавной работы. Изменить: Профиль → Внешний вид.","Silliq ishlash uchun yengil rejim yoqilgan. Uni Profil → Koʻrinish boʻlimida oʻzgartiring."],["VISIBILITY","ВИДИМОСТЬ","KOʻRINUVCHANLIK"],["What the group can see","Что видит группа","Guruh nimani koʻra oladi"],["These switches are available to every member. Your data is private by default in the database; only what you enable here is exposed to others.","Эти переключатели доступны каждому участнику. По умолчанию ваши данные в базе закрыты; другим видно только то, что вы включите здесь.","Bu tugmalar har bir aʼzoga mavjud. Maʼlumotlaringiz bazada odatiy holda yopiq; boshqalarga faqat bu yerda yoqqaningiz koʻrinadi."],["Anime ranking","Рейтинг аниме","Anime reytingi"],["Let other members browse your ranked anime list in Friends’ archives.","Разрешить другим участникам просматривать ваш рейтинг аниме в «Архивах друзей».","Boshqa aʼzolar anime reytingingizni «Doʻstlar arxivi»da koʻrishiga ruxsat bering."],["Show your character boards in Community boards.","Показывать ваши доски персонажей в досках сообщества.","Personaj taxtalaringizni hamjamiyat taxtalarida koʻrsatish."],["Show unlocked trophies next to your community profile.","Показывать открытые трофеи рядом с вашим профилем в сообществе.","Ochilgan kuboklarni hamjamiyat profilingiz yonida koʻrsatish."],["Sharing settings are synced with your account.","Настройки доступа синхронизируются с вашим аккаунтом.","Ulashish sozlamalari akkauntingiz bilan sinxronlanadi."],["Everything is shared with other members.","Всё доступно другим участникам.","Hammasi boshqa aʼzolarga ochiq."],["Everything is private — only you can see it.","Всё скрыто — видите только вы.","Hammasi yopiq — faqat siz koʻrasiz."],["Some parts are private. Changes sync with your account.","Часть данных скрыта. Изменения синхронизируются с аккаунтом.","Baʼzi qismlar yopiq. Oʻzgarishlar akkaunt bilan sinxronlanadi."],["© 2026 KIROKU · YOUR ANIME ARCHIVE","© 2026 KIROKU · ТВОЙ АНИМЕ-АРХИВ","© 2026 KIROKU · SENING ANIME ARXIVING"],["Support","Поддержка","Yordam"],["Report a bug","Сообщить об ошибке","Xato haqida xabar berish"],["Made by Ilya · KIROKU ✦","Сделано Ильёй · KIROKU ✦","Ilya tomonidan yaratilgan · KIROKU ✦"],["Topic name","Название темы","Mavzu nomi"],["Cancel","Отмена","Bekor qilish"],["Save topic","Сохранить тему","Mavzuni saqlash"],["Delete topic","Удалить тему","Mavzuni oʻchirish"],["Character name","Имя персонажа","Personaj ismi"],["Anime / source","Аниме / источник","Anime / manba"],["Tier","Тир","Tier"],["Unranked","Без ранга","Reytingsiz"],["Portrait URL","Ссылка на портрет","Portret havolasi"],["Or upload portrait","Или загрузите портрет","Yoki portret yuklang"],["⚠ Uploading from a phone gallery can fail — not recommended. Use the portrait URL above instead.","⚠ Загрузка из галереи телефона может не сработать — не рекомендуется. Лучше используйте ссылку на портрет выше.","⚠ Telefon galereyasidan yuklash xato berishi mumkin — tavsiya etilmaydi. Yuqoridagi portret havolasidan foydalaning."],["Save character","Сохранить персонажа","Personajni saqlash"],["Delete character","Удалить персонажа","Personajni oʻchirish"],["Character","Персонаж","Personaj"],["Move to tier","Переместить в тир","Tierga koʻchirish"],["Edit","Изменить","Tahrirlash"],["Delete","Удалить","Oʻchirish"],["Which anime is better?","Какое аниме лучше?","Qaysi anime yaxshiroq?"],["Apply ranking","Применить рейтинг","Reytingni qoʻllash"],["Tonight you watch…","Сегодня вечером вы смотрите…","Bugun kechqurun koʻrasiz…"],["♥ Faves","♥ Избранное","♥ Sevimli"],["No repeats","Без повторов","Takrorlarsiz"],["Roll again","Бросить ещё раз","Yana tashlash"],["Your KIROKU image","Ваше изображение KIROKU","KIROKU rasmingiz"],["Close","Закрыть","Yopish"],["Share","Поделиться","Ulashish"],["Save image","Сохранить изображение","Rasmni saqlash"],["Language","Язык","Til"],["Sign-in method","Способ входа","Kirish usuli"],["Your password","Ваш пароль","Parolingiz"],["Email for a magic link","Email для ссылки входа","Kirish havolasi uchun email"],["6-digit login code","6-значный код входа","6 xonali kirish kodi"],["At least 8 characters","Минимум 8 символов","Kamida 8 ta belgi"],["e.g. Fullmetal Alchemist: Brotherhood","напр., Стальной алхимик: Братство","masalan, Fullmetal Alchemist: Brotherhood"],["Why is it on your list?","Почему это в вашем списке?","Nega bu roʻyxatingizda?"],["#1 · THE GOAT","#1 · ЛЕГЕНДА","#1 · ENG ZOʻRI"],["Main","Главное меню","Asosiy"],["Naoya Zenin, KIROKU mascot","Наоя Дзэнин, талисман KIROKU","Naoya Zenin, KIROKU talismani"],["Search anime...","Поиск аниме...","Anime qidirish..."],["Choose a friend","Выберите друга","Doʻstni tanlang"],["Filter friend list","Фильтр списка друга","Doʻst roʻyxatini filtrlash"],["Find a title...","Найти тайтл...","Nom boʻyicha qidirish..."],["Reset tiers","Сбросить тиры","Tierlarni tiklash"],["Export image","Экспорт изображения","Rasmni eksport qilish"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["Change photo","Сменить фото","Rasmni almashtirish"],["Favourite genre, current obsession…","Любимый жанр, текущее увлечение…","Sevimli janr, hozirgi qiziqish…"],["Colour theme","Цветовая тема","Rang mavzusi"],["Share anime ranking","Показывать рейтинг аниме","Anime reytingini ulashish"],["Share character tierlists","Показывать тир-листы персонажей","Personajlar tier listlarini ulashish"],["Share achievements","Показывать достижения","Yutuqlarni ulashish"],["A tiny secret","Маленький секрет","Kichik sir"],["Roll filters","Фильтры выбора","Tanlov filtrlari"],["Move up","Вверх","Yuqoriga"],["Move down","Вниз","Pastga"],["Favourite","В избранное","Sevimli"],["Watching now","Смотрю сейчас","Hozir koʻryapman"],["PERSONAL PICK","ЛИЧНЫЙ ВЫБОР","SHAXSIY TANLOV"],["FROM SHOWCASE","ИЗ ВИТРИНЫ","VITRINADAN"],["IMPORTED","ИМПОРТИРОВАНО","IMPORT QILINGAN"],["Add to my list","В мой список","Roʻyxatimga qoʻshish"],["In your list","Уже в списке","Roʻyxatingizda"],["No anime matches your search.","Ничего не найдено по вашему запросу.","Qidiruv boʻyicha anime topilmadi."],["Your list is waiting for its first gem.","Ваш список ждёт первую жемчужину.","Roʻyxatingiz birinchi gavharni kutmoqda."],["Tap “Add gem” to start from zero.","Нажмите «Добавить», чтобы начать с нуля.","Noldan boshlash uchun «Qoʻshish» tugmasini bosing."],["No anime match these filters.","Нет аниме по этим фильтрам.","Bu filtrlar boʻyicha anime yoʻq."],["No friends’ lists to show yet. They will appear here after they join KIROKU.","Пока нет списков друзей. Они появятся здесь, когда друзья присоединятся к KIROKU.","Hozircha doʻstlar roʻyxati yoʻq. Ular KIROKUga qoʻshilgach shu yerda paydo boʻladi."],["No shared anime lists yet","Пока нет открытых списков аниме","Hozircha ochiq anime roʻyxatlari yoʻq"],["You","Вы","Siz"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"],["Choose a member to browse their shared boards.","Выберите участника, чтобы посмотреть его открытые доски.","Ochiq taxtalarini koʻrish uchun aʼzoni tanlang."],["Achievements appear here.","Здесь появятся достижения.","Yutuqlar shu yerda paydo boʻladi."],["No character topic shared yet.","Пока нет открытых тем с персонажами.","Hozircha ochiq personaj mavzulari yoʻq."],["This member keeps character boards private.","Этот участник скрыл свои доски персонажей.","Bu aʼzo personaj taxtalarini yopiq saqlaydi."],["This member keeps achievements private.","Этот участник скрыл свои достижения.","Bu aʼzo yutuqlarini yopiq saqlaydi."],["Empty","Пусто","Boʻsh"],["Community boards refreshed.","Доски сообщества обновлены.","Hamjamiyat taxtalari yangilandi."],["Drop characters here","Перетащите персонажей сюда","Personajlarni shu yerga tashlang"],["Unranked characters appear here","Здесь появятся персонажи без ранга","Reytingsiz personajlar shu yerda paydo boʻladi"],["No topics yet","Тем пока нет","Mavzular hali yoʻq"],["Create a topic to begin","Создайте тему, чтобы начать","Boshlash uchun mavzu yarating"],["Your character universe starts here. Create a topic and add your first character.","Ваша вселенная персонажей начинается здесь. Создайте тему и добавьте первого персонажа.","Personajlar olamingiz shu yerdan boshlanadi. Mavzu yarating va birinchi personajni qoʻshing."],["Collector","Коллекционер","Kolleksioner"],["Reach 20 anime titles","Наберите 20 тайтлов","20 ta anime toʻplang"],["Devoted","Преданный","Sodiq"],["Favourite 3 anime titles","Добавьте в избранное 3 тайтла","3 ta animeni sevimliga qoʻshing"],["Judge","Судья","Hakam"],["Move 5 characters between tiers","Переместите 5 персонажей между тирами","5 ta personajni tierlar oʻrtasida koʻchiring"],["Curator","Куратор","Kurator"],["Create your own character topic","Создайте свою тему с персонажами","Oʻzingizning personaj mavzuingizni yarating"],["Gladiator","Гладиатор","Gladiator"],["Play 10 anime duels","Сыграйте 10 аниме-дуэлей","10 ta anime duelini oʻynang"],["Fate","Судьба","Taqdir"],["Use the random roll","Используйте случайный выбор","Tasodifiy tanlovdan foydalaning"],["Broadcaster","Вещатель","Ulashuvchi"],["Export an image card","Экспортируйте карточку-изображение","Rasm kartasini eksport qiling"],["Find the hidden Projection Sorcery secret","Найдите скрытый секрет Projection Sorcery","Yashirin Projection Sorcery sirini toping"],["Both sides","Обе стороны","Ikki tomon"],["Try two different themes","Попробуйте две разные темы","Ikki xil mavzuni sinab koʻring"],["titles eligible · completed and dropped stay off unless you turn them on.","в выборке · завершённые и брошенные исключены, пока вы их не включите.","ta nom tanlovda · tugatilgan va tashlab ketilganlar yoqmaguningizcha chiqmaydi."],["title eligible · completed and dropped stay off unless you turn them on.","в выборке · завершённые и брошенные исключены, пока вы их не включите.","ta nom tanlovda · tugatilgan va tashlab ketilganlar yoqmaguningizcha chiqmaydi."],["Add anime first.","Сначала добавьте аниме.","Avval anime qoʻshing."],["No titles match these filters. Turn on another status.","Нет тайтлов по этим фильтрам. Включите другой статус.","Bu filtrlarga mos nom yoʻq. Boshqa holatni yoqing."],["FATE HAS CHOSEN","СУДЬБА ВЫБРАЛА","TAQDIR TANLADI"],["MY TOP ANIME","МОЁ ТОП-АНИМЕ","MENING TOP ANIMELARIM"],["MEMBER","УЧАСТНИК","AʼZO"],["YOUR TASTE, YOUR RULES","ТВОЙ ВКУС, ТВОИ ПРАВИЛА","SENING DIDING, SENING QOIDALARING"],["CHARACTER TIERLIST","ТИР-ЛИСТ ПЕРСОНАЖЕЙ","PERSONAJLAR TIER LISTI"],["My KIROKU peaklist","Мой пик-лист KIROKU","Mening KIROKU peaklistim"],["Developer access granted.","Доступ разработчика предоставлен.","Dasturchi ruxsati berildi."],["Welcome, Ilya. Developer mode is active: the homepage showcase is editable through your account. The code icon marks your account.","Добро пожаловать, Илья. Режим разработчика активен: витрину на главной можно редактировать через ваш аккаунт. Значок кода отмечает ваш аккаунт.","Xush kelibsiz, Ilya. Dasturchi rejimi faol: bosh sahifadagi vitrinani akkauntingiz orqali tahrirlash mumkin. Kod belgisi akkauntingizni bildiradi."],["Your personal KIROKU archive is ready. Your list is synced with the group.","Ваш личный архив KIROKU готов. Ваш список синхронизирован с группой.","Shaxsiy KIROKU arxivingiz tayyor. Roʻyxatingiz guruh bilan sinxronlangan."],["🌸 Welcome to KIROKU, asad_fem!","🌸 Добро пожаловать в KIROKU, asad_fem!","🌸 KIROKUga xush kelibsiz, asad_fem!"],["Your special sakura profile is active. Your personal gems list starts completely empty.","Ваш особый профиль сакуры активен. Ваш личный список жемчужин начинается с чистого листа.","Maxsus sakura profilingiz faol. Shaxsiy gavharlar roʻyxatingiz butunlay boʻsh boshlanadi."],["✦ NAOYA ZENIN // Projection Sorcery. Hidden gem found.","✦ НАОЯ ДЗЭНИН // Projection Sorcery. Скрытая жемчужина найдена.","✦ NAOYA ZENIN // Projection Sorcery. Yashirin gavhar topildi."],["Projection Sorcery · 24 FPS. Naoya approves.","Projection Sorcery · 24 FPS. Наоя одобряет.","Projection Sorcery · 24 FPS. Naoya maʼqullaydi."],["Cloud sync failed. Your latest change was not saved.","Ошибка синхронизации. Последнее изменение не сохранено.","Sinxronlash xatosi. Oxirgi oʻzgarish saqlanmadi."],["Signed out safely.","Вы благополучно вышли.","Xavfsiz chiqildi."],["Your session ended.","Сеанс завершён.","Seans tugadi."],["Could not finish signing in. Please try again.","Не удалось завершить вход. Попробуйте ещё раз.","Kirishni yakunlab boʻlmadi. Qayta urinib koʻring."],["Could not connect to KIROKU cloud. Check your connection and try again.","Не удалось подключиться к облаку KIROKU. Проверьте соединение и попробуйте снова.","KIROKU bulutiga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."],["Log in to enter KIROKU.","Войдите, чтобы открыть KIROKU.","KIROKUga kirish uchun tizimga kiring."],["Log in first.","Сначала войдите в аккаунт.","Avval tizimga kiring."],["Already in your list.","Уже в вашем списке.","Allaqachon roʻyxatingizda."],["Could not copy the list.","Не удалось скопировать список.","Roʻyxatni nusxalab boʻlmadi."],["Your list is empty.","Ваш список пуст.","Roʻyxatingiz boʻsh."],["List copied — paste it anywhere.","Список скопирован — вставьте куда угодно.","Roʻyxat nusxalandi — istalgan joyga qoʻying."],["Card removed.","Карточка удалена.","Karta oʻchirildi."],["The cover link must start with http:// or https://","Ссылка на обложку должна начинаться с http:// или https://","Muqova havolasi http:// yoki https:// bilan boshlanishi kerak"],["That image is too large (max 8 MB).","Изображение слишком большое (макс. 8 МБ).","Rasm juda katta (maks. 8 MB)."],["Gem updated.","Жемчужина обновлена.","Gavhar yangilandi."],["Gem added to your ranking.","Жемчужина добавлена в ваш рейтинг.","Gavhar reytingingizga qoʻshildi."],["Peaklist exported.","Пик-лист экспортирован.","Peaklist eksport qilindi."],["Full KIROKU backup exported.","Полная резервная копия KIROKU экспортирована.","KIROKUning toʻliq zaxira nusxasi eksport qilindi."],["That file has no gems in it.","В этом файле нет жемчужин.","Bu faylda gavharlar yoʻq."],["That JSON file does not look like a KIROKU list.","Этот JSON-файл не похож на список KIROKU.","Bu JSON fayl KIROKU roʻyxatiga oʻxshamaydi."],["Could not save sharing settings. Run the latest KIROKU SQL migration.","Не удалось сохранить настройки доступа. Запустите последнюю SQL-миграцию KIROKU.","Ulashish sozlamalarini saqlab boʻlmadi. Oxirgi KIROKU SQL migratsiyasini ishga tushiring."],["Enter a valid email address.","Введите корректный email.","Toʻgʻri email manzilini kiriting."],["Too many attempts. Please wait a minute and try again.","Слишком много попыток. Подождите минуту и повторите.","Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring."],["Could not reach the server. Check your connection and try again.","Не удалось связаться с сервером. Проверьте соединение и попробуйте снова.","Serverga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."],["We could not send the login email. Please try again.","Не удалось отправить письмо для входа. Попробуйте ещё раз.","Kirish xatini yuborib boʻlmadi. Qayta urinib koʻring."],["Enter the 6-digit code from your email.","Введите 6-значный код из письма.","Emailingizdagi 6 xonali kodni kiriting."],["That code is invalid or has expired. Request a new one.","Код неверный или просрочен. Запросите новый.","Kod notoʻgʻri yoki muddati tugagan. Yangisini soʻrang."],["Open the link in the same browser where you requested it, or request a new link here.","Откройте ссылку в том же браузере, где вы её запрашивали, или запросите новую здесь.","Havolani uni soʻragan brauzeringizda oching yoki shu yerda yangisini soʻrang."],["Could not reach the server. Check your connection and request a new link.","Не удалось связаться с сервером. Проверьте соединение и запросите новую ссылку.","Serverga ulanib boʻlmadi. Aloqani tekshirib, yangi havola soʻrang."],["That login link has expired or was already used. Request a new one.","Ссылка для входа просрочена или уже использована. Запросите новую.","Kirish havolasining muddati tugagan yoki ishlatilgan. Yangisini soʻrang."],["That login link is invalid. Request a new one.","Ссылка для входа недействительна. Запросите новую.","Kirish havolasi yaroqsiz. Yangisini soʻrang."],["That login link could not be used. Request a new one.","Эту ссылку для входа не удалось использовать. Запросите новую.","Bu kirish havolasidan foydalanib boʻlmadi. Yangisini soʻrang."],["Could not check your session. Check your connection and refresh the page.","Не удалось проверить сеанс. Проверьте соединение и обновите страницу.","Seansni tekshirib boʻlmadi. Aloqani tekshirib, sahifani yangilang."],["If that email has an account, a reset link is on its way.","Если у этого email есть аккаунт, ссылка для сброса уже в пути.","Agar bu emailda akkaunt boʻlsa, tiklash havolasi yoʻlda."],["Enter your email address.","Введите ваш email.","Email manzilingizni kiriting."],["Wrong email or password.","Неверный email или пароль.","Email yoki parol notoʻgʻri."],["Password must be at least 8 characters.","Пароль должен быть не короче 8 символов.","Parol kamida 8 ta belgidan iborat boʻlishi kerak."],["The two passwords do not match.","Пароли не совпадают.","Ikkala parol mos kelmadi."],["Password updated.","Пароль обновлён.","Parol yangilandi."],["Could not update the password. Request a new reset link.","Не удалось обновить пароль. Запросите новую ссылку для сброса.","Parolni yangilab boʻlmadi. Yangi tiklash havolasini soʻrang."],["Sending…","Отправка…","Yuborilmoqda…"],["Working…","Подождите…","Bajarilmoqda…"],["Checking…","Проверка…","Tekshirilmoqda…"],["Create a topic first.","Сначала создайте тему.","Avval mavzu yarating."],["You have reached the 24-topic limit.","Достигнут лимит в 24 темы.","24 ta mavzu chegarasiga yetdingiz."],["Topic saved.","Тема сохранена.","Mavzu saqlandi."],["Use a valid http(s) portrait URL.","Укажите корректную ссылку http(s) на портрет.","Portret uchun toʻgʻri http(s) havolasini kiriting."],["A topic can contain up to 120 characters.","В одной теме может быть до 120 персонажей.","Bitta mavzuda 120 tagacha personaj boʻlishi mumkin."],["Image must be smaller than 8 MB.","Изображение должно быть меньше 8 МБ.","Rasm 8 MB dan kichik boʻlishi kerak."],["Character removed.","Персонаж удалён.","Personaj oʻchirildi."],["Add anime to your list first.","Сначала добавьте аниме в список.","Avval roʻyxatingizga anime qoʻshing."],["Preparing your Top 5 card…","Готовим вашу карточку топ-5…","Top 5 kartangiz tayyorlanmoqda…"],["Create a character topic first.","Сначала создайте тему с персонажами.","Avval personaj mavzusini yarating."],["Preparing your tierlist image…","Готовим изображение тир-листа…","Tier list rasmi tayyorlanmoqda…"],["Could not create the image.","Не удалось создать изображение.","Rasmni yaratib boʻlmadi."],["Image saved.","Изображение сохранено.","Rasm saqlandi."],["Sharing is not available here. Use Save image instead.","Здесь недоступна функция «Поделиться». Используйте «Сохранить изображение».","Bu yerda ulashish mavjud emas. Oʻrniga «Rasmni saqlash» dan foydalaning."],["This browser cannot share image files. Use Save image.","Этот браузер не может делиться файлами изображений. Используйте «Сохранить изображение».","Bu brauzer rasm fayllarini ulasha olmaydi. «Rasmni saqlash» dan foydalaning."],["Image shared.","Изображение отправлено.","Rasm ulashildi."],["Could not share the image.","Не удалось поделиться изображением.","Rasmni ulashib boʻlmadi."],["Add at least two anime first.","Сначала добавьте хотя бы два аниме.","Avval kamida ikkita anime qoʻshing."],["Your ranking has been updated.","Ваш рейтинг обновлён.","Reytingingiz yangilandi."],["Photo updated.","Фото обновлено.","Rasm yangilandi."],["That file is not a usable image.","Этот файл не является подходящим изображением.","Bu fayl yaroqli rasm emas."],["Photo removed.","Фото удалено.","Rasm oʻchirildi."],["Profile saved.","Профиль сохранён.","Profil saqlandi."],["Could not save profile. Run KIROKU-PROFILE-MIGRATION.sql in Supabase first.","Не удалось сохранить профиль. Сначала запустите KIROKU-PROFILE-MIGRATION.sql в Supabase.","Profilni saqlab boʻlmadi. Avval Supabase'da KIROKU-PROFILE-MIGRATION.sql ni ishga tushiring."],["Run the KIROKU Lab SQL migration to sync character boards and trophies.","Запустите SQL-миграцию KIROKU Lab, чтобы синхронизировать доски персонажей и трофеи.","Personaj taxtalari va kuboklarni sinxronlash uchun KIROKU Lab SQL migratsiyasini ishga tushiring."]];
 ENTRIES=ENTRIES.concat([["Members", "Участники", "Aʼzolar"], ["Tap anyone to open their profile.", "Нажмите на участника, чтобы открыть профиль.", "Profilni ochish uchun aʼzoga bosing."], ["Open profile", "Открыть профиль", "Profilni ochish"], ["Back", "Назад", "Orqaga"], ["Archive", "Архив", "Arxiv"], ["Progress", "Прогресс", "Taraqqiyot"], ["Copy link", "Копировать ссылку", "Havolani nusxalash"], ["Profile link copied.", "Ссылка на профиль скопирована.", "Profil havolasi nusxalandi."], ["Public profile", "Публичный профиль", "Ommaviy profil"], ["Member", "Участник", "Aʼzo"], ["Developer", "Разработчик", "Dasturchi"], ["Your achievements", "Ваши достижения", "Sizning yutuqlaringiz"], ["Unlock them by using KIROKU. Other members see them on your public profile if you share achievements.", "Открывайте их, пользуясь KIROKU. Другие участники видят их в вашем публичном профиле, если вы делитесь достижениями.", "KIROKUdan foydalanib ularni oching. Yutuqlarni ulashsangiz, boshqa aʼzolar ularni ommaviy profilingizda koʻradi."], ["Visible on your public profile.", "Видно в вашем публичном профиле.", "Ommaviy profilingizda koʻrinadi."], ["Hidden from other members (see Visibility below).", "Скрыто от других участников (см. «Видимость» ниже).", "Boshqa aʼzolardan yashirilgan (pastdagi «Koʻrinish» boʻlimiga qarang)."], ["This is how other members see your profile. Change it in Profile → Visibility.", "Так другие участники видят ваш профиль. Измените это в Профиль → Видимость.", "Boshqa aʼzolar profilingizni shunday koʻradi. Buni Profil → Koʻrinish boʻlimida oʻzgartiring."], ["This member keeps their anime list private.", "Этот участник скрыл свой список аниме.", "Bu aʼzo anime roʻyxatini yopiq saqlaydi."], ["Loading list…", "Загрузка списка…", "Roʻyxat yuklanmoqda…"], ["Could not load this list. Press Refresh to try again.", "Не удалось загрузить список. Нажмите «Обновить», чтобы повторить.", "Roʻyxatni yuklab boʻlmadi. Qayta urinish uchun «Yangilash» tugmasini bosing."], ["This member could not be found.", "Участник не найден.", "Aʼzo topilmadi."], ["That member could not be found.", "Участник не найден.", "Aʼzo topilmadi."], ["No anime in this list yet.", "В этом списке пока нет аниме.", "Bu roʻyxatda hali anime yoʻq."], ["Archivist", "Архивариус", "Arxivchi"], ["Reach 50 anime titles", "Соберите 50 аниме", "50 ta anime toʻplang"], ["Finisher", "Финишёр", "Yakunlovchi"], ["Complete 10 anime", "Досмотрите 10 аниме", "10 ta animeni tugating"], ["Face of KIROKU", "Лицо KIROKU", "KIROKU yuzi"], ["Upload a profile photo", "Загрузите фото профиля", "Profil rasmini yuklang"], ["Explorer", "Исследователь", "Kashfiyotchi"], ["Open 3 member profiles", "Откройте 3 профиля участников", "3 ta aʼzo profilini oching"], ["Polyglot", "Полиглот", "Poliglot"], ["Try all three languages", "Попробуйте все три языка", "Uchala tilni sinab koʻring"]]);
+ENTRIES=ENTRIES.concat([
+ ["Home","Главная","Bosh sahifa"],
+ ["Explore anime","Найти аниме","Anime topish"],
+ ["Discover","Открытия","Kashfiyot"],
+ ["Browse trending anime and manga, or search any character — then add it straight to your rankings and tierlists.","Смотрите популярные аниме и мангу или ищите любого персонажа — и добавляйте их прямо в свои рейтинги и тирлисты.","Mashhur anime va mangani koʻring yoki istalgan personajni qidiring — va ularni bevosita reyting hamda tirlistlaringizga qoʻshing."],
+ ["Data from AniList","Данные AniList","Maʼlumot: AniList"],
+ ["Manga","Манга","Manga"],
+ ["Search anime…","Поиск аниме…","Anime qidirish…"],
+ ["Search manga…","Поиск манги…","Manga qidirish…"],
+ ["Search characters…","Поиск персонажей…","Personaj qidirish…"],
+ ["Search AniList","Поиск в AniList","AniListdan qidirish"],
+ ["Clear search","Очистить поиск","Qidiruvni tozalash"],
+ ["Browse type","Тип каталога","Katalog turi"],
+ ["Genres","Жанры","Janrlar"],
+ ["Sort","Сортировка","Saralash"],
+ ["Explore results","Результаты обзора","Kashfiyot natijalari"],
+ ["Best match","Лучшее совпадение","Eng mos"],
+ ["Popularity","Популярность","Mashhurlik"],
+ ["Top rated","Высокий рейтинг","Yuqori baho"],
+ ["Trending","В тренде","Trendda"],
+ ["Newest","Новинки","Yangilari"],
+ ["Results for","Результаты по запросу","Qidiruv natijalari"],
+ ["Browse","Каталог","Katalog"],
+ ["Most loved characters","Самые любимые персонажи","Eng sevimli personajlar"],
+ ["Type at least 2 characters to search.","Введите минимум 2 символа для поиска.","Qidirish uchun kamida 2 ta belgi kiriting."],
+ ["Spotlight","В центре внимания","Eʼtibor markazida"],
+ ["Trending now","Сейчас в тренде","Hozir trendda"],
+ ["This season","Этот сезон","Shu fasl"],
+ ["Popular this season","Популярное этого сезона","Shu faslning mashhurlari"],
+ ["Highest rated of all time","Лучшее за всё время","Barcha davrlarning eng yaxshilari"],
+ ["Upcoming","Скоро выйдут","Tez orada"],
+ ["Coming soon","Скоро на экранах","Tez kunda"],
+ ["Light novels","Ранобэ","Light novellar"],
+ ["Popular light novels","Популярные ранобэ","Mashhur light novellar"],
+ ["Trending manga","Манга в тренде","Trenddagi manga"],
+ ["Top rated manga","Лучшая манга","Eng yaxshi mangalar"],
+ ["Scroll left","Прокрутить влево","Chapga surish"],
+ ["Scroll right","Прокрутить вправо","Oʻngga surish"],
+ ["Details","Подробнее","Batafsil"],
+ ["Load more","Показать ещё","Yana yuklash"],
+ ["Retry","Повторить","Qayta urinish"],
+ ["Add to tierlist","В тирлист","Tirlistga qoʻshish"],
+ ["Character","Персонаж","Personaj"],
+ ["Light novel","Ранобэ","Light novel"],
+ ["Finished","Завершено","Tugagan"],
+ ["Releasing","Выходит","Chiqmoqda"],
+ ["Cancelled","Отменено","Bekor qilingan"],
+ ["Hiatus","Перерыв","Tanaffus"],
+ ["Movie","Фильм","Film"],
+ ["Special","Спешл","Maxsus"],
+ ["Music","Музыка","Musiqa"],
+ ["Novel","Ранобэ","Roman"],
+ ["One-shot","Ваншот","Bir qismli"],
+ ["TV Short","ТВ-шорт","TV qisqa"],
+ ["Action","Экшен","Jangari"],
+ ["Adventure","Приключения","Sarguzasht"],
+ ["Comedy","Комедия","Komediya"],
+ ["Drama","Драма","Drama"],
+ ["Fantasy","Фэнтези","Fantaziya"],
+ ["Horror","Ужасы","Dahshat"],
+ ["Mecha","Меха","Mecha"],
+ ["Mystery","Мистика","Sirli"],
+ ["Psychological","Психологическое","Psixologik"],
+ ["Romance","Романтика","Romantika"],
+ ["Sci-Fi","Фантастика","Ilmiy fantastika"],
+ ["Slice of Life","Повседневность","Kundalik hayot"],
+ ["Sports","Спорт","Sport"],
+ ["Supernatural","Сверхъестественное","Gʻayritabiiy"],
+ ["Thriller","Триллер","Triller"],
+ ["Status","Статус","Holat"],
+ ["Reading","Читаю","Oʻqiyapman"],
+ ["Plan to Read","В планах","Rejada"],
+ ["Topic","Тема","Mavzu"],
+ ["+ New topic…","+ Новая тема…","+ Yangi mavzu…"],
+ ["New topic name","Название новой темы","Yangi mavzu nomi"],
+ ["Name your new topic.","Назовите новую тему.","Yangi mavzuga nom bering."],
+ ["View on AniList","Открыть в AniList","AniListda ochish"],
+ ["Loading description…","Загрузка описания…","Tavsif yuklanmoqda…"],
+ ["No description available.","Описание недоступно.","Tavsif mavjud emas."],
+ ["No results found.","Ничего не найдено.","Hech narsa topilmadi."],
+ ["Try another spelling or a different filter.","Попробуйте другое написание или другой фильтр.","Boshqacha yozib koʻring yoki boshqa filtr tanlang."],
+ ["Could not reach AniList. Check your connection and try again.","Не удалось связаться с AniList. Проверьте соединение и попробуйте снова.","AniList bilan aloqa oʻrnatilmadi. Internetni tekshirib, qayta urinib koʻring."],
+ ["AniList is busy right now. Please try again in a moment.","AniList сейчас перегружен. Попробуйте чуть позже.","AniList hozir band. Birozdan soʻng qayta urinib koʻring."],
+ ["Already in this topic.","Уже в этой теме.","Bu mavzuda allaqachon bor."],
+ ["Your boards are still loading. Try again in a moment.","Ваши доски ещё загружаются. Повторите через мгновение.","Taxtalaringiz hali yuklanmoqda. Birozdan soʻng urinib koʻring."]]);
+ENTRIES=ENTRIES.concat([["Today","Сегодня","Bugun"],["Birthdays today","Именинники сегодня","Bugungi tugʻilgan kunlar"]]);
+ENTRIES=ENTRIES.concat([["Topics","Темы","Mavzular"],["Refresh","Обновить","Yangilash"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"]]);
 var EX={ru:new Map(),uz:new Map()};
 ENTRIES.forEach(function(e){EX.ru.set(e[0],e[1]);EX.uz.set(e[0],e[2]);});
 function plRu(n,a,b,c){n=Math.abs(n);var m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20))?b:c;}
@@ -1431,6 +1727,9 @@ P(/^Remove (.+) from your ranking\?$/,"Убрать «$1» из вашего р�
 P(/^Replace your current list of (\d+) with (\d+) imported gems\?$/,"Заменить ваш текущий список из $1 на $2 импортированных жемчужин?","Joriy $1 ta roʻyxatni $2 ta import qilingan gavhar bilan almashtiramizmi?");
 P(/^Delete “(.+)” and all its characters\?$/,"Удалить «$1» и всех её персонажей?","«$1» va undagi barcha personajlar oʻchirilsinmi?");
 P(/^Remove (.+) from this topic\?$/,"Убрать «$1» из этой темы?","«$1» ni bu mavzudan olib tashlaymizmi?");
+P(/^(\d+) episodes?$/,function(m){return m[1]+" "+plRu(+m[1],"серия","серии","серий");},"$1 ta qism");
+P(/^(\d+) chapters?$/,function(m){return m[1]+" "+plRu(+m[1],"глава","главы","глав");},"$1 ta bob");
+P(/^(.+) added to “(.+)”\.$/,"«$1» добавлен в тему «$2».","«$1» «$2» mavzusiga qoʻshildi.");
 var SH={ru:{"Anime ranking":"Рейтинг аниме","Character boards":"Доски персонажей","Achievements":"Достижения"},uz:{"Anime ranking":"Anime reytingi","Character boards":"Personaj taxtalari","Achievements":"Yutuqlar"}};
 P(/^(Anime ranking|Character boards|Achievements) are now (shared|private)\.$/,function(m){return SH.ru[m[1]]+(m[2]==="shared"?": теперь открыто для других.":": теперь скрыто.");},function(m){return SH.uz[m[1]]+(m[2]==="shared"?" endi boshqalarga ochiq.":" endi yopiq.");});
 P(/^(AMOLED|Light) theme applied\.$/,function(m){return m[1]==="AMOLED"?"Тема AMOLED применена.":"Светлая тема применена.";},function(m){return m[1]==="AMOLED"?"AMOLED mavzusi qoʻllandi.":"Yorugʻ mavzu qoʻllandi.";});
@@ -1445,7 +1744,7 @@ window.tx=function(s){if(cur==="en")return s;var out=trStr(String(s).trim().repl
 window.KI18N={get lang(){return cur;},trStr:trStr,setLang:null};
 if(typeof document==="undefined")return;
 
-var SKIP="script,style,textarea,input,.name,.note,.poster-fallback,.kx-watch-copy b,.kx-char b,.kx-duel-card strong,.kx-roll-card h3,.kx-roll-card p,.kx-profile-copy b,.kx-char-poster>span";
+var SKIP="script,style,textarea,input,.name,.note,.poster-fallback,.kx-watch-copy b,.kx-char b,.kx-duel-card strong,.kx-roll-card h3,.kx-roll-card p,.kx-profile-copy b,.kx-char-poster>span,.ex-title,.ex-spot-title,.ex-d-sub";
 function skipped(el){return !!(el&&el.closest&&el.closest(SKIP));}
 function trNode(node){
  if(skipped(node.parentNode))return;
@@ -1751,7 +2050,7 @@ function fillFriendPicker(){
 function fillFaPeople(){
  const el=$("faPeople"),sel=$("friendSelect");if(!el||!sel)return;
  const list=state.friendLists.filter(f=>f.user.sharing.share_anime),cur=sel.value;
- el.innerHTML=list.length?list.map(f=>{const n=f.user.display_name||f.user.username;return `<button class="fa-person" type="button" role="radio" aria-checked="${f.user.id===cur}" data-fa-person="${esc(f.user.id)}"><span class="fa-pav">${avatarInner(f.user)}</span><span class="nm">${esc(n)}</span></button>`;}).join(""):'<span class="fa-none">No shared anime lists yet</span>';
+ el.innerHTML=list.length?list.map(f=>{const n=f.user.display_name||f.user.username;return `<button class="fa-person" type="button" role="radio" aria-checked="${f.user.id===cur}" data-fa-person="${esc(f.user.id)}"><span class="fa-pav">${avatarInner(f.user)}</span><span class="nm">${esc(n)}</span>${devBadge(f.user)}</button>`;}).join(""):'<span class="fa-none">No shared anime lists yet</span>';
 }
 function syncFaPeople(){
  const sel=$("friendSelect"),el=$("faPeople");if(!sel||!el)return;
@@ -1773,7 +2072,7 @@ function renderFaChips(chosen){
 }
 function faCard(c,stats){
  const u=c.user,name=u.display_name||u.username;
- return `<div class="fa-card"><button class="fa-av av-btn" type="button" data-member="${esc(u.id)}" aria-label="Open profile">${avatarInner(u)}</button><div class="fa-who"><b>${esc(name)}</b><small>@${esc(u.username)}</small>${u.bio?`<p>${esc(u.bio)}</p>`:""}</div><button class="btn small fa-open" type="button" data-member="${esc(u.id)}"><i data-lucide="user-round"></i> Open profile</button>${stats?`<div class="fa-stats"><span><b>${stats[0]}</b><small>Anime</small></span><span><b>${stats[1]}</b><small>Favourites</small></span><span><b>${stats[2]}</b><small>Watching</small></span></div>`:""}</div>`;
+ return `<div class="fa-card"><button class="fa-av av-btn" type="button" data-member="${esc(u.id)}" aria-label="Open profile">${avatarInner(u)}</button><div class="fa-who"><b>${esc(name)}${devBadge(u)}</b><small>@${esc(u.username)}</small>${u.bio?`<p>${esc(u.bio)}</p>`:""}</div><button class="btn small fa-open" type="button" data-member="${esc(u.id)}"><i data-lucide="user-round"></i> Open profile</button>${stats?`<div class="fa-stats"><span><b>${stats[0]}</b><small>Anime</small></span><span><b>${stats[1]}</b><small>Favourites</small></span><span><b>${stats[2]}</b><small>Watching</small></span></div>`:""}</div>`;
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-fa-person],[data-fa-status],[data-fa-fav]");if(!b)return;
@@ -1785,16 +2084,21 @@ document.addEventListener("click",e=>{
  else if(b.dataset.faFav){const c=$("friendFavoritesOnly");c.checked=!c.checked;renderFriendArchive();}
 });
 function communityPeople(){return state.friendLists.filter(f=>f.user.sharing.share_tiers||f.user.sharing.share_trophies);}
+function fillCommunityPeople(people,cur){
+ const el=$("communityPeople");if(!el)return;
+ el.innerHTML=people.length?people.map(f=>{const n=f.user.display_name||f.user.username;return `<button class="fa-person" type="button" role="radio" aria-checked="${f.user.id===cur}" data-cm-person="${esc(f.user.id)}"><span class="fa-pav">${avatarInner(f.user)}</span><span class="nm">${esc(n)}</span>${devBadge(f.user)}</button>`;}).join(""):'<span class="fa-none">No shared boards yet</span>';
+}
 function renderCommunityPicker(previous){
  const select=$("communitySelect");if(!select)return;
  const people=communityPeople();
  select.innerHTML=people.length?people.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}</option>`).join(""):`<option value="">No shared boards yet</option>`;
  const keep=previous||select.value;
  if(people.some(f=>f.user.id===keep))select.value=keep;
+ fillCommunityPeople(people,select.value);
  renderCommunityBoard();
 }
 // ---- shared builders (community tab + member page) ----
-function charChipHTML(c){return `<div class="kx-char"><span class="kx-char-poster" data-kx-public="1" data-kx-name="${esc(c.name)}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></div>`;}
+function charChipHTML(c){return `<div class="kx-char"><span class="kx-char-poster" data-kx-public="1" data-kx-name="${esc(c.name)}" data-kx-from="${esc(c.from||"")}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></div>`;}
 function boardHTML(topic){return `<h4 class="kx-mini-title">${esc(topic.name)}</h4>`+KX_TIERS.concat([""]).map(t=>`<div class="kx-tier-row"><div class="kx-tier-label tier-${t.toLowerCase()||"unranked"}"><b>${t||"—"}</b></div><div class="kx-tier-drop">${topic.chars.filter(c=>c.tier===t).map(charChipHTML).join("")||'<span class="kx-tier-empty">Empty</span>'}</div></div>`).join("");}
 function hydrateBoard(el){el.querySelectorAll(".kx-char-poster[data-kx-public]").forEach(p=>{if(!p.querySelector("img"))kxQueueCharPoster(p.dataset.kxName,p);});}
 function achCardHTML(t,i,ts,withProg){
@@ -1809,9 +2113,11 @@ function renderCommunityBoard(){
  const select=$("communitySelect"),person=state.friendLists.find(f=>f.user.id===(select&&select.value)&&(f.user.sharing.share_tiers||f.user.sharing.share_trophies));
  if(!person){if(meta)meta.innerHTML="";board.innerHTML='<div class="empty">Choose a member to browse their shared boards.</div>';trophies.innerHTML='<div class="empty">Achievements appear here.</div>';return;}
  const name=person.user.display_name||person.user.username;
- const data=kxNorm(person.lab&&person.lab.tiers?person.lab:{tiers:{active:"",topics:[]},trophies:(person.lab&&person.lab.trophies)||{}}),topic=data.tiers.topics.find(t=>t.id===data.tiers.active)||data.tiers.topics[0];
+ const data=kxNorm(person.lab&&person.lab.tiers?person.lab:{tiers:{active:"",topics:[]},trophies:(person.lab&&person.lab.trophies)||{}}),topic=data.tiers.topics.find(t=>t.id===state.cmTopic)||data.tiers.topics.find(t=>t.id===data.tiers.active)||data.tiers.topics[0];
+ const tabs=$("communityTopics");
+ if(tabs)tabs.innerHTML=person.user.sharing.share_tiers&&data.tiers.topics.length>1?data.tiers.topics.map(t=>`<button class="kx-topic${topic&&t.id===topic.id?" active":""}" type="button" role="tab" aria-selected="${!!topic&&t.id===topic.id}" data-cm-topic="${esc(t.id)}">${esc(t.name)}</button>`).join(""):"";
  const count=KX_TROPHIES.filter(t=>data.trophies[t.id]).length;
- if(meta)meta.innerHTML=`<div class="kx-profile-strip"><button class="kx-profile-avatar av-btn" type="button" data-member="${esc(person.user.id)}" aria-label="Open profile">${avatarInner(person.user)}</button><div class="kx-profile-copy"><b>${esc(name)}</b><small>@${esc(person.user.username)} · COMMUNITY</small></div>${person.user.sharing.share_trophies?`<span class="kx-profile-stat"><b>${count}</b><small>Achievements</small></span>`:""}<button class="btn small" type="button" data-member="${esc(person.user.id)}"><i data-lucide="user-round"></i> Open profile</button></div>`;
+ if(meta)meta.innerHTML=`<div class="kx-profile-strip"><button class="kx-profile-avatar av-btn" type="button" data-member="${esc(person.user.id)}" aria-label="Open profile">${avatarInner(person.user)}</button><div class="kx-profile-copy"><b>${esc(name)}${devBadge(person.user)}</b><small>@${esc(person.user.username)} · COMMUNITY</small></div>${person.user.sharing.share_trophies?`<span class="kx-profile-stat"><b>${count}</b><small>Achievements</small></span>`:""}<button class="btn small" type="button" data-member="${esc(person.user.id)}"><i data-lucide="user-round"></i> Open profile</button></div>`;
  if(!person.user.sharing.share_tiers||!topic){
   board.innerHTML=`<div class="empty">${person.user.sharing.share_tiers?"No character topic shared yet.":"This member keeps character boards private."}</div>`;
  }else{board.innerHTML=boardHTML(topic);hydrateBoard(board);}
@@ -1867,7 +2173,7 @@ function personFor(id){
 }
 function renderMembers(){
  const el=$("membersStrip");if(!el)return;
- const chip=(u,me)=>{const name=u.display_name||u.username;return `<button class="member-chip${me?" me":""}" type="button" role="listitem" data-member="${esc(u.id)}" aria-label="${esc(name)}"><span class="member-av">${avatarInner(u)}</span><b>${esc(me?"You":name)}</b><small>@${esc(u.username)}</small></button>`;};
+ const chip=(u,me)=>{const name=u.display_name||u.username;return `<button class="member-chip${me?" me":""}" type="button" role="listitem" data-member="${esc(u.id)}" aria-label="${esc(name)}"><span class="member-av">${avatarInner(u)}</span><b>${esc(me?"You":name)}${devBadge(u)}</b><small>@${esc(u.username)}</small></button>`;};
  const sorted=state.friendLists.slice().sort((a,b)=>String(a.user.display_name||a.user.username).localeCompare(String(b.user.display_name||b.user.username)));
  el.innerHTML=(state.user?chip(state.user,true):"")+sorted.map(f=>chip(f.user,false)).join("");
  icons();
@@ -1950,7 +2256,7 @@ function renderMember(){
  const achSec=sh.share_trophies?`<div class="kx-trophies wide">${KX_TROPHIES.map((t,i)=>achCardHTML(t,i,data.trophies[t.id],false)).join("")}</div>`:'<div class="empty mp-private"><i data-lucide="lock"></i> This member keeps achievements private.</div>';
  root.innerHTML=back+
   (self?'<div class="mp-note"><i data-lucide="eye"></i><span>This is how other members see your profile. Change it in Profile → Visibility.</span></div>':"")+
-  `<div class="mp-hero"><div class="mp-av">${avatarInner(u)}</div><div class="mp-info"><span class="mp-role${u.role==="admin"?" dev":""}">${role}</span><h2 class="mp-name">${esc(name)}</h2><div class="mp-handle">@${esc(u.username)}</div>${u.bio?`<p class="mp-bio">${esc(u.bio)}</p>`:""}<div class="mp-actions"><button class="btn small" type="button" data-do="share-profile"><i data-lucide="link"></i> Copy link</button></div></div></div>`+
+  `<div class="mp-hero"><div class="mp-av">${avatarInner(u)}</div><div class="mp-info"><span class="mp-role${u.role==="admin"?" dev":""}">${role}</span><h2 class="mp-name">${esc(name)}${devBadge(u)}</h2><div class="mp-handle">@${esc(u.username)}</div>${u.bio?`<p class="mp-bio">${esc(u.bio)}</p>`:""}<div class="mp-actions"><button class="btn small" type="button" data-do="share-profile"><i data-lucide="link"></i> Copy link</button></div></div></div>`+
   `<div class="pf-stats mp-stats">${stats}</div>`+
   `<div class="section-title"><div><div class="eyebrow ic"><i data-lucide="layers"></i>Archive</div><h2>Anime ranking</h2></div></div>${animeSec}`+
   `<section class="kx-panel"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="users"></i>Characters</div><h3>Character tierlist</h3></div></div>${boardSec}</section>`+
@@ -2033,7 +2339,7 @@ async function loadAccount(session, welcome){
 function updateUserButton(){
  const btn=$("userButton"),out=$("logoutButton"),u=state.user;
  if(u){
-  btn.innerHTML=`<span class="nav-avatar">${avatarInner(u)}</span><span class="login-label">${esc(u.display_name||u.username)}</span>`;
+  btn.innerHTML=`<span class="nav-avatar">${avatarInner(u)}</span><span class="login-label">${esc(u.display_name||u.username)}</span>${devBadge(u)}`;
   out.style.display="inline-flex";
  }else{btn.innerHTML='<i data-lucide="user-round"></i><span class="login-label">Log in</span>';out.style.display="none";}
  icons();
@@ -2228,6 +2534,7 @@ function renderAll(){
   : "This tier list belongs to the developer, Ilya — only he can edit it. Like a gem? Add it to your own list.";
  renderFriendArchive();
  if(typeof kxRenderAll==="function"&&kxDataReady)kxRenderAll();
+ if(typeof exRefreshOwned==="function")exRefreshOwned();
  icons();
 }
 
@@ -2271,7 +2578,7 @@ document.addEventListener("error", e => {
   img.remove();
   const name = holder && holder.dataset.kxName;
   if (img.dataset.kxPosterFallback) {
-   if (name) { const cache=getJSON("kiroku_char_poster_cache",{}); delete cache[name]; setJSON("kiroku_char_poster_cache",cache); }
+   if (name) { const cache=getJSON("kiroku_char_poster_cache",{}); delete cache[kxPosterKey(name,holder.dataset.kxFrom)]; setJSON("kiroku_char_poster_cache",cache); }
    return;
   }
   if (name) kxQueueCharPoster(name, holder);
@@ -2466,7 +2773,7 @@ function importList(event){
 }
 
 /* ---------------- Views & navigation ---------------- */
-const VIEW_ORDER = ["home","builder","features","profile","member"];
+const VIEW_ORDER = ["home","explore","builder","features","profile","member"];
 let viewToken = 0;
 const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function showView(name, force){
@@ -2493,6 +2800,7 @@ function showView(name, force){
   }
   if (name === "profile") renderProfile();
   if (name === "member") renderMember();
+  if (name === "explore") exEnter();
   if (name === "home" || name === "builder") renderAll();
  };
  if (current && !sameView && !isLite() && !reducedMotion()) {
@@ -2935,11 +3243,23 @@ $("friendSelect").addEventListener("change", renderFriendArchive);
 $("friendStatusFilter").addEventListener("change", renderFriendArchive);
 $("friendFavoritesOnly").addEventListener("change", renderFriendArchive);
 $("communitySelect").addEventListener("change", () => renderCommunityBoard());
+$("communityPeople").addEventListener("click", e => {
+ const b=e.target.closest("[data-cm-person]");if(!b)return;
+ const sel=$("communitySelect");if(sel.value===b.dataset.cmPerson)return;
+ sel.value=b.dataset.cmPerson;state.cmTopic="";
+ $("communityPeople").querySelectorAll(".fa-person").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+ renderCommunityBoard();
+});
+$("communityTopics").addEventListener("click", e => {
+ const b=e.target.closest("[data-cm-topic]");if(!b)return;
+ state.cmTopic=b.dataset.cmTopic;renderCommunityBoard();
+});
 $("communityRefresh").addEventListener("click", async () => { await refreshFriendLists(true); showToast("Community boards refreshed."); });
 $("cardForm").addEventListener("submit", saveCard);
 $("jsonImport").addEventListener("change", importList);
 
 /* ---------------- Profile ---------------- */
+function devBadge(u){return u&&u.role==="admin"?'<span class="dev-badge" title="Developer">DEV</span>':"";}
 function avHue(str){let h=0;for(const ch of String(str||""))h=(h*31+ch.charCodeAt(0))%360;return h;}
 function avatarInner(u){
  const a=u&&u.avatar_url;
@@ -3088,7 +3408,15 @@ async function kxLoadExtraData(){
   kxDataReady=true;
   if(!kxMissingTableWarned){kxMissingTableWarned=true;showToast("Run the KIROKU Lab SQL migration to sync character boards and trophies.");}
  }
+ kxResetCovers();
  kxNoteLang();kxRenderAll();
+}
+// One-time clean-up: every stored character cover (except photos you uploaded yourself) is dropped and re-fetched from AniList.
+function kxResetCovers(){
+ const flag="kiroku_charcovers_v3_"+state.user.username.toLowerCase();
+ if(rawGet(flag))return;rawSet(flag,"1");rawDel("kiroku_char_poster_cache");
+ let n=0;kxData.tiers.topics.forEach(t=>t.chars.forEach(c=>{if(c.image&&!/^data:/i.test(c.image)){c.image="";n++;}}));
+ if(n)kxSaveExtraData(true);
 }
 async function kxSaveExtraData(silent){
  if(!state.user||!kxDataReady)return;
@@ -3132,7 +3460,9 @@ function kxFindChar(id){for(const t of kxData.tiers.topics){const c=t.chars.find
 // Character portraits use AniList's Character search first, then Jikan's character endpoint.
 // Requests are deduplicated and cached locally so rendering a board does not spam either API.
 const kxCharPosterInflight=new Map(),kxCharPosterQueue=[];let kxCharPosterBusy=false;
-function kxQueueCharPoster(name,element){const key=String(name||"").trim();if(!key||!element)return;const cache=getJSON("kiroku_char_poster_cache",{});if(cache[key]){kxAttachCharPoster(element,cache[key]);return;}if(kxCharPosterInflight.has(key)){kxCharPosterInflight.get(key).push(element);return;}kxCharPosterInflight.set(key,[element]);kxCharPosterQueue.push(key);kxPumpCharPosters();}
+const KX_SEP="\u241f";
+function kxPosterKey(name,from){return String(name||"").trim()+KX_SEP+String(from||"").trim();}
+function kxQueueCharPoster(name,element){if(!String(name||"").trim()||!element)return;const key=kxPosterKey(name,element.dataset&&element.dataset.kxFrom);const cache=getJSON("kiroku_char_poster_cache",{});if(cache[key]){kxAttachCharPoster(element,cache[key]);return;}if(kxCharPosterInflight.has(key)){kxCharPosterInflight.get(key).push(element);return;}kxCharPosterInflight.set(key,[element]);kxCharPosterQueue.push(key);kxPumpCharPosters();}
 function kxAttachCharPoster(element,url){if(!document.body.contains(element)||element.querySelector("img"))return;const im=new Image();im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.dataset.kxPosterFallback="1";im.src=url;element.appendChild(im);}
 async function kxAniListCharacter(query){
  try{
@@ -3159,14 +3489,33 @@ async function kxLookupCharPoster(name){
  url=await kxAniListCharacter(alt);if(url)return url;
  return kxJikanCharacter(alt);
 }
-async function kxPumpCharPosters(){if(kxCharPosterBusy)return;kxCharPosterBusy=true;while(kxCharPosterQueue.length){const key=kxCharPosterQueue.shift();let url="";try{url=await kxLookupCharPoster(key);}catch(e){}if(url){const cache=getJSON("kiroku_char_poster_cache",{});cache[key]=url;setJSON("kiroku_char_poster_cache",cache);}const targets=kxCharPosterInflight.get(key)||[];kxCharPosterInflight.delete(key);let kxDirty=false;targets.forEach(el=>{if(!url)return;kxAttachCharPoster(el,url);const id=el.dataset&&el.dataset.kxPoster;if(!id||!/^https:\/\//i.test(url))return;kxData.tiers.topics.forEach(tp=>tp.chars.forEach(ch=>{if(ch.id===id&&!cleanImg(ch.image)){ch.image=url;kxDirty=true;}}));});if(kxDirty)kxSaveExtraData(true);await new Promise(r=>setTimeout(r,450));}kxCharPosterBusy=false;}
+const kxNorm2=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+// One GraphQL request resolves up to 12 portraits. Exact-name hits win, then the one from the same series.
+async function kxAniListBatch(keys){
+ const vars={},defs=[],body=[];
+ keys.forEach((k,i)=>{vars["s"+i]=k.split(KX_SEP)[0];defs.push("$s"+i+":String");body.push("c"+i+":Page(perPage:6){characters(search:$s"+i+"){name{full} image{large} media(perPage:4,sort:POPULARITY_DESC){nodes{title{romaji english native}}}}}");});
+ const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query:"query("+defs.join(",")+"){"+body.join(" ")+"}",variables:vars})});
+ if(!r.ok)return{};
+ const j=await r.json(),d=(j&&j.data)||{},out={};
+ keys.forEach((k,i)=>{
+  const parts=k.split(KX_SEP),name=kxNorm2(parts[0]),from=kxNorm2(parts[1]),list=((d["c"+i]&&d["c"+i].characters)||[]).filter(c=>c&&c.image&&c.image.large&&!/default\.jpg$/.test(c.image.large));
+  if(!list.length)return;
+  const exact=list.filter(c=>kxNorm2(c.name&&c.name.full)===name),pool=exact.length?exact:list;
+  let best=null;
+  if(from)best=pool.find(c=>((c.media&&c.media.nodes)||[]).some(n=>{const t=n.title||{};return[t.romaji,t.english,t.native].some(x=>{const y=kxNorm2(x);return y&&(y===from||y.includes(from)||from.includes(y));});}));
+  best=best||pool[0];
+  if(best)out[k]=best.image.large;
+ });
+ return out;
+}
+async function kxPumpCharPosters(){if(kxCharPosterBusy)return;kxCharPosterBusy=true;while(kxCharPosterQueue.length){const keys=kxCharPosterQueue.splice(0,12);let found={};try{found=await kxAniListBatch(keys);}catch(e){}for(const key of keys){let url=found[key]||"";if(!url){try{url=await kxLookupCharPoster(key.split(KX_SEP)[0]);}catch(e){}}if(url){const cache=getJSON("kiroku_char_poster_cache",{});cache[key]=url;setJSON("kiroku_char_poster_cache",cache);}const targets=kxCharPosterInflight.get(key)||[];kxCharPosterInflight.delete(key);let kxDirty=false;targets.forEach(el=>{if(!url)return;kxAttachCharPoster(el,url);const id=el.dataset&&el.dataset.kxPoster;if(!id||!/^https:\/\//i.test(url))return;kxData.tiers.topics.forEach(tp=>tp.chars.forEach(ch=>{if(ch.id===id&&!cleanImg(ch.image)){ch.image=url;kxDirty=true;}}));});if(kxDirty)kxSaveExtraData(true);}await new Promise(r=>setTimeout(r,300));}kxCharPosterBusy=false;}
 
 function kxRenderTiers(){
  const tabs=$("kxTopics"),board=$("kxTierBoard"),topic=kxTopic();if(!tabs||!board)return;
  tabs.innerHTML=kxData.tiers.topics.map(t=>`<button class="kx-topic ${t.id===kxData.tiers.active?"active":""}" type="button" data-kx-topic="${esc(t.id)}">${esc(t.name)}</button>`).join("");
  if(!topic){$("kxTopicName").textContent="No topics yet";$("kxTopicCount").textContent="Create a topic to begin";board.innerHTML='<div class="kx-empty">Your character universe starts here. Create a topic and add your first character.</div>';return;}
  $("kxTopicName").textContent=topic.name;$("kxTopicCount").textContent=topic.chars.length+" characters";
- const chip=c=>`<button class="kx-char" type="button" draggable="true" data-kx-char="${esc(c.id)}"><span class="kx-char-poster" data-kx-poster="${esc(c.id)}" data-kx-name="${esc(c.name)}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></button>`;
+ const chip=c=>`<button class="kx-char" type="button" draggable="true" data-kx-char="${esc(c.id)}"><span class="kx-char-poster" data-kx-poster="${esc(c.id)}" data-kx-name="${esc(c.name)}" data-kx-from="${esc(c.from||"")}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></button>`;
  board.innerHTML=KX_TIERS.map((tier,i)=>`<div class="kx-tier-row"><div class="kx-tier-label tier-${tier.toLowerCase()}"><b>${tier}</b></div><div class="kx-tier-drop" data-kx-drop="${tier}">${topic.chars.filter(c=>c.tier===tier).map(chip).join("")||'<span class="kx-tier-empty">Drop characters here</span>'}</div></div>`).join("")+`<div class="kx-tier-row kx-unranked"><div class="kx-tier-label"><b>—</b></div><div class="kx-tier-drop" data-kx-drop="">${topic.chars.filter(c=>!c.tier).map(chip).join("")||'<span class="kx-tier-empty">Unranked characters appear here</span>'}</div></div>`;
  topic.chars.forEach(c=>{if(cleanImg(c.image))return;const el=board.querySelector(`[data-kx-poster="${CSS.escape(c.id)}"]`);if(el)kxQueueCharPoster(c.name,el);});
 }
@@ -3252,7 +3601,7 @@ async function kxExportTiers(){
   x.fillStyle=P.a;x.fillRect(30,y,L,heights[i]);x.fillStyle=P.base;
   x.font=tiers[i]?"800 58px ui-monospace,monospace":"800 42px ui-monospace,monospace";
   x.fillText(tiers[i]||"—",65,y+76);
-  const imgs=await Promise.all(rows[i].map(c=>kxLoadCanvasImage(cleanImg(c.image)||getJSON("kiroku_char_poster_cache",{})[c.name]||"")));
+  const imgs=await Promise.all(rows[i].map(c=>kxLoadCanvasImage(cleanImg(c.image)||getJSON("kiroku_char_poster_cache",{})[kxPosterKey(c.name,c.from)]||"")));
   rows[i].forEach((c,j)=>{
    const xx=170+(j%cols)*(C+G),yy=y+12+Math.floor(j/cols)*160,im=imgs[j];
    if(im){const s=Math.max(C/im.width,C/im.height),sw=C/s,sh=C/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,xx,yy,C,C);}
@@ -3328,6 +3677,459 @@ const kxOriginalPickTheme=pickTheme;pickTheme=function(theme){const before=docum
 // Export / import include character boards and achievements in the same portable JSON backup.
 exportList=function(){if(!state.user){showToast("Log in first.");return;}const payload={app:"KIROKU",version:4,exported:new Date().toISOString(),user:state.user.username,anime:state.anime,extras:kxData};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kiroku-"+state.user.username+"-backup.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);showToast("Full KIROKU backup exported.");};
 
+/* ============================================================
+   EXPLORE — AniList showcase + search (anime, manga, characters).
+   Lazy: nothing is requested until the page is opened (or the tab
+   is hovered). One GraphQL request per showcase; results cached in
+   memory + sessionStorage; stale requests are aborted.
+   ============================================================ */
+const EX_API="https://graphql.anilist.co";
+const EX_TTL=20*60*1000, EX_PAGE=24;
+const EX_GENRES=["Action","Adventure","Comedy","Drama","Fantasy","Horror","Mecha","Music","Mystery","Psychological","Romance","Sci-Fi","Slice of Life","Sports","Supernatural","Thriller"];
+const EX_MEDIA="id type title{romaji english} coverImage{large} format status episodes chapters seasonYear startDate{year} averageScore genres";
+const EX_FMT={TV:"TV",TV_SHORT:"TV Short",MOVIE:"Movie",SPECIAL:"Special",OVA:"OVA",ONA:"ONA",MUSIC:"Music",MANGA:"Manga",NOVEL:"Novel",ONE_SHOT:"One-shot"};
+const EX_STATUS={FINISHED:["completed","check-circle","Finished"],RELEASING:["watching","eye","Releasing"],NOT_YET_RELEASED:["plan_to_watch","bookmark","Upcoming"],HIATUS:["on_hold","pause-circle","Hiatus"],CANCELLED:["dropped","x-circle","Cancelled"]};
+const EX_RAILS={
+ ANIME:[["trending","flame","Trending","Trending now"],["season","tv","This season","Popular this season"],["top","crown","Top rated","Highest rated of all time"],["upcoming","clock","Upcoming","Coming soon"]],
+ MANGA:[["trending","flame","Trending","Trending manga"],["top","crown","Top rated","Top rated manga"],["novels","book-open","Light novels","Popular light novels"]]
+};
+const EX_DETAIL_Q="query($id:Int){Media(id:$id){description(asHtml:false) episodes chapters status averageScore genres studios(isMain:true){nodes{name}}}}";
+const EX_CHAR_Q="query($id:Int){Character(id:$id){description(asHtml:false) favourites}}";
+const exStore=new Map(), exCache=new Map();
+const exS={dir:"",prefixP:null,type:"ANIME",q:"",sort:"SEARCH_MATCH",genre:"",page:0,hasNext:false,token:0,ctl:null,started:false,warmed:false,busy:false};
+let exCur=null, exDetailToken=0, exTimer=0;
+
+/* ---------- AniList transport ---------- */
+async function exGql(query,variables,signal){
+ const key=query+JSON.stringify(variables||{});
+ if(exCache.has(key))return exCache.get(key);
+ for(let attempt=0;attempt<2;attempt++){
+  let r;
+  try{r=await fetch(EX_API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query,variables}),signal});}
+  catch(e){if(e&&e.name==="AbortError")throw e;throw new Error("network");}
+  if(r.status===429){
+   if(attempt===0){const wait=Math.min(5,Number(r.headers.get("Retry-After"))||2);await new Promise(ok=>setTimeout(ok,wait*1000));continue;}
+   throw new Error("busy");
+  }
+  let j=null;try{j=await r.json();}catch(e){}
+  if(!r.ok||!j||!j.data)throw new Error(r.status>=500?"network":"bad");
+  if(exCache.size>80)exCache.delete(exCache.keys().next().value);
+  exCache.set(key,j.data);
+  return j.data;
+ }
+ throw new Error("busy");
+}
+
+/* ---------- text helpers ---------- */
+// AniList descriptions carry <br>, <i>, markdown and ~!spoilers!~ — spoilers are dropped entirely.
+function exClean(raw){
+ let s=String(raw||"").replace(/~!([\s\S]*?)!~/g,"").replace(/<br\s*\/?>/gi,"\n");
+ try{s=new DOMParser().parseFromString(s,"text/html").body.textContent||"";}catch(e){s=s.replace(/<[^>]*>/g,"");}
+ return s.replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/(__|\*\*|~~)/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function exShort(s,n,keepLines){
+ s=String(s||"");if(!keepLines)s=s.replace(/\s+/g," ");s=s.trim();
+ if(s.length<=n)return s;
+ const c=s.slice(0,n),i=c.lastIndexOf(" ");
+ return (i>n*.6?c.slice(0,i):c).replace(/[,;:.\-–—\s]+$/,"")+"…";
+}
+
+/* ---------- normalising ---------- */
+function exMediaItem(m){
+ if(!m||!m.id)return null;
+ const t=m.title||{},kind=m.type==="MANGA"?"MANGA":"ANIME",title=t.english||t.romaji||"Untitled",key=kind+":"+m.id;
+ const it=exStore.get(key)||{};
+ Object.assign(it,{key,kind,id:m.id,title,alt:t.romaji&&t.romaji!==title?t.romaji:"",image:(m.coverImage&&m.coverImage.large)||"",format:m.format||"",status:m.status||"",eps:m.episodes||0,ch:m.chapters||0,year:m.seasonYear||(m.startDate&&m.startDate.year)||0,score:m.averageScore||0,genres:m.genres||[],pop:m.popularity||0});
+ if(m.bannerImage)it.banner=m.bannerImage;
+ if(m.description)it.desc=exClean(m.description);
+ exStore.set(key,it);return it;
+}
+function exCharItem(c){
+ if(!c||!c.id)return null;
+ const first=c.media&&c.media.nodes&&c.media.nodes[0];
+ if(first&&first.isAdult)return null;
+ const n=c.name||{},ft=(first&&first.title)||{},img=(c.image&&c.image.large)||"",key="CHAR:"+c.id;
+ const it=exStore.get(key)||{};
+ Object.assign(it,{key,kind:"CHAR",id:c.id,title:n.full||n.native||"Unknown",alt:n.native&&n.native!==n.full?n.native:"",from:ft.english||ft.romaji||"",image:/default\.jpg$/.test(img)?"":img,fav:c.favourites||0});
+ exStore.set(key,it);return it;
+}
+function exRestore(vm){
+ const put=it=>{if(it&&it.key)exStore.set(it.key,Object.assign(exStore.get(it.key)||{},it));};
+ if(vm.spot)put(vm.spot);vm.rails.forEach(r=>r.items.forEach(put));
+}
+
+/* ---------- showcase (one request per tab, cached) ---------- */
+function exSeason(){const d=new Date();return{season:["WINTER","SPRING","SUMMER","FALL"][Math.floor(d.getMonth()/3)],year:d.getFullYear()};}
+async function exShowcase(type,signal){
+ const ck="kiroku_ex_show_"+type;
+ try{const c=JSON.parse(sessionStorage.getItem(ck)||"null");if(c&&c.v&&Date.now()-c.t<EX_TTL){exRestore(c.v);return c.v;}}catch(e){}
+ const page=(alias,args,extra)=>`${alias}:Page(page:1,perPage:${extra&&extra.n||18}){media(type:${type},${args},isAdult:false){${EX_MEDIA}${extra&&extra.f?" "+extra.f:""}}}`;
+ let q,vars={},topMin;
+ if(type==="ANIME"){
+  const s=exSeason();vars={season:s.season,year:s.year};topMin=20000;
+  q=`query($season:MediaSeason,$year:Int){
+   ${page("spot","sort:TRENDING_DESC",{n:6,f:"bannerImage description(asHtml:false)"})}
+   ${page("trending","sort:TRENDING_DESC")}
+   ${page("season","season:$season,seasonYear:$year,sort:POPULARITY_DESC")}
+   ${page("top","sort:SCORE_DESC",{n:40,f:"popularity"})}
+   ${page("upcoming","status:NOT_YET_RELEASED,sort:POPULARITY_DESC")}
+  }`;
+ }else{
+  topMin=8000;
+  q=`query{
+   ${page("trending","sort:TRENDING_DESC")}
+   ${page("top","sort:SCORE_DESC",{n:40,f:"popularity"})}
+   ${page("novels","format:NOVEL,sort:POPULARITY_DESC")}
+  }`;
+ }
+ const d=await exGql(q,vars,signal);
+ const list=k=>((d[k]&&d[k].media)||[]).map(exMediaItem).filter(Boolean);
+ const vm={spot:null,rails:[]};
+ if(type==="ANIME"){const sp=list("spot");vm.spot=sp.find(x=>x.banner&&x.desc)||sp.find(x=>x.desc)||sp[0]||null;}
+ EX_RAILS[type].forEach(def=>{
+  let items=list(def[0]);
+  if(def[0]==="top")items=items.filter(x=>x.pop>=topMin).slice(0,18);
+  if(items.length)vm.rails.push({id:def[0],icon:def[1],eyebrow:def[2],title:def[3],items});
+ });
+ try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),v:vm}));}catch(e){}
+ return vm;
+}
+
+/* ---------- HTML builders ---------- */
+const exFmtHTML=f=>EX_FMT[f]?`<span>${EX_FMT[f]}</span>`:"";
+function exMetaHTML(it){
+ if(it.kind==="CHAR")return esc(it.from||"");
+ return [exFmtHTML(it.format),it.year?String(it.year):""].filter(Boolean).join(" · ");
+}
+function exChipsHTML(it){
+ const out=[];
+ if(it.score)out.push(`<span class="tag" style="--tc:var(--gold)"><i data-lucide="star"></i>${(it.score/10).toFixed(1)}</span>`);
+ if(EX_FMT[it.format])out.push(`<span class="tag" style="--tc:var(--p4)">${EX_FMT[it.format]}</span>`);
+ const st=EX_STATUS[it.status];
+ if(st)out.push(`<span class="watch-status status-${st[0]}"><i data-lucide="${st[1]}"></i>${st[2]}</span>`);
+ if(it.year)out.push(`<span class="tag">${it.year}</span>`);
+ return out.join("");
+}
+const EX_ADD_BTN=(label,doneLabel)=>`<i class="ic-add" data-lucide="plus"></i><i class="ic-done" data-lucide="check"></i><span class="t-add">${label}</span><span class="t-done">${doneLabel}</span>`;
+function exCardHTML(it){
+ const img=cleanImg(it.image),isC=it.kind==="CHAR",key=esc(it.key);
+ return `<article class="ex-card${isC?" ex-char":""}" data-key="${key}" role="listitem">
+  <div class="ex-pw">
+   <button class="ex-poster" type="button" data-ex-open="${key}" aria-label="${esc(it.title)}"><span class="ex-fb">${esc(Array.from(it.title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${it.score?`<span class="ex-score"><i data-lucide="star"></i>${(it.score/10).toFixed(1)}</span>`:""}</button>
+   <button class="icon-btn ex-add" type="button" data-ex-add="${key}" aria-label="${isC?"Add to tierlist":"Add to my list"}" title="${isC?"Add to tierlist":"Add to my list"}"><i class="ic-add" data-lucide="plus"></i><i class="ic-done" data-lucide="check"></i></button>
+  </div>
+  <div class="ex-meta"><b class="ex-title">${esc(it.title)}</b><small>${exMetaHTML(it)}</small></div>
+ </article>`;
+}
+function exRailHTML(r){
+ return `<section class="ex-rail" aria-label="${esc(r.title)}"><div class="ex-rail-head"><div><div class="eyebrow ic"><i data-lucide="${r.icon}"></i>${r.eyebrow}</div><h3>${r.title}</h3></div><div class="ex-rail-nav"><button class="icon-btn" type="button" data-ex-scroll="-1" aria-label="Scroll left"><i data-lucide="arrow-left"></i></button><button class="icon-btn" type="button" data-ex-scroll="1" aria-label="Scroll right"><i data-lucide="arrow-right"></i></button></div></div><div class="ex-strip" role="list">${r.items.map(exCardHTML).join("")}</div></section>`;
+}
+function exSpotHTML(it){
+ const img=cleanImg(it.image),ban=isLite()?"":cleanImg(it.banner),key=esc(it.key);
+ return `<article class="ex-spot" data-key="${key}">
+  ${ban?`<div class="ex-spot-bg"><img class="cover" src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer"></div>`:""}
+  <div class="ex-spot-body"><div class="eyebrow ic"><i data-lucide="sparkles"></i>Spotlight</div>
+   <h3 class="ex-spot-title">${esc(it.title)}</h3>
+   <div class="chip-row">${exChipsHTML(it)}</div>
+   ${it.desc?`<p class="ex-spot-desc">${esc(exShort(it.desc,280))}</p>`:""}
+   <div class="ex-spot-actions"><button class="btn primary" type="button" data-ex-add="${key}">${EX_ADD_BTN("Add to my list","In your list")}</button><button class="btn" type="button" data-ex-open="${key}"><i data-lucide="eye"></i> Details</button></div></div>
+  ${img?`<div class="ex-spot-cover"><img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer"></div>`:""}
+ </article>`;
+}
+const exSkel=(kind)=>{
+ const card='<div class="ex-card ex-skel'+(exS.type==="CHAR"?" ex-char":"")+'"><div class="ex-poster-s"></div><i></i><i></i></div>';
+ return kind==="rail"?`<div class="ex-rail" aria-hidden="true"><div class="ex-strip">${card.repeat(8)}</div></div>`:`<div class="ex-grid" aria-hidden="true">${card.repeat(12)}</div>`;
+};
+function exErrHTML(code){
+ const msg=code==="busy"?"AniList is busy right now. Please try again in a moment.":"Could not reach AniList. Check your connection and try again.";
+ return `<div class="empty ex-empty"><strong>${msg}</strong><br><button class="btn small" type="button" data-ex-retry><i data-lucide="refresh-cw"></i> Retry</button></div>`;
+}
+function exStatusHTML(info){
+ const total=info&&info.total?`<small>· ${Number(info.total).toLocaleString()}</small>`:"";
+ if(exS.q)return `<span>Results for</span><b>“${esc(exS.q)}”</b>${total}`;
+ if(exS.type==="CHAR")return `<span>Most loved characters</span>`;
+ return `<span>Browse</span>${exS.genre?`<b>${esc(exS.genre)}</b>`:""}${total}`;
+}
+
+/* ---------- ownership (cards flip to “In your list” without a re-render) ---------- */
+function exOwnedSets(){
+ const titles=new Set();
+ state.anime.forEach(a=>{titles.add(String(a.title).toLowerCase());if(a.search)titles.add(String(a.search).toLowerCase());});
+ return{titles};
+}
+const exIsOwned=(it,sets)=>{if(!it||it.kind==="CHAR")return false;sets=sets||exOwnedSets();return sets.titles.has(it.title.toLowerCase())||(!!it.alt&&sets.titles.has(it.alt.toLowerCase()));};
+function exRefreshOwned(){
+ const root=$("view-explore");if(!root||!exStore.size)return;
+ const sets=exOwnedSets();
+ root.querySelectorAll(".ex-card[data-key],.ex-spot[data-key]").forEach(el=>{
+  const it=exStore.get(el.dataset.key);if(!it||it.kind==="CHAR")return;
+  const on=exIsOwned(it,sets);
+  if(el.classList.contains("is-added")===on)return;
+  el.classList.toggle("is-added",on);
+  const b=el.querySelector(".ex-add");
+  if(b){const t=tx(on?"In your list":"Add to my list");b.setAttribute("aria-label",t);b.title=t;}
+ });
+ exSyncModalState();
+}
+
+/* ---------- controls ---------- */
+function exSetPlaceholder(){
+ const el=$("exSearch"),t=exS.type;
+ if(el.__enA)el.__enA.placeholder=undefined;
+ el.setAttribute("placeholder",tx(t==="ANIME"?"Search anime…":t==="MANGA"?"Search manga…":"Search characters…"));
+}
+function exSyncControls(){
+ const isC=exS.type==="CHAR";
+ document.querySelector(".ex-types").style.setProperty("--ex-i",String(["ANIME","MANGA","CHAR"].indexOf(exS.type)));
+ document.querySelectorAll("[data-ex-type]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.exType===exS.type?"true":"false"));
+ document.querySelectorAll("[data-ex-genre]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.exGenre===exS.genre?"true":"false"));
+ $("exGenres").hidden=isC;$("exSort").hidden=isC;
+ $("exSort").closest(".ex-bar").classList.toggle("no-sort",isC);
+ $("exClear").hidden=!$("exSearch").value;
+ exSetPlaceholder();
+}
+function exSetBody(html,anim){
+ const b=$("exBody");
+ b.className="ex-body"+(anim&&exS.dir?" sw-"+exS.dir:"");
+ if(anim)exS.dir="";
+ b.innerHTML=html;icons();exRefreshOwned();
+}
+
+/* ---------- loading ---------- */
+async function exReload(){
+ const token=++exS.token;
+ if(exS.ctl)exS.ctl.abort();
+ const ctl=exS.ctl=new AbortController();
+ exS.page=0;exS.hasNext=false;exS.busy=false;
+ $("exMore").hidden=true;
+ exSyncControls();
+ const showcase=exS.type!=="CHAR"&&!exS.q&&!exS.genre&&exS.sort==="SEARCH_MATCH";
+ $("exStatus").innerHTML=showcase?"":exStatusHTML(null);
+ exSetBody(exSkel(showcase?"rail":"grid"));
+ exS.prefixP=(exS.type==="CHAR"&&!exS.q)?exBirthdays(ctl.signal):null;
+ try{
+  if(showcase){
+   const vm=await exShowcase(exS.type,ctl.signal);
+   if(token!==exS.token)return;
+   exSetBody((vm.spot?exSpotHTML(vm.spot):"")+vm.rails.map(exRailHTML).join("")||`<div class="empty ex-empty"><strong>No results found.</strong></div>`,true);
+   exPrefetch();
+  }else await exBrowse(token,ctl,true);
+ }catch(e){
+  if(token!==exS.token||(e&&e.name==="AbortError"))return;
+  $("exStatus").innerHTML="";
+  exSetBody(exErrHTML(e&&e.message),true);
+ }
+}
+async function exBrowse(token,ctl,first){
+ const page=exS.page+1,isC=exS.type==="CHAR";
+ let items,info;
+ if(isC){
+  const d=await exGql(`query($p:Int,$s:String,$sort:[CharacterSort]){Page(page:$p,perPage:${EX_PAGE}){pageInfo{hasNextPage total} characters(search:$s,sort:$sort){id name{full native} image{large} favourites media(perPage:1,sort:POPULARITY_DESC){nodes{title{romaji english} isAdult}}}}}`,{p:page,s:exS.q||undefined,sort:[exS.q?"SEARCH_MATCH":"FAVOURITES_DESC"]},ctl.signal);
+  items=(d.Page.characters||[]).map(exCharItem).filter(Boolean);info=d.Page.pageInfo;
+ }else{
+  const sort=exS.sort==="SEARCH_MATCH"&&!exS.q?"POPULARITY_DESC":exS.sort;
+  const d=await exGql(`query($p:Int,$t:MediaType,$s:String,$sort:[MediaSort],$g:String){Page(page:$p,perPage:${EX_PAGE}){pageInfo{hasNextPage total} media(type:$t,search:$s,sort:$sort,genre:$g,isAdult:false){${EX_MEDIA}}}}`,{p:page,t:exS.type,s:exS.q||undefined,sort:[sort],g:exS.genre||undefined},ctl.signal);
+  items=(d.Page.media||[]).map(exMediaItem).filter(Boolean);info=d.Page.pageInfo;
+ }
+ if(token!==exS.token)return;
+ exS.page=page;exS.hasNext=!!(info&&info.hasNextPage);
+ const cards=items.map(exCardHTML).join("");
+ if(first){
+  $("exStatus").innerHTML=exStatusHTML(info);
+  const pre=exS.prefixP?await exS.prefixP:"";
+  if(token!==exS.token)return;
+  exSetBody(items.length?pre+`<div class="ex-grid${isC?" ex-grid-c":""}" role="list">${cards}</div>`:`<div class="empty ex-empty"><strong>No results found.</strong><br>Try another spelling or a different filter.</div>`,true);
+ }else{
+  const grid=$("exBody").querySelector(".ex-grid");
+  if(grid){grid.insertAdjacentHTML("beforeend",cards);icons();exRefreshOwned();}
+ }
+ $("exMore").hidden=!exS.hasNext;
+}
+
+/* ---------- characters: birthdays today (separate request — failure never blocks the page) ---------- */
+async function exBirthdays(signal){
+ try{
+  const d=await exGql(`query{Page(page:1,perPage:18){characters(isBirthday:true,sort:FAVOURITES_DESC){id name{full native} image{large} favourites media(perPage:1,sort:POPULARITY_DESC){nodes{title{romaji english} isAdult}}}}}`,{},signal);
+  const items=((d.Page&&d.Page.characters)||[]).map(exCharItem).filter(Boolean).slice(0,14);
+  return items.length?exRailHTML({icon:"sparkles",eyebrow:"Today",title:"Birthdays today",items}):"";
+ }catch(e){return "";}
+}
+
+/* ---------- adding ---------- */
+async function exAddMedia(it,status){
+ if(!state.user)return false;
+ if(exIsOwned(it)){showToast("Already in your list.");return false;}
+ const tag=it.kind==="MANGA"?(it.format==="NOVEL"?"LIGHT NOVEL":"MANGA"):"FROM EXPLORE";
+ const added={id:"user-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),title:it.title,search:it.alt||it.title,note:(it.genres||[]).slice(0,3).join(" · "),tag,image:cleanImg(it.image),favorite:false,status:status||"plan_to_watch"};
+ state.anime.push(added);
+ exRefreshOwned();
+ const ok=await saveList();
+ if(ok)showToast(it.title+" added — it's #"+state.anime.length+" in your list.");
+ else state.anime=state.anime.filter(a=>a!==added);
+ renderAll();exRefreshOwned();
+ return ok;
+}
+function exAddChar(it){
+ if(!state.user)return false;
+ if(!kxDataReady){showToast("Your boards are still loading. Try again in a moment.");return false;}
+ const sel=$("exTopicSel"),tierBtn=document.querySelector("#exTierPick [aria-pressed='true']"),tier=tierBtn?tierBtn.dataset.exTier:"";
+ let topic=null,fresh=false;
+ if(sel&&sel.value==="__new__"){
+  const name=($("exNewTopic").value||"").trim().slice(0,40);
+  if(!name){showToast("Name your new topic.");$("exNewTopic").focus();return false;}
+  if(kxData.tiers.topics.length>=24){showToast("You have reached the 24-topic limit.");return false;}
+  topic={id:kxId(),name,seed:false,chars:[]};fresh=true;
+ }else topic=kxData.tiers.topics.find(x=>x.id===(sel&&sel.value));
+ if(!topic){showToast("Create a topic first.");return false;}
+ if(topic.chars.some(c=>c.name.toLowerCase()===it.title.toLowerCase())){showToast("Already in this topic.");return false;}
+ if(topic.chars.length>=120){showToast("A topic can contain up to 120 characters.");return false;}
+ if(fresh)kxData.tiers.topics.push(topic);
+ topic.chars.push({id:kxId(),name:it.title.slice(0,60),from:(it.from||"").slice(0,60),image:cleanImg(it.image),tier:KX_TIERS.includes(tier)?tier:""});
+ kxData.tiers.active=topic.id;
+ kxSaveTiers();
+ showToast(it.title+" added to “"+topic.name+"”.");
+ return true;
+}
+
+/* ---------- detail dialog ---------- */
+function exKindLabel(it){return it.kind==="CHAR"?"Character":it.kind==="MANGA"?(it.format==="NOVEL"?"Light novel":"Manga"):"Anime";}
+function exAniUrl(it){return "https://anilist.co/"+(it.kind==="CHAR"?"character":it.kind==="MANGA"?"manga":"anime")+"/"+it.id;}
+function exMediaFormHTML(it){
+ const man=it.kind==="MANGA";
+ const opts=[["plan_to_watch",man?"Plan to Read":"Plan to Watch"],["watching",man?"Reading":"Watching"],["completed","Completed"],["on_hold","On Hold"],["dropped","Dropped"]];
+ return `<label class="form-label">Status<select class="field" id="exStatusSel">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></label>
+  <button class="btn primary ex-d-add" type="button" data-ex-add="${esc(it.key)}">${EX_ADD_BTN("Add to my list","In your list")}</button>`;
+}
+function exCharFormHTML(){
+ const topics=kxData.tiers.topics,active=kxData.tiers.active;
+ const opts=topics.map(t=>`<option value="${esc(t.id)}"${t.id===active?" selected":""}>${esc(t.name)}</option>`).join("")+`<option value="__new__"${topics.length?"":" selected"}>+ New topic…</option>`;
+ const tiers=KX_TIERS.concat([""]).map(t=>`<button class="kx-move-tier" type="button" data-ex-tier="${t}" data-tier="${t}" aria-pressed="${t===""?"true":"false"}">${t||"—"}</button>`).join("");
+ return `<label class="form-label">Topic<select class="field" id="exTopicSel">${opts}</select></label>
+  <label class="form-label" id="exNewWrap"${topics.length?" hidden":""}>New topic name<input class="field" id="exNewTopic" maxlength="40" placeholder="Best villains" autocomplete="off"></label>
+  <div class="form-label">Tier<div class="kx-move-grid ex-tierpick" id="exTierPick" role="group" aria-label="Tier">${tiers}</div></div>
+  <button class="btn primary ex-d-add" type="button" data-ex-add="CHAR"><i data-lucide="plus"></i><span>Add to tierlist</span></button>`;
+}
+function exDetailHTML(it){
+ const isC=it.kind==="CHAR",img=cleanImg(it.image);
+ const chips=isC?(it.fav?`<span class="tag" style="--tc:var(--p6)"><i data-lucide="heart"></i>${Number(it.fav).toLocaleString()}</span>`:""):exChipsHTML(it);
+ const sub=isC?(it.from||it.alt):it.alt;
+ const genres=!isC&&it.genres&&it.genres.length?`<div class="ex-pills">${it.genres.map(g=>`<span class="ex-pill">${esc(g)}</span>`).join("")}</div>`:"";
+ return `<div class="ex-d-top"><div class="ex-d-cover${isC?" is-char":""}"><span class="ex-fb">${esc(Array.from(it.title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">`:""}</div>
+  <div class="ex-d-info">${sub?`<p class="ex-d-sub">${esc(sub)}</p>`:""}<div class="chip-row" id="exDChips">${chips}</div>${genres}</div></div>
+  <p class="ex-d-desc is-loading" id="exDDesc">Loading description…</p>
+  <div class="ex-d-form">${isC?exCharFormHTML():exMediaFormHTML(it)}</div>
+  <a class="ex-d-link" href="${esc(exAniUrl(it))}" target="_blank" rel="noopener noreferrer">View on AniList <i data-lucide="arrow-up-right"></i></a>`;
+}
+function exOpen(key){
+ const it=exStore.get(key);if(!it)return;
+ if(it.kind==="CHAR"&&!kxDataReady){showToast("Your boards are still loading. Try again in a moment.");return;}
+ exCur=it;
+ $("exModalKind").textContent=exKindLabel(it);
+ $("exModalTitle").textContent=it.title;
+ $("exModalBody").innerHTML=exDetailHTML(it);
+ openModal("exModal");
+ exSyncModalState();
+ exLoadDetail(it);
+}
+function exSyncModalState(){
+ const modal=document.querySelector("#exModal .ex-modal");
+ if(!modal||!exCur||!$("exModal").classList.contains("open"))return;
+ const on=exIsOwned(exCur);
+ modal.classList.toggle("is-added",on);
+ modal.querySelectorAll(".ex-d-add").forEach(b=>{if(exCur.kind!=="CHAR")b.disabled=on;});
+ const sel=$("exStatusSel");if(sel)sel.disabled=on;
+}
+async function exLoadDetail(it){
+ const token=++exDetailToken,isC=it.kind==="CHAR";
+ if(!it.more){
+  try{
+   const d=await exGql(isC?EX_CHAR_Q:EX_DETAIL_Q,{id:it.id});
+   const m=isC?d.Character:d.Media;if(!m)throw new Error("none");
+   it.more=true;it.desc=exClean(m.description);
+   if(isC)it.fav=m.favourites||it.fav;
+   else{
+    it.eps=m.episodes||it.eps;it.ch=m.chapters||it.ch;it.status=m.status||it.status;it.score=m.averageScore||it.score;
+    if(m.genres&&m.genres.length)it.genres=m.genres;
+    it.studio=((m.studios&&m.studios.nodes)||[]).map(n=>n.name).slice(0,2).join(", ");
+   }
+  }catch(e){
+   if(token===exDetailToken&&exCur===it){const p=$("exDDesc");if(p){p.classList.remove("is-loading");p.textContent=tx("No description available.");}}
+   return;
+  }
+ }
+ if(token!==exDetailToken||exCur!==it||!$("exModal").classList.contains("open"))return;
+ const p=$("exDDesc");
+ if(p){p.classList.remove("is-loading");p.textContent=it.desc?exShort(it.desc,700,true):tx("No description available.");}
+ if(!isC){
+  const extra=[];
+  if(it.kind==="ANIME"&&it.eps)extra.push(`<span class="tag">${it.eps} ${it.eps===1?"episode":"episodes"}</span>`);
+  if(it.kind==="MANGA"&&it.ch)extra.push(`<span class="tag">${it.ch} ${it.ch===1?"chapter":"chapters"}</span>`);
+  if(it.studio)extra.push(`<span class="tag">${esc(it.studio)}</span>`);
+  const box=$("exDChips");if(box){box.innerHTML=exChipsHTML(it)+extra.join("");icons();}
+ }
+}
+
+// While you read the first tab, quietly warm the manga showcase so switching tabs is instant.
+function exPrefetch(){
+ if(isLite()||exS.type==="CHAR"||exS.prefetched)return;exS.prefetched=true;
+ const go=()=>exShowcase(exS.type==="ANIME"?"MANGA":"ANIME").catch(()=>{});
+ if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,1500);
+}
+
+/* ---------- wiring ---------- */
+function exWarm(){
+ if(exS.warmed)return;exS.warmed=true;
+ ["https://graphql.anilist.co","https://s4.anilist.co"].forEach(h=>{const l=document.createElement("link");l.rel="preconnect";l.href=h;l.crossOrigin="";document.head.appendChild(l);});
+ if(state.user&&!exS.started)exEnter();
+}
+function exEnter(){
+ if(!exS.started){exS.started=true;exReload();}
+ else exRefreshOwned();
+}
+function exInit(){
+ $("exGenres").innerHTML=EX_GENRES.map(g=>`<button class="fa-chip" type="button" data-ex-genre="${esc(g)}" aria-pressed="false">${g}</button>`).join("");
+ let hint=false;
+ const run=()=>{clearTimeout(exTimer);const v=$("exSearch").value.trim();
+  if(v.length===1){hint=true;$("exStatus").textContent=tx("Type at least 2 characters to search.");return;}
+  if(v===exS.q&&!hint)return;
+  hint=false;exS.q=v;exReload();};
+ $("exSearch").addEventListener("input",()=>{$("exClear").hidden=!$("exSearch").value;clearTimeout(exTimer);exTimer=setTimeout(run,380);});
+ $("exSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();run();$("exSearch").blur();}});
+ $("exSort").addEventListener("change",e=>{exS.sort=e.target.value;exReload();});
+ $("exMore").addEventListener("click",async()=>{
+  if(exS.busy||!exS.hasNext)return;
+  exS.busy=true;const btn=$("exMore");btn.disabled=true;
+  try{await exBrowse(exS.token,exS.ctl,false);}
+  catch(e){if(!(e&&e.name==="AbortError"))showToast("Could not reach AniList. Check your connection and try again.");}
+  finally{exS.busy=false;btn.disabled=false;}
+ });
+ $("exModalBody").addEventListener("change",e=>{
+  if(e.target.id==="exTopicSel"){const nw=e.target.value==="__new__";$("exNewWrap").hidden=!nw;if(nw)$("exNewTopic").focus();}
+ });
+ document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-ex-open],[data-ex-add],[data-ex-type],[data-ex-genre],[data-ex-scroll],[data-ex-retry],[data-ex-tier],#exClear");
+  if(!el)return;
+  if(el.id==="exClear"){$("exSearch").value="";exS.q="";exReload();$("exSearch").focus();return;}
+  if(el.dataset.exType){if(el.dataset.exType!==exS.type){const order=["ANIME","MANGA","CHAR"];exS.dir=order.indexOf(el.dataset.exType)>order.indexOf(exS.type)?"r":"l";exS.type=el.dataset.exType;exReload();}return;}
+  if(el.dataset.exGenre){exS.genre=exS.genre===el.dataset.exGenre?"":el.dataset.exGenre;exReload();return;}
+  if(el.dataset.exScroll){const strip=el.closest(".ex-rail").querySelector(".ex-strip");strip.scrollBy({left:Number(el.dataset.exScroll)*strip.clientWidth*.85,behavior:isLite()?"auto":"smooth"});return;}
+  if(el.hasAttribute("data-ex-retry")){exReload();return;}
+  if(el.dataset.exTier!==undefined){document.querySelectorAll("#exTierPick [data-ex-tier]").forEach(b=>b.setAttribute("aria-pressed",b===el?"true":"false"));return;}
+  if(el.dataset.exOpen){exOpen(el.dataset.exOpen);return;}
+  if(el.dataset.exAdd!==undefined){
+   const inModal=!!el.closest("#exModal"),it=inModal?exCur:exStore.get(el.dataset.exAdd);
+   if(!it)return;
+   if(it.kind==="CHAR"){if(!inModal)exOpen(it.key);else if(exAddChar(it))closeModal("exModal");return;}
+   const sel=inModal&&$("exStatusSel");
+   exAddMedia(it,sel?sel.value:"plan_to_watch").then(ok=>{if(ok&&inModal)closeModal("exModal");});
+  }
+ });
+ // Warm the connection (and start the showcase request) the moment the tab is hovered / touched.
+ document.querySelectorAll('[data-go="explore"]').forEach(b=>["pointerenter","touchstart","focus"].forEach(ev=>b.addEventListener(ev,exWarm,{passive:true,once:true})));
+ window.addEventListener("kiroku:lang",exSyncControls);
+ exSyncControls();
+}
+
 /* ---------------- Boot ---------------- */
 // One-time hint when Lite mode was switched on automatically for this device.
 function liteNotice(){
@@ -3336,6 +4138,7 @@ function liteNotice(){
  setTimeout(() => showToast("Lite mode is on for smoother speed. Change it in Profile → Appearance."), 2200);
 }
 syncLiteUI();
+exInit();
 bootAuth();
 moveNavIndicator();
 icons();
