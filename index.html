@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000" id="metaTheme">
 <title>KIROKU by Ilya | ANILIST</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://qslpbgegrqdvolwiuuaf.supabase.co" crossorigin>
 <link rel="icon" id="favicon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="images/kiroku-icon-180.png">
 <script>
@@ -28,7 +30,6 @@
  if(mt)mt.setAttribute("content",t==="light"?"#ffffff":"#000000");
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ============================================================
    KIROKU — refined AMOLED.
@@ -67,7 +68,7 @@ html[data-theme="light"]{
 *::-webkit-scrollbar-track{background:var(--bg)}
 html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px;min-height:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;font:14px/1.6 var(--sans);overflow-wrap:anywhere;overflow-x:clip;background:transparent;-webkit-font-smoothing:antialiased}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent 65%);mask-image:linear-gradient(#000,transparent 65%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to bottom,transparent 0,var(--bg) 65%),radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:100% 100%,24px 24px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default}
@@ -90,12 +91,12 @@ h1,h2,h3,p{margin-top:0}
 .btn.small{min-height:38px;padding:0 14px;font-size:12px;border-radius:12px}
 .btn:disabled{opacity:.4;transform:none}
 @media(hover:hover){
- .btn:hover{background:var(--soft2);border-color:var(--fg);transform:translateY(-1px)}
+ .btn:hover{background:var(--soft2);border-color:var(--fg)}
  .btn.primary:hover{background:var(--fg);opacity:.86;border-color:var(--fg)}
  .btn.ghost:hover{border-color:var(--bd2)}
 }
 .icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:11px;transition:background .16s,color .16s,border-color .16s,transform .16s var(--ease)}
-.icon-btn:hover:not(:disabled){background:var(--soft2);border-color:var(--bd2)}
+@media(hover:hover) and (pointer:fine){.icon-btn:hover:not(:disabled){background:var(--soft2);border-color:var(--bd2)}}
 .icon-btn:active:not(:disabled){transform:scale(.9)}
 .icon-btn:disabled{opacity:.25}
 .icon-btn.fav-on{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -103,7 +104,7 @@ h1,h2,h3,p{margin-top:0}
 .icon-btn svg{width:17px;height:17px}
 .field{display:block;width:100%;min-height:46px;padding:10px 14px;background:var(--soft);color:var(--fg);border:1px solid var(--bd);border-radius:var(--r-m);font-size:16px;outline:none;transition:border-color .16s,background .16s,box-shadow .16s}
 .field::placeholder{color:var(--mut);opacity:1}
-.field:hover{border-color:var(--bd2)}
+@media(hover:hover) and (pointer:fine){.field:hover{border-color:var(--bd2)}}
 .field:focus{border-color:var(--fg);background:var(--bg);box-shadow:0 0 0 4px var(--ac-soft)}
 textarea.field{resize:vertical;min-height:84px}
 select.field,.select{appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
@@ -115,14 +116,14 @@ input[type="file"].field{padding:9px 12px;font-size:12px}
 .nav{max-width:1120px;margin:0 auto;min-height:66px;padding:0 20px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--sans);letter-spacing:-.03em;color:var(--fg);text-decoration:none;white-space:nowrap;margin-right:auto}
 .brand-mark{width:36px;height:36px;display:grid;place-items:center;flex:none;background:var(--bg);color:var(--fg);border:1px solid var(--bd2);border-radius:11px;padding:3px;transition:transform .3s var(--ease),box-shadow .3s}
-.brand:hover .brand-mark{transform:rotate(-8deg)}
+@media(hover:hover) and (pointer:fine){.brand:hover .brand-mark{transform:rotate(-8deg)}}
 .brand-mark .logo-mask{width:100%;height:100%}
-.brand:hover .brand-mark{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 35%,transparent)}
+@media(hover:hover) and (pointer:fine){.brand:hover .brand-mark{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 35%,transparent)}}
 .brand-dot{color:var(--ac);margin-left:-8px}
 .brand-jp{font:600 9px/1 var(--mono);letter-spacing:.18em;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:5px 9px;margin-left:4px}
 .nav-links{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--bd);border-radius:999px;height:44px;background:var(--soft)}
 .nav-link{display:flex;align-items:center;height:100%;border:0;border-radius:999px;background:transparent;color:var(--mut);padding:0 18px;font:600 13px/1 var(--sans);white-space:nowrap;transition:background .2s,color .2s}
-.nav-link:hover{color:var(--fg)}
+@media(hover:hover) and (pointer:fine){.nav-link:hover{color:var(--fg)}}
 .nav-link.active{background:var(--fg);color:var(--bg)}
 .nav-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .nav-actions .btn{min-height:40px;padding:0 14px;font-size:12px}
@@ -153,7 +154,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 /* ---------- Stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 36px}
 .stat{background:var(--soft);border:1px solid var(--bd);border-radius:var(--r-l);padding:18px 20px;min-width:0;transition:border-color .2s,transform .25s var(--ease)}
-.stat:hover{border-color:var(--bd2);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.stat:hover{border-color:var(--bd2)}}
 .stat strong{display:block;font:700 32px/1.05 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:6px;color:var(--mut);font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 
@@ -175,7 +176,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 /* ---------- Anime rows ---------- */
 .tier-list{display:grid;gap:10px}
 .tier{display:grid;grid-template-columns:64px minmax(0,1fr);background:var(--soft);border:1px solid var(--bd);border-radius:var(--r-l);overflow:hidden;transition:border-color .2s,transform .25s var(--ease),background .2s}
-@media(hover:hover){.tier:hover{border-color:var(--bd2);transform:translateY(-2px);background:var(--soft2)}}
+@media(hover:hover){.tier:hover{border-color:var(--bd2);background:var(--soft2)}.tier:hover .poster img{transform:scale(1.05)}}
 .rank{display:grid;place-items:center;border-right:1px solid var(--bd);font:700 18px/1 var(--mono);letter-spacing:-.04em;color:var(--mut)}
 .tier[data-rank="1"] .rank{background:var(--ac);color:#fff;border-color:var(--ac)}
 .tier[data-rank="2"] .rank,.tier[data-rank="3"] .rank{color:var(--fg)}
@@ -192,7 +193,6 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .watch-status{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--bd);border-radius:999px;font:600 10px/1 var(--sans);letter-spacing:.02em;color:var(--mut)}
 .watch-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .status-watching{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
-.status-watching:before{animation:pulse 2s ease-in-out infinite}
 .status-completed{color:var(--fg)}
 .status-on_hold{color:var(--warn)}
 .status-dropped{color:var(--bad);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
@@ -214,7 +214,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-section-title{margin-top:40px}
 .kx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .kx-tool{display:flex;align-items:center;gap:14px;min-width:0;padding:16px;background:var(--soft);color:var(--fg);border:1px solid var(--bd);border-radius:var(--r-l);text-align:left;transition:background .2s,border-color .2s,transform .25s var(--ease)}
-@media(hover:hover){.kx-tool:hover{background:var(--soft2);border-color:var(--bd2);transform:translateY(-3px)}.kx-tool:hover>svg{color:var(--ac);transform:translate(2px,-2px)}}
+@media(hover:hover){.kx-tool:hover{background:var(--soft2);border-color:var(--bd2)}.kx-tool:hover>svg{color:var(--ac);transform:translate(2px,-2px)}}
 .kx-tool:active{transform:scale(.98)}
 .kx-tool>span:nth-child(2){min-width:0;flex:1}
 .kx-tool b{display:block;font:700 14px/1.2 var(--sans)}
@@ -228,12 +228,12 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-panel-head h3{font:700 20px/1.15 var(--sans);letter-spacing:-.03em;margin:8px 0 6px}
 .kx-panel-head p{font-size:12px;color:var(--mut);margin:0;line-height:1.55}
 .kx-live-dot{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--bd2);border-radius:999px;padding:6px 10px;font:600 9px/1 var(--mono);letter-spacing:.12em;white-space:nowrap}
-.kx-live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+.kx-live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 
 /* ---------- Character boards ---------- */
 .kx-topics{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity}
 .kx-topic{flex:none;min-height:38px;padding:0 16px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--mut);font:600 12px/1 var(--sans);white-space:nowrap;scroll-snap-align:start;transition:background .16s,color .16s,border-color .16s}
-.kx-topic:hover{color:var(--fg);border-color:var(--bd2)}
+@media(hover:hover) and (pointer:fine){.kx-topic:hover{color:var(--fg);border-color:var(--bd2)}}
 .kx-topic.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .kx-tier-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
 .kx-tier-head h4,.kx-trophy-head h4{font:700 16px/1.2 var(--sans);margin:0}
@@ -255,7 +255,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-tier-drop.drag-over{box-shadow:inset 0 0 0 2px var(--ac);background:var(--ac-soft)}
 .kx-tier-empty{align-self:center;margin:auto;color:var(--mut);font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .kx-char{width:70px;min-width:0;padding:0;border:0;background:transparent;color:var(--fg);text-align:center;cursor:grab;transition:transform .2s var(--ease),opacity .16s}
-.kx-char:hover{transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine){.kx-char:hover .kx-char-poster{transform:translateY(-3px)}}
 .kx-char:active{transform:scale(.95)}
 .kx-char.dragging{opacity:.35}
 .kx-char-poster{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:0 auto;overflow:hidden;border:1px solid var(--bd2);border-radius:var(--r-m);background:var(--soft2);color:var(--fg);font:700 22px/1 var(--sans)}
@@ -270,7 +270,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-move-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kx-move-tier{min-height:52px;border:1px solid var(--bd);border-radius:var(--r-m);background:var(--soft);color:var(--fg);font:700 17px var(--mono);transition:background .16s,color .16s,transform .16s var(--ease)}
 .kx-move-tier:active{transform:scale(.95)}
-.kx-move-tier[aria-pressed="true"],.kx-move-tier:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.kx-move-tier[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}@media(hover:hover) and (pointer:fine){.kx-move-tier:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}}
 .kx-move-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 /* ---------- Stats & trophies ---------- */
@@ -282,7 +282,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-trophies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kx-trophy{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-m);padding:14px 8px;text-align:center;opacity:.45;transition:opacity .2s,border-color .2s,transform .25s var(--ease)}
 .kx-trophy.unlocked{opacity:1;border-color:var(--bd2)}
-@media(hover:hover){.kx-trophy.unlocked:hover{transform:translateY(-2px)}}
+@media(hover:hover){.kx-trophy.unlocked:hover .kx-trophy-icon{transform:scale(1.12)}}
 .kx-trophy-icon{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border:1px solid var(--bd2);border-radius:50%;color:var(--fg)}
 .kx-trophy.unlocked .kx-trophy-icon{background:var(--ac);border-color:var(--ac);color:#fff}
 .kx-trophy-icon svg{width:16px;height:16px}
@@ -315,7 +315,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .kx-profile-stat small{display:block;font:600 8px/1 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
 .kx-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kx-watch-card{display:flex;align-items:center;gap:12px;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:var(--r-m);background:var(--bg);transition:border-color .2s,transform .25s var(--ease)}
-@media(hover:hover){.kx-watch-card:hover{border-color:var(--bd2);transform:translateY(-2px)}}
+@media(hover:hover){.kx-watch-card:hover{border-color:var(--bd2)}}
 .kx-watch-poster{width:40px;height:54px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--soft2);border:1px solid var(--bd);border-radius:9px;font:700 16px var(--sans)}
 .kx-watch-poster img{width:100%;height:100%;object-fit:cover}
 .kx-watch-copy{min-width:0;flex:1}
@@ -339,7 +339,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .pf-avatar{width:104px;height:104px;display:grid;place-items:center;overflow:hidden;background:var(--soft2);border:1px solid var(--bd2);border-radius:50%;color:var(--fg);font:700 40px var(--sans)}
 .pf-avatar img{width:100%;height:100%;object-fit:cover}
 .pf-cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;background:var(--fg);color:var(--bg);border:3px solid var(--soft)}
-.pf-cam:hover:not(:disabled){background:var(--fg);opacity:.85}
+@media(hover:hover) and (pointer:fine){.pf-cam:hover:not(:disabled){background:var(--fg);opacity:.85}}
 .pf-form{flex:1;display:grid;gap:14px;min-width:0}
 .pf-actions{display:flex;gap:8px;flex-wrap:wrap}
 .pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
@@ -356,7 +356,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .theme-studio p{color:var(--mut);font-size:13px;margin:0;line-height:1.6}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--bd);border-radius:var(--r-m);background:var(--bg)}
 .seg-btn{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 12px/1 var(--sans);transition:background .2s,color .2s}
-.seg-btn:hover{color:var(--fg)}
+@media(hover:hover) and (pointer:fine){.seg-btn:hover{color:var(--fg)}}
 .seg-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .theme-status{margin:12px 0 0;color:var(--mut);font:500 11px/1.4 var(--mono)}
 .lite-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:14px;border:1px solid var(--bd);border-radius:var(--r-m);background:var(--bg)}
@@ -376,7 +376,7 @@ h1{font:700 clamp(40px,6.4vw,76px)/.98 var(--sans);letter-spacing:-.045em;margin
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
 .modal-head h2{font:700 20px/1.15 var(--sans);letter-spacing:-.03em;margin:0}
 .close{flex:none;width:36px;height:36px;display:grid;place-items:center;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:50%;transition:background .16s,transform .2s var(--ease)}
-.close:hover{background:var(--soft2);transform:rotate(90deg)}
+@media(hover:hover) and (pointer:fine){.close:hover{background:var(--soft2);transform:rotate(90deg)}}
 .form-grid{display:grid;gap:14px}
 .form-label{display:grid;gap:7px;font:600 11px/1.3 var(--sans);letter-spacing:.02em;color:var(--fg)}
 .form-help{font:400 11px/1.5 var(--sans);color:var(--mut);letter-spacing:0}
@@ -417,9 +417,9 @@ html[data-theme="light"] .gate-card{box-shadow:0 40px 100px -30px rgba(0,0,0,.3)
 footer{border-top:1px solid var(--bd);margin-top:56px;padding:22px 0;color:var(--mut);font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .footer-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .footer-right a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--bd2);transition:border-color .16s}
-.footer-right a:hover{border-color:var(--ac)}
+@media(hover:hover) and (pointer:fine){.footer-right a:hover{border-color:var(--ac)}}
 .easter-egg{border:1px solid var(--bd);border-radius:50%;background:transparent;color:var(--fg);width:22px;height:22px;font-size:10px;margin-left:6px;transition:transform .3s var(--ease),border-color .16s}
-.easter-egg:hover{transform:rotate(180deg) scale(1.1);border-color:var(--ac)}
+@media(hover:hover) and (pointer:fine){.easter-egg:hover{transform:rotate(180deg) scale(1.1);border-color:var(--ac)}}
 .toast{position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,16px) scale(.96);z-index:300;max-width:calc(100% - 28px);width:max-content;padding:12px 18px;background:var(--fg);color:var(--bg);border-radius:999px;font:600 12px/1.4 var(--sans);text-align:center;opacity:0;pointer-events:none;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);transition:opacity .2s,transform .3s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 
@@ -427,7 +427,7 @@ footer{border-top:1px solid var(--bd);margin-top:56px;padding:22px 0;color:var(-
 .kx-duel-modal{width:min(720px,100%)}
 .kx-duel-box{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kx-duel-card{min-width:0;padding:0 0 12px;border:1px solid var(--bd);border-radius:var(--r-l);overflow:hidden;background:var(--soft);color:var(--fg);text-align:left;transition:transform .25s var(--ease),border-color .2s,opacity .25s,background .2s}
-.kx-duel-card:hover{background:var(--soft2);border-color:var(--bd2);transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine){.kx-duel-card:hover{background:var(--soft2);border-color:var(--bd2)}}
 .kx-duel-card:active{transform:scale(.98)}
 .kx-duel-poster{position:relative;display:grid;place-items:center;aspect-ratio:2/3;overflow:hidden;background:var(--soft2);font:700 40px var(--serif)}
 .kx-duel-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -439,7 +439,7 @@ footer{border-top:1px solid var(--bd);margin-top:56px;padding:22px 0;color:var(-
 .kx-duel-foot span{color:var(--mut);font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .kx-roll-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .kx-roll-chip{padding:8px 12px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--mut);font:600 11px/1 var(--sans);transition:background .16s,color .16s,border-color .16s}
-.kx-roll-chip:hover{color:var(--fg);border-color:var(--bd2)}
+@media(hover:hover) and (pointer:fine){.kx-roll-chip:hover{color:var(--fg);border-color:var(--bd2)}}
 .kx-roll-chip.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .kx-roll-meta{margin:0 0 12px;color:var(--mut);font-size:11px;line-height:1.5}
 .kx-roll-meta b{color:var(--fg)}
@@ -456,7 +456,7 @@ footer{border-top:1px solid var(--bd);margin-top:56px;padding:22px 0;color:var(-
 .kx-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
 .kx-suggestions{display:flex;flex-wrap:wrap;gap:6px}
 .kx-suggestions button{min-height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--mut);font:600 11px var(--sans);transition:background .16s,color .16s,border-color .16s}
-.kx-suggestions button:hover{color:var(--fg);border-color:var(--bd2);background:var(--soft2)}
+@media(hover:hover) and (pointer:fine){.kx-suggestions button:hover{color:var(--fg);border-color:var(--bd2);background:var(--soft2)}}
 .kx-delete-topic{justify-self:start;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 
 /* ---------- Keyframes ---------- */
@@ -495,7 +495,7 @@ footer{border-top:1px solid var(--bd);margin-top:56px;padding:22px 0;color:var(-
  .nav-actions .btn{width:40px;height:40px;padding:0;font-size:0;gap:0;border-radius:12px}
  .nav-actions .btn svg{width:18px;height:18px}
  .nav-actions .login-label,.nav-actions .logout-button{display:none!important}
- .tabbar{display:grid;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe));z-index:45;grid-template-columns:repeat(4,1fr);height:var(--tabh);padding:6px;background:var(--nav-bg);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--bd2);border-radius:22px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
+ /* .tabbar: see "Bottom bar" block at the end of this sheet */
  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-width:0;border:0;border-radius:16px;background:transparent;color:var(--mut);font:600 10px/1 var(--sans);transition:background .2s,color .2s,transform .16s var(--ease)}
  .tab svg{width:21px;height:21px}
  .tab:active{transform:scale(.92)}
@@ -616,7 +616,7 @@ html[data-theme="light"][data-accent="pink"]{--ac:#d6337f;--ac-soft:rgba(214,51,
 .icon-btn.fav-on{color:var(--on-ac)}
 .kx-fav-filter input:checked+.kx-fav-box:after{border-color:var(--on-ac)}
 .kx-vs{color:var(--on-ac)}
-.btn.primary:hover{box-shadow:0 10px 28px -12px var(--ac)}
+@media(hover:hover) and (pointer:fine){.btn.primary:hover{box-shadow:0 10px 28px -12px var(--ac)}}
 
 /* ---------- Logo (the 記 mark, theme-aware mask) ---------- */
 .logo-mask{display:block;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
@@ -650,11 +650,10 @@ html[data-theme="light"][data-accent="pink"]{--ac:#d6337f;--ac-soft:rgba(214,51,
 .watch-status:before{display:none}
 .watch-status .i{width:12px;height:12px}
 .status-watching{--sc:var(--ok)}.status-completed{--sc:var(--p4)}.status-plan_to_watch{--sc:var(--p5)}.status-on_hold{--sc:var(--warn)}.status-dropped{--sc:var(--bad)}
-.status-watching .i{animation:pulse 2s ease-in-out infinite}
-.icon-btn[data-act="fav"]:hover:not(:disabled){color:var(--p6);border-color:var(--p6)}
-.icon-btn[data-act="delete"]:hover:not(:disabled){color:var(--bad);border-color:var(--bad)}
-.icon-btn[data-act="edit"]:hover:not(:disabled){color:var(--p4);border-color:var(--p4)}
-.icon-btn[data-act="up"]:hover:not(:disabled),.icon-btn[data-act="down"]:hover:not(:disabled){color:var(--p3);border-color:var(--p3)}
+@media(hover:hover) and (pointer:fine){.icon-btn[data-act="fav"]:hover:not(:disabled){color:var(--p6);border-color:var(--p6)}}
+@media(hover:hover) and (pointer:fine){.icon-btn[data-act="delete"]:hover:not(:disabled){color:var(--bad);border-color:var(--bad)}}
+@media(hover:hover) and (pointer:fine){.icon-btn[data-act="edit"]:hover:not(:disabled){color:var(--p4);border-color:var(--p4)}}
+@media(hover:hover) and (pointer:fine){.icon-btn[data-act="up"]:hover:not(:disabled),.icon-btn[data-act="down"]:hover:not(:disabled){color:var(--p3);border-color:var(--p3)}}
 
 .kx-tool{--tc:var(--ac)}
 .kx-tool:nth-child(1){--tc:var(--p1)}.kx-tool:nth-child(2){--tc:var(--p3)}.kx-tool:nth-child(3){--tc:var(--p4)}
@@ -686,24 +685,23 @@ html[data-theme="light"][data-accent="pink"]{--ac:#d6337f;--ac-soft:rgba(214,51,
 .share-row:nth-child(3) .lite-copy strong svg{color:var(--p2)}
 .lite-copy strong svg{color:var(--p2)}
 
-/* ---------- Glass & ambient blur (full-effects mode only) ---------- */
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
-html[data-lite="0"] .aurora{display:block}
-.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
-.aurora i:nth-child(1){width:48vmax;height:48vmax;left:-14vmax;top:-18vmax;background:var(--ac)}
-.aurora i:nth-child(2){width:42vmax;height:42vmax;right:-16vmax;top:8vh;background:var(--p5);animation-delay:-9s}
-.aurora i:nth-child(3){width:46vmax;height:46vmax;left:26vw;bottom:-26vmax;background:var(--p4);animation-delay:-17s}
-html[data-theme="light"] .aurora i{opacity:.22}
-@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6vmax,4vmax,0) scale(1.18)}}
-html[data-lite="0"] .nav-wrap{-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
-html[data-lite="0"] .modal-backdrop{-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
-html[data-lite="0"] .stat,html[data-lite="0"] .kx-panel,html[data-lite="0"] .pf-card,html[data-lite="0"] .theme-studio,html[data-lite="0"] .kx-tool,html[data-lite="0"] .feature,html[data-lite="0"] .gate-card{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
-html[data-lite="0"] .tier,html[data-lite="0"] .kx-watch-card,html[data-lite="0"] .share-row,html[data-lite="0"] .lite-row,html[data-lite="0"] .kx-stat,html[data-lite="0"] .kx-trophy{background:var(--glass)}
+/* ---------- Ambient light + glass (desktop, full-effects mode only) ----------
+   Static gradients instead of animated 90px blurs; backdrop blur only on the few
+   surfaces that float (header, dialogs, menus) — never on every card. */
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:radial-gradient(46vmax 46vmax at 6% -4%,color-mix(in srgb,var(--ac) 17%,transparent),transparent 70%),radial-gradient(42vmax 42vmax at 100% 14%,color-mix(in srgb,var(--p5) 14%,transparent),transparent 70%),radial-gradient(46vmax 46vmax at 56% 112%,color-mix(in srgb,var(--p4) 12%,transparent),transparent 70%)}
+.aurora i{display:none}
+html[data-lite="0"] .stat,html[data-lite="0"] .kx-panel,html[data-lite="0"] .pf-card,html[data-lite="0"] .theme-studio,html[data-lite="0"] .kx-tool,html[data-lite="0"] .feature,html[data-lite="0"] .gate-card,html[data-lite="0"] .tier,html[data-lite="0"] .kx-watch-card,html[data-lite="0"] .share-row,html[data-lite="0"] .lite-row,html[data-lite="0"] .kx-stat,html[data-lite="0"] .kx-trophy{background:var(--glass)}
 html[data-lite="0"] .kx-tier-board,html[data-lite="0"] .kx-tier-drop{background:transparent}
-html[data-lite="0"] .modal{background:var(--glass2);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
-html[data-lite="0"] .login-gate:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(44vmax 44vmax at 12% 8%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%),radial-gradient(40vmax 40vmax at 92% 28%,color-mix(in srgb,var(--p5) 26%,transparent),transparent 70%),radial-gradient(46vmax 46vmax at 50% 108%,color-mix(in srgb,var(--p4) 24%,transparent),transparent 70%)}
-html[data-lite="0"] .gate-card{z-index:1}
-html[data-lite="0"] .toast{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media(min-width:861px){
+ html[data-lite="0"] .aurora{display:block}
+ html[data-lite="0"] .nav-wrap{-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+ html[data-lite="0"] .modal-backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ html[data-lite="0"] .modal,html[data-lite="0"] .lang-menu{background:var(--glass2);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+ html[data-lite="0"] .login-gate:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(44vmax 44vmax at 12% 8%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%),radial-gradient(40vmax 40vmax at 92% 28%,color-mix(in srgb,var(--p5) 26%,transparent),transparent 70%),radial-gradient(46vmax 46vmax at 50% 108%,color-mix(in srgb,var(--p4) 24%,transparent),transparent 70%)}
+ html[data-lite="0"] .gate-card{z-index:1}
+}
+html[data-lite="0"] .modal-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(min-width:861px){html[data-lite="0"] .modal-backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 
 /* ---------- Sliding tab indicators ---------- */
 .nav-links{position:relative}
@@ -716,42 +714,45 @@ html[data-lite="0"] .toast{-webkit-backdrop-filter:blur(12px);backdrop-filter:bl
 .nav-link.active .i{animation:tabPop .5s var(--ease)}
 @keyframes tabPop{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:none}}
 
-/* ---------- View transitions ---------- */
+/* ---------- View transitions (opacity + transform only; never filter) ---------- */
 .view-enter{animation:none}
-.view.v-in-r{animation:vInR .55s var(--ease) both}
-.view.v-in-l{animation:vInL .55s var(--ease) both}
-.view.v-in-n{animation:vInN .45s var(--ease) both}
-.view.v-out{animation:vOut .17s ease-in both;pointer-events:none}
-@keyframes vInR{from{opacity:0;transform:translateX(44px) scale(.985);filter:blur(var(--vblur))}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes vInL{from{opacity:0;transform:translateX(-44px) scale(.985);filter:blur(var(--vblur))}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes vInN{from{opacity:0;transform:translateY(14px);filter:blur(var(--vblur))}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes vOut{to{opacity:0;transform:translateX(var(--out-x,-26px)) scale(.985);filter:blur(var(--vblur))}}
-@keyframes childIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.view.v-in-r>*,.view.v-in-l>*,.view.v-in-n>*{animation:childIn .6s var(--ease) both;animation-delay:calc(var(--k,0)*65ms + 60ms)}
+.view.v-in-r,.view.v-in-l,.view.v-in-n{animation:vFade .24s ease-out both}
+.view.v-out{animation:vOut .12s ease-in both;pointer-events:none}
+@keyframes vFade{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@keyframes vOut{to{opacity:0}}
+@keyframes vInR{from{opacity:0;transform:translate3d(32px,0,0)}to{opacity:1;transform:none}}
+@keyframes vInL{from{opacity:0;transform:translate3d(-32px,0,0)}to{opacity:1;transform:none}}
+@keyframes vInN{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes vOutX{to{opacity:0;transform:translate3d(var(--out-x,-22px),0,0)}}
+@keyframes childIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@media(min-width:861px){
+ html[data-lite="0"] .view.v-in-r{animation:vInR .42s var(--ease) both}
+ html[data-lite="0"] .view.v-in-l{animation:vInL .42s var(--ease) both}
+ html[data-lite="0"] .view.v-in-n{animation:vInN .36s var(--ease) both}
+ html[data-lite="0"] .view.v-out{animation:vOutX .14s ease-in both}
+ html[data-lite="0"] .view.v-in-r>*,html[data-lite="0"] .view.v-in-l>*,html[data-lite="0"] .view.v-in-n>*{animation:childIn .5s var(--ease) both;animation-delay:calc(var(--k,0)*55ms + 40ms)}
+}
 .view>*:nth-child(1){--k:0}.view>*:nth-child(2){--k:1}.view>*:nth-child(3){--k:2}.view>*:nth-child(4){--k:3}
 .view>*:nth-child(5){--k:4}.view>*:nth-child(6){--k:5}.view>*:nth-child(7){--k:6}.view>*:nth-child(n+8){--k:7}
-html[data-lite="1"] .view.v-in-r>*,html[data-lite="1"] .view.v-in-l>*,html[data-lite="1"] .view.v-in-n>*{animation:none}
 .pane-in{animation:paneIn .38s var(--ease) both}
 @keyframes paneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .auth-tab[aria-selected="true"],.seg-btn[aria-pressed="true"]{animation:segPop .35s var(--ease)}
 @keyframes segPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
 
 /* ---------- Hero: Naoya Zenin ---------- */
-.naoya-stage{position:relative;width:min(340px,76vw);aspect-ratio:900/1010;border-radius:30px;background:var(--bg);border:1px solid var(--bd2);overflow:hidden;isolation:isolate;box-shadow:0 40px 90px -36px color-mix(in srgb,var(--ac) 55%,transparent);animation:float 8s ease-in-out infinite}
+.naoya-stage{position:relative;width:min(340px,76vw);aspect-ratio:900/1010;border-radius:30px;background:var(--bg);border:1px solid var(--bd2);overflow:hidden;isolation:isolate;box-shadow:0 40px 90px -36px color-mix(in srgb,var(--ac) 55%,transparent)}
 .naoya-stage:before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(#000,transparent 90%);mask-image:linear-gradient(#000,transparent 90%)}
 .naoya-stage:after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(70% 60% at 70% 20%,color-mix(in srgb,var(--ac) 28%,transparent),transparent 70%),radial-gradient(60% 50% at 10% 90%,color-mix(in srgb,var(--p5) 26%,transparent),transparent 70%)}
-.n-kanji{position:absolute;z-index:1;right:-6%;top:-3%;width:66%;aspect-ratio:1;background:var(--ac);opacity:.2;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;animation:kanjiBreath 7s ease-in-out infinite}
+.n-kanji{position:absolute;z-index:1;right:-6%;top:-3%;width:66%;aspect-ratio:1;background:var(--ac);opacity:.2;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 @keyframes kanjiBreath{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.07) rotate(2deg)}}
 .n-layer{position:absolute;inset:0;z-index:2;overflow:hidden}
-.n-layer img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transform:translateX(-1400px);filter:drop-shadow(1400px 0 0 var(--ac))}
-.n-layer.echo{z-index:1}
-.n-layer.echo img{filter:drop-shadow(1400px 0 0 var(--p5))}
-.n-layer.echo{transform:translate(-3.5%,2.2%);opacity:.7}
+.n-layer{background:var(--ac);-webkit-mask:var(--naoya-fill) center/contain no-repeat;mask:var(--naoya-fill) center/contain no-repeat}
+.n-layer.echo{z-index:1;background:var(--p5);transform:translate(-3.5%,2.2%);opacity:.7}
 .n-ink{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:contain}
 html[data-theme="light"] .n-ink{filter:invert(1)}
 .hanko{position:absolute;z-index:4;right:7%;bottom:6%;width:17%;aspect-ratio:1;display:grid;place-items:center;padding:3%;background:var(--ac);color:var(--on-ac);border-radius:22%;transform:rotate(-7deg);box-shadow:0 8px 22px -8px color-mix(in srgb,var(--ac) 70%,transparent);transition:transform .4s var(--ease)}
 .hanko .logo-mask{width:100%;height:100%}
-.naoya-stage:hover .hanko{transform:rotate(5deg) scale(1.08)}
+@media(hover:hover) and (pointer:fine){.naoya-stage:hover .hanko{transform:rotate(5deg) scale(1.08)}}
 .naoya-stage.no-art .n-layer,.naoya-stage.no-art .n-ink{display:none}
 .naoya-stage.no-art .n-kanji{opacity:.9;inset:16%;width:auto;right:auto;top:auto;aspect-ratio:auto;background:var(--fg)}
 .hero-art-caption i{font-style:normal;color:var(--ac)}
@@ -765,7 +766,7 @@ html[data-theme="light"] .n-ink{filter:invert(1)}
 .lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 html[data-lite="0"] .lang-menu{background:var(--glass2);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
 .lang-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:600 13px/1 var(--sans);text-align:left;transition:background .15s}
-.lang-opt:hover{background:var(--soft2)}
+@media(hover:hover) and (pointer:fine){.lang-opt:hover{background:var(--soft2)}}
 .lang-opt .badge{display:grid;place-items:center;width:30px;height:24px;border-radius:7px;background:var(--soft2);border:1px solid var(--bd);font:700 10px/1 var(--mono);letter-spacing:.06em}
 .lang-opt[aria-checked="true"] .badge{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
 .lang-opt .i{margin-left:auto;width:15px;height:15px;color:var(--ac);opacity:0}
@@ -773,7 +774,7 @@ html[data-lite="0"] .lang-menu{background:var(--glass2);-webkit-backdrop-filter:
 .gate-top{display:flex;justify-content:flex-end;margin:-8px 0 16px}
 .lang-seg{display:inline-grid;grid-template-columns:repeat(3,auto);gap:3px;padding:3px;border:1px solid var(--bd);border-radius:999px;background:var(--soft)}
 .lang-seg button{min-width:44px;height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:700 11px/1 var(--mono);letter-spacing:.08em;transition:background .2s,color .2s}
-.lang-seg button:hover{color:var(--fg)}
+@media(hover:hover) and (pointer:fine){.lang-seg button:hover{color:var(--fg)}}
 .lang-seg button[aria-pressed="true"]{background:var(--ac);color:var(--on-ac)}
 .seg.three{grid-template-columns:repeat(3,1fr)}
 
@@ -783,21 +784,15 @@ html[data-lite="0"] .lang-menu{background:var(--glass2);-webkit-backdrop-filter:
 .swatch .i{width:18px;height:18px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--ease)}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sw)}
 .swatch[aria-pressed="true"] .i{opacity:1;transform:none}
-@media(hover:hover){.swatch:hover{transform:translateY(-3px) scale(1.08)}}
+@media(hover:hover){.swatch:hover{transform:scale(1.1)}}
 .swatch:active{transform:scale(.9)}
 .sub-label{margin:18px 0 8px;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
 .sub-label .i{width:14px;height:14px;color:var(--ac)}
 
 /* ---------- Phones ---------- */
 @media(max-width:860px){
- .tabbar:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:var(--tab-w,0px);transform:translateX(var(--tab-x,0px));border-radius:16px;background:var(--fg);opacity:0;transition:transform .5s var(--ease),width .5s var(--ease),opacity .2s}
- .tabbar.has-indicator:before{opacity:1}
- .tabbar.instant:before{transition:none}
  .tab{position:relative;z-index:1}
  .tab.active{background:transparent;color:var(--bg)}
- .tabbar:not(.has-indicator) .tab.active{background:var(--fg)}
- .tab.active svg{animation:tabPop .5s var(--ease)}
- html[data-lite="0"] .tabbar{-webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8)}
  .nav-actions .lang-btn{width:40px;padding:0;gap:0}
  .nav-actions .lang-btn .code{display:none}
  .lang-menu{right:-6px}
@@ -814,9 +809,8 @@ html[data-theme="light"] .swatch{--sw:var(--sw-l)}
    ============================================================ */
 svg.i,.btn svg,.icon-btn svg,.tab svg,.fab svg,.stat-ic svg,.kx-stat>i svg{display:block;flex:none}
 i[data-lucide]{display:inline-grid;place-items:center;flex:none;line-height:0}
-.btn,.icon-btn,.seg-btn,.auth-tab,.lang-btn,.lang-opt,.fab,.hanko,.brand-mark{display:inline-flex;align-items:center;justify-content:center}
+.btn,.icon-btn,.seg-btn,.auth-tab,.lang-btn,.lang-opt,.hanko,.brand-mark{display:inline-flex;align-items:center;justify-content:center}
 .icon-btn{display:inline-grid;place-items:center}
-.fab{display:grid;place-items:center}
 .btn,.seg-btn,.auth-tab,.kx-roll-chip{text-align:center;line-height:1.2}
 .btn{height:auto;min-height:44px;padding-top:10px;padding-bottom:10px;max-width:100%;white-space:normal}
 .btn.small{min-height:38px;padding-top:8px;padding-bottom:8px}
@@ -890,7 +884,6 @@ footer>*{min-width:0}
  .kx-stat small{text-align:center;max-width:100%;overflow-wrap:anywhere;line-height:1.25}
  .kx-stats{gap:8px}
  .pf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tabbar{left:8px;right:8px;gap:2px}
  .tab{padding:0 2px;gap:3px}
  .tab span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;text-align:center}
  .tab svg{width:20px;height:20px}
@@ -917,6 +910,147 @@ footer>*{min-width:0}
  .tab{font-size:9px}
  .gate-card{padding:20px 14px}
  .eyebrow{letter-spacing:.1em}
+}
+
+/* ============================================================
+   v4 — performance, touch-safe hover, mobile layout, bottom bar
+   ============================================================ */
+:root{--naoya-fill:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAH5CAQAAAC4rPagAAA0c0lEQVR42u2dv4vjeLruP9u3Bjvo4SrowQ56OAp6sINZVsEeqoJzQcHCVHACZduhwwkr3LD/hAo3dNgnc3JhbnBByYUq2AUFfcEFc0BBX3BBHVBQCy6oYW8g2ZZsyZZt/bSf53DYmq4q2SV/H73v+7y/fvdPBEGoE290CwRBJBQEkVAQhPpwoVsgCIWjjwlAQAAYQMBMJBSEauhnYDDCikjoARbg4eHjp1Hxd1JHBaEwXOFgYmDRi/7lBegAL/gEeNwylSUUhPIoOMJZ0i9EZ/m/A8DEw2cuEgpC8ehipVBwHUYUK4qEglBYBGjh42PgMMJa2r1sBCKhIBSHISPsiIQ2gxy/4W86oyKhIBxqA20cbHpcLsUXcthBX5ZQEIqxgQ6jpe3roGS9IFRsBR1udkgwqGxNEMqDvVMFFQkFgXIT8pcH/q4vdVQQKCAbaB/8+waGSCgIHCHHhIro4UKMxQi4EwkFgYPkmBFOrmxgNno4sE5DkVAQ8sHMmZDfm4YioSDkJaFRyHV6OBhMcBdtTSKhIOStEjULulaPP2MCn1GKQhD2ckY7BV7PwqQrEgrCPjUyJhr0JAg12kGryBoZkVAQ9idh0XYwEAkFoR5RZkVCb9FZKBIKQh5ntFM4CQNZQkEgd72oVfhVRUJBIH8ywSlclHnBEwkFoT5RJrSDIqEgkHeQxaDwq/orWUYkFIRdzqhVwlX9+MAnkVAQqraDLyKhINQZD26MABYJBWGbHbTKpqBIKAhk5gftgjsnUqplREJBYGt+cFDKlRMRoUgoCGQ2L1mlXPllffChSCgIZDTx9koSZTyRUBDyrHsxS7p2sL6ZSSQUhGrqRVNKt0VCQaDS1IRIKAi57WA5qQlY658QCQWBjIUvA8q0gyKhIOxcgV0efNz1hdkioSCQyA6WJ8nAC24yUS8SCgIVZQczZRmRUBCSU9Wskl/D0NxRQWDLGuxR9XZQJBQECliDfWD/hEgoCElJxi79VWQJBYGs3sFyVVGRUBDYvUt+UPqrpFTLiISCAGGC3qrklWQJBSEzQd+phIJoNZogpEWDowqiwUxtVCQUFA06FUSDW5xRkVDQRDWrslcTCQUhdch9r6LXekzXRkVCAbUtVQSfCTORUBDWO+irsoOpTUwioYA66CuNB5WiEATWh9xToTPqpqUnREJBkgwViTKTLGdUJBSQJFOJHfTSRRmRUDhnV7RXKQn97G+KhIKqZKrIEIqEgkD5+5a2OaNzkVAQqGyi2l7OqEgonKMdNCt9xReRUICubkFFw30PcEbhQp/LCR84AwMwMbZL5JzTtqVRpZIMgIe3/QdEwtOkn4mBjYUBGBEJJ1llUwAETE+cgBZO5dEg3DPZdWd/908d2VNyOw0MTBwsDIzEgdvYlJ5S4+/jn6S9HGLiYFduA+GRW8a77qks4SlZPyv6fzMxMeWFhSq4wuZElUssfDw8vJOyieEwQxOrkikyaQMtdj7WRMJTedJbOJgx27ewfH6qBTRiruridwYMsCPH9XRsosmIn2p79e3eh0h4UrGOuSTgIwEBPl4kjAf4pK0lMSISWpHtNAgIMBgwwMLHxT0JIhppK1gqLNv2RMLTjgCtKP4LY52HJfVCGm6TxWdLermYmFgY+ASYOJgRER0m0fXmImE5yQmRsO0W0I4IExLwUCdyzpQpbvR1HxcbC4sBPUwC/IiKs9Y+qIxmO6MiYZtdUCtBwOPklHnMQnrLCNPA4CcsvIji7SRiXSR82J2cEAlpqQpqF0zAdNvoYWBgY2MANhYubj73Ss4oZEbjIuEJRIEOdrRF7xG3cAKuMI2qPVwMfEwcHCy8lsk1Rk2piT2cUZGwfVFgOJThEZ9JXnfnCMz4BYA7PCwcRjhMWmQR67OEO3oIRcJ2blNf1Xzc41Yeo4Uu6gibmxZaxMYqoyJhmwqPncixCp1QtxYCTLnFw8HCxqnEErcVL7vLtkXCdsWBo6j95gWv5qM/43PkmFrcYJUYk7YbXta0bZGwrf1vNh3gIRJi6nYCQ8fUxsHGwqvNLjfbGfXz/7BI2GzYjLgsKRVxHBH9KEIM84mu7CEHZAhFwnbkBK3GEZAom3hHgIsTSTVj7hp4B4O8aYKCt054+/yCSNhsBIxxGxt3TZniE2DjYDTSLQ3wIme+2nhwKhKeCmbcQsPjrTsCPEZRJ0fT9NLqLWHOzgmRsE00bD6mBASRW2o2zC01Kp6sFi5+2fNT+2+fdNCFY/HMF77SZciQPhc88Uz9udU/8Rabj5VOlXlkjLvvXy9LKIQjEecFuKV+5JYa+2TJKEfSusHGX7Z6NWqchUjYRArMa16OYhFsJBn6GMsy7rxu6ZiAEZcYGDVHhyYWgxoGO+2VH5Q7SoNK0j7wK681vf47rqNRSBe88rT89x/5C/aeruUzX5nzHX/g9xg88bW2u/qea95TfdH2Z+72d8VFQmpe2fwzP9PFix3/quO5J3y6WNgMY0R8i8U1V8DTHu9tQcMB39cYHXa5xuFtDbroWJawfRQc4eAzwa3NEsITX/jCFCNBxCfecsVgb5u2ouGPfM+c5xoeLx+44Q9Ul5z/jd/4LyaM901OKCZsCgXHTGrvzlvVg1pYuEwIsDGBHg5ARmNOH2NjENSMCWAw4BKjllqa6roIH/DwCTDwDy/dEwmbQMFZY+pB3ahv0SJY9qT3GGFlvE+TUUrHwIwJJiN6DCI63FUsyxgVjbgf4y4d0IMfpHJHRcEVXiPXdM4Vl7GY6oL3fMecrxsR3luuuKbP1zWn85kLbN4Bb/mebqUiTR+H6wrMywN/ZYLPa/R/iIS0ShH9uXAK9o87CIkY8VcCvuHbhLSRTsMnnuhzzXBDhLngim/5P/zGv1RMwx/5mX+pIBKc8PkQGUYkpBG9Edd8ZFYoBYd8pF9YouOZL0yZ8x3vMmk45I9c8MRXnjCxGa5R9Jk5Mz4zjbTSqmjY5SPXFSijf+evRTnZImEdbboj5gU7oh+4YchdYUrkK1/5gs9vfBc70HEafuAjQy54JqDPFQO+S2ihr/yKhxdLWVRDw3c4XJXujL7wmUlR6ReRsA4Kmoz5XGgs+J5rZriFpgMWFaHfb9DwC688McfiGpMhDgPgPT/QjxHtledlyuJf6VVEw/d8rKBS5j/5XJzYJHWUitd0jTCZlCLH7Ne208XI8R7uov7+QWyFWoDHHXN+IWCEk9jrlKaFLt7VItlxV7IyalJNlWhhkCWsEn/kZ4aHJ3V3WMLuXpbwT1zzmsMufeVXZnwXKwL7ljlfeI6+18WMRY5pWugqdV6+UtrnGruCiPA3fP5WVIGFLCGVpiUs3NKS1/ukqMMZbuSajTmNnvqXMYvmR7Z8MQRxtYY6zd6trEb43fJWc5vRXDraVA4gElZfonbXmNnURu7W4kmChgNGBHxeDkEMR1wMMog2ZYKZoHDAbSnZ0W5U5dMyd1QkrG6Jix1NjKHWDKVx0OTsdRpe4uAvHyeLERdJWzle24HYS7GkxTcw9dq360kxYTWK6M/8xD/4paj07gbeYtPH48tOYehnAr5wgcUVwR7dG4vC7EVs+N0yMgR44iuzWELjLd8TLPOGzzxh8PvlI/8d3zHb8V45KFHzsaIGpgv+X3GdLyJhNUmJS+B/8tfCBZnVobCwmO4QCy5wuGbK35jzFpsubopI0s24RpKGb/mOgC/Ln11PaLxbJjNCkr4yjBHkPb/xpeD+imobmL5hWtRjRCSsioIP/DXacEQpVZ9DrpjtaCkN7V/4UxcMMTdsZ5c/4fA+ow8wpOEPkRr6jm+YJkj8lacYDd/zHd7y+19h+ZvhIZ7FKExB2nN1DUzf4sc8AZGwBRR8YcKkxM66C66xCXYkKV55zxXg8sRzRMjkQXrHNTcbJWhxGj7TX9Lse+DXxCsmafhd7PuvPNNPuKTrFD4W/4aTKLMr2yH9hrti3r9IWCb+nZ8jsaLASsOMI2FyxTzVvdyMHe/4NbKKxGxVSLJXulxhZtIwLNn+MXrVbzfsWZyGF3xPwK/RdZ54pc8HVrk2r8C4sKreCRK2/NcibKFIWPYyl4uiKw0zbNy7KMb7dQcJLYb4y6jQ5G6NCCGJrjAzpZOvXPB9FN+9i44iGTQMBZoFTb/Sjbmk7wqNC3+spFwteS+/LcYWioRU0FJTaKUhWYXLC330davGaWFHqugFVwxTIpuvPNHHhkyKPNHl90uXdL7mki6u8ONSoFlY23WX9BtmGfb2kCTQx8qnyhRkC0XCcltLw2Pxv/lcUjw45ANPvEY2zsTfMa0mdFvB5SsXGFgbDunC1ln0M6WTMOXwLX/nPzHop+iEcWsZjwyTLum7jFZhcuuhH3jHO/7IdeV2sEBbKBKWZwdvomPxwF9LStF3oyqcr5GNs/B36KOvvMPCwOMLz7zFysguvtLHwsiUTp74lSkTXLpYdFNs5tMynZGMDJMu6fsjMoZ9PnLDNVc4XNdAwdAWzo/XSEVCSm8t/TuTQlS0Lu/WPu4PfMRmyhdeucDieqc+ukhThE5o/Ot1Cr1iMdzibj3xha985YkrzBRbGE9nvOVbplHk+Mozw8hVXWQMvx5wf4Z85Gcu+cCPvK/cEV3Zwn+keBIiIc3ol3AiXfSRX/ilgLini4O9NgP0Ax+BX/Ci9IOdQx99xlw6ofGvN3+uyxX9ne7WK13sVFv4HIsAv4tFjk8xVzV0V7sbUWWeu/GXCoZYkCNfOD023/lGfCmpVtQm35aeLlcMyVMXGfbusVFI7MdGsO/eQjTHI8DCjL72MzrwZrj4mNh02V5V6uFjYZHWf7FYE9bBjl3JZcIjq84Ke+er1DdRbRd6OMcWjYuElNxQs2s7gcUnbnLRMCCtbHjVCxHgY2DtPM4+HgYOw+jdmVj0M5Z8GRFdd+1fyLqGt6TbAGdJ1BmTBA3j36P6Loa624hFwnIbah7xtpIwXMdi5ziCi6PeTdnA101YQnNnf+BkaQv9mF3cx8ZtLkGxUi3TLDaX04rZuynjBA0t7FQStwF5HnwiYQ0bgXoxazLf8bPk3HEebDhhoStqxugQ5HLTQlto0d/qkIKHhxnZzN022shcmvkSOW5xQt8l2rp6B9jCk4FIWDxWR+0lZgeyN8kGudaIhbFckmKhDVoc/3k0kD0vCe3IFvoRIeP2ub+0mbtt4Tyyp8GWmJFoVk3c3t0x4T5215xcTnnVg+7JdTfnImGznNG4c2cUOKApSKFYgBEjZhD9d3dni+7K/k1jeydYkmXE1dIWGhnx3goun7jNfNz4BMAjj/TWXsdlzEP0dQcHJ7dLai6H9NeNF7xjG9REwuLtoLk8Hp2DdL99RIAkMYNc+ui6mOJHKmh/+RgxGTFimEHRNFL/wi+Z1iAg4J5PfOJ+7f3PEo74Pjrj0WJIYXCPnxEgEhZvB+3EYbF3WsN9DlTSzq07oH4UFZo5SOguyeXjQoxooeO7eHz4uRIV21/rlk9MGDOGmNPZZbgmSZk55ZluY0j4wOT4aiiRkMKVMmNPZzOPA7mSYYyNqHClzqXFjVm2y8WLDv0iIxgXeCYYkVTi40X2/VDM+YVfmEUi0CLC7OPwaVnaV1jOjWrXgro7hDeRkHpyRp0cyfxFgj6IbFn+fehWij5qJOKvfA6pxwSiQx9mBFc2KqSlFVF0kitRkVfCWDwyDJxocvd6hrXfGgpOGBcxvFEkLDdx20l1nAxuGC3jsX0O8bo0s24dF1FhN5faurKF60TzmSxd1EXS/nhyzCJLbS4fP6TUnziFRtFlRoMFTZAVCYuNCDcpl+4cxmmTNyqcpxzbeexYr6xlvpKuMBZ0Uom2SNSbS+oUM9HTX5YGhMTfxKAlGcP74ibIioR1zGUO8CLizHMn2Bfx5Tph/UQ8lz8qXI8LJ3iJyC+MNuPFbUXovPHSulUanzV9ufku6WMRgoxIWJYs08ld+2LGqlzMPTKFSWcziMVZ6S7r9rgwiCxP+LWRiN8W7yyvONPPUbfq76z+7O2VMayLggUOLxYJyyemmUonI5Ljw3H0+fXRdTs3W3NIg9zSDMwjW+gwZM4kkXBfFLRZdJdCjbmjw2+UgzzBssLEyhSxBoy21s8YtWqoL0UJMiIhpewn8DYcLDOFYEmxPsg9VH0huxgpcZa15vDlsySLZLwFzLhLHK1F+sPcSIVkUcPmZgcN53hRLNhnlMioJnHJDTdR1c563N3Hwa6xXsYrep+ImnopdOaZhb02du83PLyNpt6LaBjF3yDqYM8zVD29cfdtoj/+NRrSlHdNWjjIopvS3f7EBVY0pfs5Gqm47V2+5QqbIQYXPGe2MX9lig/8246pMO/4ni6vXMReccifuMapZZ7MCv+36IlBWghTNjpYKes4Fzk/Ex8PO7c0s5Bh7taybzYWJrOY1GPmdJimjDGxCdhc3+lFYs1drBV4uiPeGzDCxkvI931Y3oH58itjZ7vsCAufCR7TaKmOhYFRc9WokfveioQ0KXc4zehvt/Gjg2XmcnFW0sx8I3pbXMGPXN28tRweY0bYBBv7mnx8bCxcZkuqb7tqQECPHr0oZruLKHiDwe0BB7fDJZdYuLhYKan9+j7P7vF1MiJh1U/OzQ/Nx+cnbvCxopR+ng82iGxT0rb6+DgRWcKo0N5htZIPhAl+RnwWRDU6s5i9nW5ttuptrAq1cDASq9IW9jsfqQZRBW6vUaWJMwkzzSVcOgmN1BKuFwb8FB0uI2duLy0P6CfS6cGaXpqHhnfcrpFkvRRgvqUHP61OtofDiCuucDDpbSin+3QEdhg0hoJhgGFLmGkqQrnl7ca/po3Fe+Yd1nL+Zv71IqttEnFx5TUaXP8rz9FI/P6eW9VfU6WUC4YMo7ne4dfbrvoWKzbM8C3fM8TG5r8vB/0+8wT0+ZFRJbvly0HBi91EQgpVR99ip2wGSl998hY7NvjvG2a5SBNukFinwms0oDCc7nnBFX/gvwpYYxmOFA644zmHQvqMxb/GQpy3fODDkmrv+YE+b/kRh4+xLfdtxD/wdmz9kDtKfZnCIKMPvL9lWOFiAou5R+GXmTJQaTEiIsAraChgvAxuX4c0PQn/iU/cLJ1wWiu2FTiYSiSsLk1BSqL8Ye/m3iCjOtSPpd0DAh4LqiuJl9X5O3o0jFzR3aAhgyk4atqoXVxcKBLWOZsyOZ3EzDU6b55RbRrawgEOV7Hq1KJKrsMrBVENqbHsjB8mXsFquZO5Dy73GkwlEtLU2ZQ+XmIStZV7PkyaPfKZ8BgrM6OQiWR+rJV40dTkMOSaEZ+4jfoiVz/7wvlN1UN5wmbFhH60g2LdfbFSU/ZubFZ33iguyMjYzZgQAB5zPFyMvRqGt72escxM+gRcMsLGxKQX2VufAA8/KjA/F1s4wMEvoopUJKTgGZQ+L6kxT3ohmY8ba3/KVzezmow93YgyfWAOzBjjHTsPM2WYVPiQuYw9aAaMogeDB4lHyukjvdhPJGyALcyelOltpMNDQg1iz1YvR51LaI/SfnYeI+S0wAfLgoRpD5ke0GOAHX19PojXBSkmbAzmmVNjehkDItbFGTP33LXjY5I+11zlktrzdDz2zoyC8boglKxvEpIpeHam7J+44PfLBP83+Dm2oIe/Mzi6buPf+QvXdNe2HqbVwVjMuOOZP3LNH/QhJ+7O9wfsV5QlpL5FMf0dIx96OQcq+QXYwi4m1rJ9trvjtWwcrrY24p4rerm2askSVvpkjNdP7q4hhVdMflgWd6Xby83fMfg9fby96kOhz+vy5y+45ooL3vI9fQzeZbTihtbvHT+cVR6Qvbb17vs5iISl4hmT/5EheKUT7JlnrpYu7LtcTuYzTxgEOZeqEdvz3ufX6Lh8wIlcy7f8wBUWc555x3PiOF0x4pq3wLtYHaiw/rm6h5NQ6mg50syArMySl5qomERZNyInc5qjI/7T3plAA4dg+Q7izmyHHj0MbEKpyI9+5orRmaUdKKxiWCSkzlxhsLXKYpo6AXR11M1ley478oWzI2ajDlM61QcMouyXyzgqCBcFS99QKBJWVzWzjWDxpH0HG4/PpUhDxrKYLTsZEtpEI5rh1tEHmlMmEwlbUTUTEszll4wqmEGsONgvdqweqyH9DgHsGDbf48+Zf4PA2hxSkbCBUaGXGRWGE1f8FJfUS8xcKaggasMV7rDYPrHbxomCFa3LFgmrjgpDW7hJwikTrCUNw4KooMDReqscX4+f9BEVHH6gsrV2qWWDjE60ZAGbUeg22r4klloeuSJho8bhs9b82t3aaf/ALeO9coDsVEVFQUpZDuMdawnljpaB2daoMGz/8VPkmbAL0MBjXOTWH0JVVmhkRCgSlqmQDrbaQodgQ3iZcouHgZ8rT7jN+STx+/2W7YI/o/REO0jYLXbacYXPx22bgzpRJ9r6U3TVlnsMBW+A2+VdUzzYaGe0+STsY2MVuw2uMmlm+6CHHiNMJhtK6byQcXws3dkuDqOGbHE4zeh/frok7GNiYOFgEqSMaKfxucJd01Y6/ISJWfgjJqx2iTu+l2JLc53RppKwj4WNjRFpevaRMVJzi3rzDrTY794ZGFj4zOjvqIwRjnNG3WPTE80loclNIqIycy4Oa2NlfdGLtsyo528EuNiKBkuEW4xxuGiM/LKKiPobhcOFb4SrKFrIs9TZxy/0L1uk+C8xsGM1OEIZoox3KnNH+7GRDuGCy9Ha07uzx7Y9WpIr3FVvcZgq3I8NEB6IgCXHg24xj8+LBthAh9EybglHvPdyTu08hXKm9IxhFweTyd5/s5XL+grFxIM+JzKBO6neDbb24c1bNvreyD270libSWriYMOeqvBQMkyFj9jCapre1G4H802qMgpZ9FUlhrmrVHqM+MQoUdQdRBPOTPYVZWQHW2YH6yehiZVLveu0jIRhlUon9+q0xeDB+F4Jf+8+iqAIwVyo1g7WT8L8kzONVpHQ2js1sD7L2WeCsdH01N/ovujH1pO1zVtorx2cFGcH6yZhP+cysIVD2iY7aB08Ur2b2L1rJVzc9eG7fW64jepQu3vcTYH684PNIKG5xyChYlZeVmffOwfNch7FNv5t2kIDe60T0cTGju6MiamIsAI8MCm2dORNA/fXtt0hPUaj7HDJCCdqRlq3hWE5mhWN8b1aRoFG63yFdksyXrGXrDNFcZUy+XLX3vdZC1qv7D0kGVIXMUPYBeEz4SZWXRo+tEaR/XMBC5MOJha+nNGKXNHCe3ouajmmJgZGlAk7PUt4vDyyoqGLHRsY7BMwiPbkdqIpNOG4XvBUJVoB7ot2Resh4RAbBwPjgAjGaPWa0P1p6GJhYi6nkIbOZyfyH1ZT03o4WtVSkSrqFn/Zi8pd0BG2ahpz0XBVgL2YQpqdB+yIgpVQcFJGQHRRsRU8fL3IfcHTxyitWK2oyGywNoUURX2nFg1WT8LuEbNOHgufP0ZpGcIySsd6OMsIUKCWYfdBkQl6akpR5C1RI2Mwbht66+3S5rn0+EkUrBEdrLK2FL9pbFawtHLZkpMumudyqrDKKhd5U6EzenhE47Zixkx/76SLIFRKwsOd0cLGCDQ24hVoyWS1edtJeIwdnLeib0Ixm8YbNpiEhzujD2XUKDSkb0KgReqo13YSHu6Mlvb8kSsq0IiW6TeNa97dtIOeXFGhdnhlRYRVkbB/sDPqtSAe3Gy1FU7PGXXLqBqtkoTmgU2uLy2YmtLH1nglzmEL4aztJDQPrFJo/tQUWzuPtJe++STsH5GmD1rQRa8aGaHxJDx8GuZLw7XRvFNTBSmjtZLwuFXNQcNdUaminEmOsNUkPKZ3ovmuqK0TKkvYBhKazavWkyoqnE9M2D2KhE0u3JYqKrTGEhpHDVmdqnNQOHVclJiWAO+oqdDNVUZDV1QQGkzCPg4jYHLESIASq9YLUUVVro06CZtLwnD37iXhGNxOzRM8UYJeoMH1MuWQ0Fwe0l5TRWEl6AVOWpg5Rg+Nk9BrZHpCbUtC40nYxyqk6LqZlrAvO6hUffNJaBUkWjSThJYkGVS01nASFjVrpfQ/nKo3DwqyhBWR8ND2XapsojzCDqpQTWg8CYvaIRg0MEc4lCSDsoSNJ+HVUW1LyT88UGpCOIcsYbEkvGJ05KJoYjO3ffUOCqhsbc/hvqPClEO/cTlC9Q5Klmk8CR1GBYoWTSvdVu8gSlA03R3tYhSkijbTGVXvoCxh40k4xytwNKrfsIG/6h0UWiHM3DHhvrBZx34hLuSQPt2j1zqqd1CgLf2EHn4h9qKINH0fEwczSnT4+PgHX1O9g0JrSGgUlCE8NivTxcLGwaTHy1LmcXEPUlzligotSlHYBZGQI1MJNs5yyGIoFQ0YYGEz5rNWvQinS8ImTBcdYuFgpeqYPX4iwN9r3WgYDcoVFVpBwuK67A6fLHPFCHtrIsHG28slVWJCaA0Jw5kyg4LknckBEkofG2en1ephYeW2hYoGhRaR0CrsuL7gHjDud5j7IWDj5dRJFQ0KLSJhv9BG132rE/LZwJUttHFzkFDRoNAqEtZ5XIeM9uxtMDFzOKSKBgXaUzFT3wzOLlfc7E0WE4u+okHhlCyhVVOjazjje/+i8Q423tZ8oaJBoeIB1Be1LcImczzGrEApJu2xYdLdkqiwFA0KVNpOcHF0PFhkl10HKwcJrwpsH05zRRUNChTcTlAaCfslOKMm5tZ1aPupoWQUms/ligrNmX97cRRhiu82N3EIMvXL/nLVzOH1OOPMzkclJgTaJcz0SynZ7uBE9mqeWpx9DAUfmTDeUrimxITQMhKaJcVlPUZYjJnE3IB5rtrQPBS8U2JCOBUSltm61OESAysKiA0CPIyjIsEXPCZbl2/3NU1N2FNBqJ2EZbcuDWIUD0Pj42zgZEe/vqJBIV0bdZtqCauYRt2JOajH0OOBCeOtiqtcUYE6N6JcnPSizEdcJjtLtuWKClnOqEdDY8J2bGXYHQeuuiE1ykmocf7txYH1or3G38DdceDir1FiQqDOhe0XJzmH8wF3azqCRI2Mdi0JtS5juDi5hdEvURw4JV8vhqMdE0KGMxo0k4T9hi+MfogoONcGeuFIOzipalf0xQHxYKfRWqiXywZqA71Qe/fEYSQsvn+wWClmvMdcUbmiQu0ZwkNIaDbWfcsvxaAdE0KzNmRe7BkPNtMO3jPOKcWgGhmhaRsyL/YaPdHM/OA94z2DaNXICA0RZWC/aWtmI+3g/hRUjYywS13waeGS0PZQsD2Vr0J9o51mTSVhUFXykvxyzP4U7CsxITTJDu5LQr+B9aGzFk0MF5ScOJKEPn60+7YZcA+goFRRoUHJif1JOK9WuM3RrHvH/k1Yts6Z0JTkxCHCTEVNjjlL1LyTbMISTnze9rEk9PF4bIgrOt4rOQ8a7SvkebT7Td/KNK+uvYPtiYn9XVFtmRAalqQ/NE9YQ9iaUaSGtkwIbU9OHEbCAK9mhfSQ3GA75gEIZ5ecaGfFzONBFAz3ZsgVFdg6GMxrx6beMpbA7HOjJgd67c2sexVo0HjDST12cF8S1t3M5B2giULYQ694UGio2vFmzz26debZ7hkf6DBYqhYVdpZ+TNtCQqNmQWZ+0LBiOaNCg8tQ3rQojXp4g4mhUyY01Q62h4TugdHgwt8PdNKEppZjtsMdPaxChlidj6eTJjTTDu5Hwi5WLSR8OKhCpimxrEDjJ4zW/IhuviV8OSoaBA35FXblB6dtImFQU+vucTfJqrXAQFCdTMuFmQcmR7qiStQLjayTaQsJQ1f0uCZL5QgFtvRNNECye3PCiQnFg8Ku8+XWbwebTcL7o59T4UwZxYNCUVOKzoyE9weXqaExv0KbJia9aexTanx0yKwxv8J2P2sqEhbfusuaJKPZasK2WmREwmIna6fV98gOCg1OTXDguuyq1n0e7yhoH72wTZJpUDXxRevXfWbrorKDQpYdrGHEb1tIeF9ILEhtJXYCkmTaHRMWScE5Lm6j1tcIzVEc3Ga9pTeN6aEokoKLCamyhgIFzetrDAnN0qpPHgumoCaNCg1tXGruznqv4OnHStQLjS3YPpyEZR7rorfC9XGUoBBoaMH24SQ0sUpzRovdhtPHYaSaUaHQSUUnro6+FLoVrovDSCuxhSYXqjWPhMVuw7FEQaHphWpNzBMWl0q4YiRBRqDhhWocWDFTXpbQxCEgwCDAP6qcaMgIR028QmoCbN52EpY5c7SDg0mAScCYzxwuyIykiQrtSNA3zRJCj5+iJ5ZB98AnltISQrEL9RoXExoVxYaHu6O20hICRS7UaxwJy8wSxkkYHCzIONJEhVImFTWIhCZVJCuCgwUZWydOKLkpoNaYsJop1i8HrixWNCiQmpyfNLNM7TASGhXZQe8AxyEsUhMFhfVS7XEzi9Sa3dQbHGAHVScqtJyCTRz0tA8BTRWpCW2nYF4SBviNO+qhGGPKERXY3GBy16Y3nM8dnTLhoWHv3MLhUhQUaEnD0vExYdO2vne1ApvTKy97OPpRf3/0avUGx4Q+Pi8NKo22sEXCk4vkJhg4WAfPMmpJXvBQEhqVqKNB7mLykVaenVyRdRjJeZgH5n1bSsH8JCx/7/tLrhGFXSxsLE1S4/Rabu8i/WFKgMGfz4WC+1TMWDVbwi4mJpYIeAZT0O6YYO2V/X1oLwXzkbAJ+26H2DiYGCLgCWJzwImHu8dn/dj0jsHjSWjXvu/2ihG26mJOmIQ+60mxMTDK+eh320zBPCQc4tTcoTBUxzynPv9ls+n2DgMrV4lICzOD7JkntGp2RfvYigI5x93xHhMe2zzKsCgSDmt3RdUxf452EGDGJAcN/Xa7ortJ2K991WZfS6/PLh5MRobuTknGb/steNNoK9TF0QhDTjs5sX0LyR0T7mnddgkKE2aGtc9tseSKnv1cbBcDMs5h6yWZXSSsfuu7gZH4QIaapq1VZcyYAEbKw/ihjcXa+7mjVsWSTGeN9H25omehi+4eaDLDTaWqdwqu6HYSVjNfbZ32Q02OkR0kraLmJcUVnZ7GjXjToNREBxubfvTqigZlBxeYb2io96fiim6LCetJDAwYAT6OitTQnqT1RMZgbcHL7LRJ2MWq3BkNcYmBjyVH9AzsoLvHgEsfL1a55RW60bKhJDQP7m0uwhrKBp5znQyZbW5B9Ghu9K7B4mJCoyY7KKA6mYyocJXU38+GavivIHCMLpqUcR55OSVV9BSG/wqnr4sSyxbe4mHgn44quism1CQzoa56UTLLuX04LUc0m4T92rRR4TziwUMrXeaneUPe1LYQVJAoI2whoeygQEOSE2dJQjmjguxgzSSUMypQ6ohnkTAHCWUHheomjAobJOyKhALVT1YTCQUBiTIioXAGCBQPioQCEmXaQcJAt0WoZbKaSAjAHFdPKwFlCGu1hD7uxlAdQUCiTHUkDPDlkAqyg3WScC4SCkiUqVmY0TNLUKVM7eqor6hQQJUytZLQk0MqIFGmRhIqKhQkytReMROIhAISZVS2JnAqFaN6qB9kCfXkEopURue6DfuS0MfjUTdHUERYHwnn0keFwiJCkfDAmFDDfwU5o7WSsK/9gAJq5JUlFIRzV0dVuCYU445KXThwP6Gh2aMC9S1/EQnljgqFRYSSZQ4modxRQTlC1Y4KnEKOUCdJtaNCzekJkfDgihm5EUIx60AVER4RE+oJJnCkMjrRo1zuqFC3Mqq5MiKhUHMfoSASCiKhSChwxkMtREKRUJAlFAkFzrpWRukJkVBQH6FIKAiCSCioj1AkFNB4J0EkFDTeSSQUzi5HqC1MuXGhWyBQ7AYmD7SFSSQU6qPgLS4oHiyChAE+l7o9Avs2L03UOaGYUKDWJl5RsMBpa6ZujqCxTrKEAsoNioSCwB71ooJIKAgioSAIIqEgZ1QkFFC9qCASCtSwf0n1oiKhUGutzFiJepFQqA8uY+50G0RCoS7cMxEFRUKhTgqOcXUbREKhTgqqc0IkFERB1NQrcJ5DLERBkVCg3qSE0vMlktDA0M0RdlBQimipMaEpEgpb4ImCWpctoI1Lpz/eQhCyIU+pdBL2sTRjRhDqJKGBRUc3R8iEhLsKSKhbLGwnoU1ft0EVMwJafSYSCuqiF0RCQRAJBTmjgoQZAc3aPjESdpWKFdB4w1pJaGCJhIJQLwlNpeoFoV4Syg4KgtRRQThnEkqWEdiqjbpK1VNqZ30XUx0UArvGWgiaMSNorMVpCzOCkOWIioIVkNBUgkIgK0XvqVKmCnfUUEQoZKCHA3h4mjVariVUllDIxiU3jHRCyiVhVyVrwg5rKEiYEWrFAxOmug1lu6OCwJaxv8oRlkxCaaMCOzbT+7oN5ZJQ2qjAjiSFCtZUwC1o/P2pW0LFhIJQIwmVoBBkCWsmoYmlPJCg2TJ1klCyjMCOKWuiYemWUM6oIHe0RhJe4TDQLRHQNqaaSNjHxtYNEbagg62ApUwSGtgSZQR2beh1tBKtTBLK0RDY2UOhJJYqZgSUpBAJBVTALYiEggq4RUKBM91LKDtYIgkD3V4hhzOqmLBEEvp4vOiGCNrQWx8J53I1BJSgqDkmFAmFXe6oUDoJPd1mYQtcxhr7Wy4JZ0xkC4WY3XtIqASPmrRGBWPwfVxMVZAKhPNFPWyc5XkI8JUjLJ+EMyYq4xZ4wGOCywwfk59YFG/buHJHy18I4zORLTz7XOAEN2XKdkfKaDUknOFi8WfdmDN2Qiex0rT4wJMX5QirWo12xwSTS92aM7SBbuSEkto10cHEkDtazbpsFwNEw7OzgeOUVS+BhlvUQ8IZExANz4yCt0x2WjmRkOq6KGZMGPOg28P57FpK1z2TZf0GFl3drKpamWa4uKqfORtY2Kn08vFjCfselgY9VdlPOGXMRDQ8EwxwMugVaDJtHTEhS50UwNYsUs55doxIVysJ4Y4Aj5EkGs5hwL2fOXO7J2mmPhLCNHpCiobnaQnneGsktPGUK6yWhKuEhaU12to+EbX1ioRUPehpxpgbxhJpREI5pPVNW5tzJ630jDDkI8PYkMMXrc9rxsjDkIZK4J8+utjcYGVYwgHOkqBCRTFhUit1cbAxCGLitWJFTm7ty7Zx98oV1khCmDLFx8XAjz6MAAMz5qAYGPSAF1GTelMOxz0eV/YvnMI3UFTYFBKG9tAD5rAsc4o/GQ0sLALAkp5aA/UCAgJ8fALMXIUWD/hYGBiZqqe/Ic1YSlPUS0KWDZ/zpX0kUQocOqs2FvbZdem/VOaiv8QoYtLjERefAC+iIRg43KTQ8AU/8lfC7gmPEaM9Ug89jbmon4TsSGiEH89nXCbYOGdjEUMaENmgRdxsJAZEFEG5hWYZLEusLUZ4jJc+yqoIf9MWPjLBxcJhwAsuE2YY2FuczM099SZmVNQoNJKESTr6eDixiV2nTMFJRIOwrsTCBayIjItBSYPIEm0e617MTgUpvQwryi2IESz9ET/63nyj7tNMfZd3uPjcYEbXDbYOrgjwsBMPEBNLtrAdJAyJ+AsBnAENXcZL6zBbjolwE5RwuMFgwmTj0FtRhe5j6ndXXX3zPdpt+ymdEYt3OWOChZNp/eK2bpOiHdXNtImEq26M06bh+mDcUKyaJUgzixZsjlNcOT9KDExSv8vOlIKNm2JdrbV7/oK/fJfbt3AZmHRj457UY0/b9xOefr2Njxsj3JAbRhvHtIuNleH6zYAgYU3zo48DKcs7zZTaliB3k5KxIypUj33rloSedr3NSyTJrEhhpayVNrEgY8PfEBuYHCR3mFgpjUhDnA1Rxt+IG4Ncavjme+5lNgELjXRHT7830U/kzSzsNcu4+HcrUiPTY7A4kbq5Y64+Dgbexpw0Cwt4xIhJKnEX1MTMPdg+zXrLIW0hCU+5NzEeDw5xMBhvkGKIAylDBUPKWZiMlxTp4mBm/GyaHQw2FrX0sTC5Z4KVsdjAiEjIwSRUmqKVO+tnTLjlP04sOnxMuJ6hHdzcXmRhZW41WhBpFtNK7dzOqJHh+vqMGXMbe81D9+wGKVucVcjdUhLCjM/cnphIE3c9rzLs3TY7uO6MhqmFfNvhw+tu5uxMzI0xhi9b18Bucy/TxSRTUWE7SXh6WuljbKtjFxs71d5ZqeJJ3BldWTMTmyBnMjz9un2spX2MUyXYmZRgj3FPUkhbGBOeZuYwLsos9E8/xV4ZCQU12xntY2Nm/mw++2pGLvE8ig13UTCIumG2R4U9STOnYwlPyxr6iXjQytRF/UzbFpIwbgfTiEwOTZUYjf3IDq4qd4NELjFOoWBHtDhPdY47ckjbTcJToeFDzA6FTqCbYQcnW5xRI0aCkFhejtRBSLY0UcYmiN5X0hkN1l41WJaD+wfoo4oKW+2Ono5TGrdDxprGmbRX2+zg6jqh+zjJaQezXy+MS/uJsfX+Rr3M6l+MAzvwRcKWkzBM4AcplR20plLGW0t/ZzmH40xahfm6heVbEPlwZ3QYJe/96GqdLdpo/pRFdp9FV3vs2+uOEiXwb/nEf7S0oC0uyvSxMzN2wZZOdAMjERGaa7HbNlEmzfld2N35hqUKtmiewQGZQkkzJ2EJIcwcelHzb6/FlTLbnVE/046EyYQg9l/uEc5o3O6GV8uuG40LL7tsYqBV2adMwtAeLpp/By0VZbY7h9m0SkaEyf/aJcqk28E4NdcV0OzS7XBIhpmrUE44SRKG44V9fEYtGobhJzonDnVGkxFhXmc0K5GxEmW2iy1pWUGNMjzTmLC94/Yf10SZNLJ1Y5UreSLC5H+xdTyvmZKRjIsyIVE7GQ6lEQ2sPBaKCk+MhKE9vOW2FTKNn2hKMlN7EkJqZndDdDFjOcL1jOH2eHCbMzrfGG7xspZu35c881QnuYOtJMWpkXCxIfiW+xQtrqkVo9n02VYxuhBzDokIFwn9WWbF6OZwiyB1cs18j4dOkOEWq3705Eh4uFv6wj3/qyJnNkmBMBWwTp88zqi5nJWWPyIMU/B+ih10YnbX3Gmj8tBd7ugZCTObbinsV02zmFM2YlSBtJM8wOn0WeT8ZjsjwvleEaGBDRvOaDdRxJaslSFXMt44KEmh1MWJkhD2LWp7XM4pM7DWeveTIx4oPDmx2Mrh79HGGydhkJIx3OWMbpI7dGYX1LTWJoWuZwmNNVkmiIbh7zN9VDvtT9gd3b/E+4FbbiPaemu/c19CE3HSDqZHhP3oX/0tGmcyKWDkchGznNww/gypOcSJJsy8pGYJuxvpiIBgR39guiXsROQXTtIS5reG94xjSuUssWX9kTETTODPlFMxuoi+1mlhxJTKbaMpFuQ1dywkY2vP4jCaSuNHjqlDZ+uEmfSc4CFWzcbNldkUWkrC3TR8wUtQcP0ohbYhwC9wWdu6LpkdEW63a4u0hr+XLGOmkttKFH4bscdPgENvw04XF8lpc+/Jk3BBw3SxZbH/Yb7mapmVVYyu7Nm+yuhmtYyRo0Izvbo0nDF6H11rTrB8VMwiIWfzcRDsOfZpc0+hcAYxYTw29DLkkTF3KWtQyiw8flyjVrqgsqtcbb2iM2+iPt0ZTaZIuolewfQHwWb8GexMa/iZUaFs4YlbwvAgjVmfV3rPGDelFsXEjPXQeYWTcL1YLFur3JVu2Cwc2y3LpPXdh+mIx0Safr1OJ9iRXAgHWBxWPWphqfD71C0hzJkw5j5hBccZ5WDrMUpQ4sD7LLolh0dka6Pm2rvO44xuRppmFPUtqLleQhdkCDFGQc1K5tY5bcKJWMJwbHCAgx0dHS9zXERAkCLM+zuT0fnjwdnaUQ5SlFGTIGVP0uY7XRx9AwMvZURUehTpb1jU+FYoI+Eeh7Hc+jJsP6W1KVg+BvxUKx6/s+o1LBC/+2eb3u0wQcJ5ZoeBtTweC4d19ZvHO6OztfdkbWyC6EZjC6c7/5qFc9uNqmDmObon1q87jH53mnLdhbu6fu3Ndx1/B2l/U/LOJknoyh09HxKydHvmuX4q/nPdghzj/O90XsjP5Pmd7to7K2/uS/fIuyKk4P8DHvJGnDeRt4YAAAAASUVORK5CYII=")}
+
+/* Ambient motion: desktop + full effects only. Phones never run infinite animations. */
+@media(min-width:861px) and (hover:hover){
+ html[data-lite="0"] .naoya-stage{animation:float 8s ease-in-out infinite}
+ html[data-lite="0"] .n-kanji{animation:kanjiBreath 7s ease-in-out infinite}
+ html[data-lite="0"] .status-watching .i,html[data-lite="0"] .kx-live-dot:before{animation:pulse 2.4s ease-in-out infinite}
+}
+.poster img,.kx-char-poster,.kx-trophy-icon{transition:transform .35s var(--ease)}
+.poster img{will-change:auto}
+
+/* Long lists: let the browser skip layout/paint for rows that are off-screen. */
+.tier-list>.tier{content-visibility:auto;contain-intrinsic-size:auto 156px}
+
+/* Mobile layout fixes */
+@media(max-width:860px){
+ html{scroll-behavior:auto}
+ /* the 260px / 220px flex-basis meant "min width" in a row but became a phantom HEIGHT in a column */
+ .section-title>div,.kx-panel-head>div{flex:0 0 auto;width:100%}
+ .kx-board-foot{flex-direction:column;align-items:stretch;gap:10px}
+ .kx-board-foot .btn{width:100%}
+ .kx-board-foot>span{text-align:center}
+ .tier-list>.tier{contain-intrinsic-size:auto 236px}
+}
+
+/* ---------- Bottom bar ---------- */
+@media(max-width:860px){
+ .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + var(--safe));z-index:45;height:var(--tabh);padding:6px;background:var(--bg);border:1px solid var(--bd2);border-radius:22px;isolation:isolate;transition:transform .28s var(--ease),opacity .2s}
+ .tabbar:before{content:"";position:absolute;z-index:0;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 4);border-radius:16px;background:var(--fg);opacity:0;transform:translate3d(calc(var(--tab-i,0) * 100%),0,0);transition:transform .34s var(--ease),opacity .2s;will-change:transform}
+ .tabbar.has-indicator:before{opacity:1}
+ .tabbar.has-indicator[data-none]:before{opacity:0}
+ .tabbar.instant:before{transition:none}
+ .tabbar:not(.has-indicator) .tab.active{background:var(--fg)}
+ .tab{transition:color .2s,transform .16s var(--ease)}
+ .tab svg{transition:transform .3s var(--ease)}
+ .tab.active svg{transform:translateY(-1px) scale(1.06)}
+ body.kbd .tabbar,body.kbd .fab{transform:translate3d(0,160%,0);opacity:0;pointer-events:none}
+}
+@media(max-width:860px) and (orientation:landscape) and (max-height:480px){
+ .tabbar{--tabh:52px;left:auto;right:auto;width:min(420px,calc(100% - 20px));margin:0 auto;inset-inline:0}
+ .tab span{display:none}
+ main{padding-bottom:calc(var(--tabh) + var(--safe) + 32px)}
+}
+
+/* ---------- v4: members, public profile, achievements ---------- */
+.av-ini{width:100%;height:100%;display:grid;place-items:center;background:hsl(var(--h,0) 42% 36%);color:#fff;font-weight:700}
+.nav-avatar img,.pf-avatar img,.member-av img,.mp-av img,.mini-av img,.kx-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.members{margin:34px 0 4px}
+.members-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.members-hint{font:500 11px var(--mono);color:var(--mut)}
+.members-strip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.members-strip::-webkit-scrollbar{display:none}
+.member-chip{flex:none;width:88px;display:grid;justify-items:center;gap:5px;padding:10px 4px 8px;background:transparent;border:1px solid transparent;border-radius:var(--r-l);color:var(--fg);scroll-snap-align:start;transition:background .15s,border-color .15s}
+.member-av{width:58px;height:58px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft2);border:2px solid var(--bd2);font-size:22px;transition:border-color .2s,transform .2s var(--ease)}
+.member-chip b{max-width:100%;font:600 12px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-chip small{max-width:100%;font:500 9px var(--mono);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-chip.me .member-av{border-color:var(--ac)}
+.member-chip:active .member-av{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){.member-chip:hover{background:var(--soft);border-color:var(--bd)}.member-chip:hover .member-av{border-color:var(--ac)}}
+.av-btn{padding:0;border:0;cursor:pointer;overflow:hidden}
+.mini-av{width:28px;height:28px;border-radius:50%;overflow:hidden;border:1px solid var(--bd2);padding:0;margin-left:auto;flex:none;display:grid;place-items:center;font-size:12px;background:var(--soft2)}
+.kx-watch-card .kx-live-dot{margin-left:6px}
+.mp-back{margin:26px 0 14px}
+.mp-note{display:flex;gap:10px;align-items:center;padding:12px 14px;margin-bottom:14px;border:1px dashed var(--bd2);border-radius:var(--r-l);color:var(--mut);font-size:13px}
+.mp-note svg{flex:none;width:16px;height:16px}
+.mp-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:26px;margin-bottom:14px;border:1px solid var(--bd);border-radius:var(--r-xl);background:var(--soft)}
+.mp-av{width:116px;height:116px;border-radius:50%;overflow:hidden;border:2px solid var(--ac);display:grid;place-items:center;font-size:44px;background:var(--soft2);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 14%,transparent)}
+.mp-info{min-width:0}
+.mp-role{display:inline-block;padding:3px 9px;border:1px solid var(--bd2);border-radius:99px;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.mp-role.dev{border-color:var(--ac);color:var(--ac)}
+.mp-name{margin:8px 0 2px;font:700 clamp(24px,5vw,36px)/1.1 var(--sans);letter-spacing:-.03em;overflow-wrap:anywhere}
+.mp-handle{font:500 12px var(--mono);color:var(--mut);overflow-wrap:anywhere}
+.mp-bio{margin:10px 0 0;color:var(--mut);max-width:60ch;overflow-wrap:anywhere}
+.mp-actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.mp-stats{margin-bottom:6px}
+.mp-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.mp-private{display:flex;gap:10px;align-items:center;justify-content:center}
+.mp-private svg{width:16px;height:16px;flex:none}
+#view-member .kx-panel{margin-top:22px}
+.kx-trophies.wide{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.kx-trophy em{font:600 9px var(--mono);font-style:normal;letter-spacing:.06em;color:var(--mut);margin-top:2px}
+.kx-prog{display:block;width:100%;height:4px;margin-top:6px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.kx-prog>span{display:block;height:100%;border-radius:99px;background:var(--tc,var(--ac));transition:width .5s var(--ease)}
+.pf-ach{margin-top:22px}
+.pf-ach-count{font:700 13px var(--mono);color:var(--ac);white-space:nowrap}
+.pf-ach-bar{height:6px;margin:4px 0 8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.pf-ach-bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--p5));transition:width .6s var(--ease)}
+.pf-ach-note{margin:0 0 14px;font:500 11px var(--mono);color:var(--mut)}
+@media(max-width:860px){
+ .mp-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 16px;gap:16px}
+ .mp-actions{justify-content:center}
+ .mp-av{width:104px;height:104px}
+ .kx-trophies.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .members-strip{margin:0 -14px;padding-inline:14px}
+ .mp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1400px){main,.nav{max-width:1240px}}
+
+/* ---------- v4.1: friend switcher ---------- */
+.friend-toolbar.fa-legacy{display:none!important}
+.fa{margin:18px 0 14px;display:grid;gap:10px;min-width:0}
+.fa-people,.fa-chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;min-width:0}
+.fa-people{padding:2px 2px 4px;scroll-snap-type:x proximity;scroll-padding-inline:2px}
+.fa-people::-webkit-scrollbar,.fa-chips::-webkit-scrollbar{display:none}
+.fa-person{flex:none;max-width:230px;display:flex;align-items:center;gap:9px;padding:5px 15px 5px 5px;border:1px solid var(--bd);border-radius:999px;background:var(--soft);color:var(--mut);font:600 13px/1 var(--sans);scroll-snap-align:start;transition:background .15s,color .15s,border-color .15s}
+.fa-pav{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft2);font-size:14px;color:#fff}
+.fa-pav img{width:100%;height:100%;object-fit:cover;display:block}
+.fa-person .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa-person[aria-checked="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.fa-person:active{transform:scale(.97)}
+.fa-none{color:var(--mut);font-size:13px;padding:10px 4px}
+.fa-chips{padding:0 2px 2px}
+.fa-chip,.fa-fav{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--mut);font:600 12px/1 var(--sans);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.fa-chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.fa-fav svg{width:14px;height:14px}
+.fa-fav[aria-pressed="true"]{background:color-mix(in srgb,var(--p6) 16%,transparent);border-color:var(--p6);color:var(--p6)}
+.fa-fav[aria-pressed="true"] svg{fill:currentColor}
+.fa-fav+.fa-chip{margin-left:4px}
+@media(hover:hover) and (pointer:fine){.fa-person:hover,.fa-chip:hover,.fa-fav:hover{border-color:var(--bd2);color:var(--fg)}.fa-person[aria-checked="true"]:hover{color:var(--bg)}.fa-chip[aria-pressed="true"]:hover{color:var(--on-ac)}}
+.fa-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px;margin:0 0 14px;border:1px solid var(--bd);border-radius:var(--r-l);background:var(--soft)}
+.fa-av{width:60px;height:60px;border-radius:50%;border:2px solid var(--bd2);background:var(--soft2);display:grid;place-items:center;font-size:24px;color:#fff;padding:0;overflow:hidden}
+.fa-av img{width:100%;height:100%;object-fit:cover;display:block}
+.fa-who{min-width:0}
+.fa-who b{display:block;font:700 17px/1.2 var(--sans);letter-spacing:-.02em;overflow-wrap:anywhere}
+.fa-who small{display:block;margin-top:3px;font:500 11px var(--mono);color:var(--mut);overflow-wrap:anywhere}
+.fa-who p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fa-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;padding-top:12px;border-top:1px solid var(--bd)}
+.fa-stats span{text-align:center;min-width:0}
+.fa-stats span+span{border-left:1px solid var(--bd)}
+.fa-stats b{display:block;font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums}
+.fa-stats small{display:block;margin-top:5px;font:600 9px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:860px){
+ .fa-card{grid-template-columns:auto minmax(0,1fr);padding:14px}
+ .fa-stats{grid-row:2}
+ .fa-open{grid-row:3;grid-column:1/-1;width:100%;margin-top:10px}
+ .fa-people,.fa-chips{margin:0 -14px;padding-inline:14px;scroll-padding-inline:14px}
 }
 </style>
 </head>
@@ -988,7 +1122,7 @@ footer>*{min-width:0}
 <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
 <symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1109,9 +1243,9 @@ footer>*{min-width:0}
   </div>
   <div class="hero-art"><div class="naoya-stage" id="kanjiStage" role="img" aria-label="Naoya Zenin, KIROKU mascot">
     <span class="n-kanji" aria-hidden="true"></span>
-    <span class="n-layer echo" aria-hidden="true"><img src="images/naoya-fill.png" alt="" draggable="false" onerror="this.closest('.naoya-stage').classList.add('no-art')"></span>
-    <span class="n-layer" aria-hidden="true"><img src="images/naoya-fill.png" alt="" draggable="false" onerror="this.closest('.naoya-stage').classList.add('no-art')"></span>
-    <img class="n-ink" src="images/naoya-ink.png" alt="" draggable="false" onerror="this.closest('.naoya-stage').classList.add('no-art')">
+    <span class="n-layer echo" aria-hidden="true"></span>
+    <span class="n-layer" aria-hidden="true"></span>
+    <picture><source srcset="images/naoya-ink.webp" type="image/webp"><img class="n-ink" src="images/naoya-ink.png" alt="" width="900" height="1010" draggable="false" decoding="async" onerror="this.closest('.naoya-stage').classList.add('no-art')"></picture>
     <span class="hanko" aria-hidden="true"><i class="logo-mask"></i></span>
    </div><div class="hero-art-caption"><span>CREATE</span><i>✦</i><span>RANK</span><i>✦</i><span>SHARE</span></div><div class="hero-art-sub">YOUR STORY, YOUR ARCHIVE</div></div>
  </div>
@@ -1120,6 +1254,7 @@ footer>*{min-width:0}
   <div class="stat" style="--tc:var(--p6)"><i class="stat-ic" data-lucide="heart"></i><strong id="favoriteCount">0</strong><span>Favourites</span></div>
   <div class="stat" style="--tc:var(--p2)"><i class="stat-ic" data-lucide="sparkles"></i><strong>∞</strong><span>Your ranking potential</span></div>
  </div>
+ <div class="members" id="membersBlock"><div class="members-head"><div class="eyebrow ic"><i data-lucide="users"></i>Members</div><span class="members-hint">Tap anyone to open their profile.</span></div><div class="members-strip" id="membersStrip" role="list"></div></div>
  <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="crown"></i>Showcase</div><h2>KIROKU showcase</h2><p id="showcaseNote">This tier list belongs to the developer, Ilya — only he can edit it. Like a gem? Add it to your own list.</p></div><button class="btn small" data-do="export"><i data-lucide="download"></i> Export peaklist</button></div>
  <div class="toolbar">
   <div class="search"><i data-lucide="search"></i><input class="field" id="searchInput" placeholder="Search anime..." autocomplete="off"></div>
@@ -1128,7 +1263,8 @@ footer>*{min-width:0}
  <div class="tier-list" id="tierList"></div>
  <div class="section-title" style="margin-top:42px"><div><div class="eyebrow ic"><i data-lucide="users"></i>Community</div><h2>Friends’ archives</h2><p>Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.</p></div></div>
  <div class="kx-panel kx-group-watch"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="activity"></i>GROUP ACTIVITY</div><h3>Currently watching</h3><p>See what members have marked as watching, synced across devices.</p></div><span class="kx-live-dot">SYNCED</span></div><div id="kxGroupWatching" class="kx-watch-grid"><div class="empty">Loading group activity…</div></div></div>
- <div class="toolbar friend-toolbar"><select class="field select" id="friendSelect" aria-label="Choose a friend"><option value="">Loading friends…</option></select><select class="field select" id="friendStatusFilter" aria-label="Filter friend list"><option value="all">All statuses</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="plan_to_watch">Plan to watch</option><option value="on_hold">On hold</option><option value="dropped">Dropped</option></select><label class="kx-fav-filter" for="friendFavoritesOnly"><input type="checkbox" id="friendFavoritesOnly"><span class="kx-fav-box" aria-hidden="true"></span><span>♥ Favourites only</span></label></div>
+ <div class="fa" id="faBar"><div class="fa-people" id="faPeople" role="radiogroup" aria-label="Choose a friend"></div><div class="fa-chips" id="faChips" role="group" aria-label="Filter friend list"></div></div>
+ <div class="toolbar friend-toolbar fa-legacy" hidden aria-hidden="true"><select class="field select" id="friendSelect" aria-label="Choose a friend"><option value="">Loading friends…</option></select><select class="field select" id="friendStatusFilter" aria-label="Filter friend list"><option value="all">All statuses</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="plan_to_watch">Plan to watch</option><option value="on_hold">On hold</option><option value="dropped">Dropped</option></select><label class="kx-fav-filter" for="friendFavoritesOnly"><input type="checkbox" id="friendFavoritesOnly"><span class="kx-fav-box" aria-hidden="true"></span><span>♥ Favourites only</span></label></div>
  <div id="kxFriendMeta" class="kx-friend-meta"></div>
  <div class="tier-list" id="friendArchiveList"><div class="empty">Your friends’ archives will appear here.</div></div>
 </section>
@@ -1187,11 +1323,17 @@ footer>*{min-width:0}
    <label class="form-label">Display name<input class="field" id="pfName" maxlength="30" required></label>
    <label class="form-label">Username<input class="field" id="pfUser" disabled></label>
    <label class="form-label">Bio<textarea class="field" id="pfBio" rows="2" maxlength="160" placeholder="Favourite genre, current obsession…"></textarea></label>
-   <div class="pf-actions"><button class="btn primary" type="submit">Save profile</button><button class="btn" type="button" id="pfRemove">Remove photo</button><button class="btn" type="button" data-do="logout"><i data-lucide="log-out"></i> Log out</button></div>
+   <div class="pf-actions"><button class="btn primary" type="submit">Save profile</button><button class="btn" type="button" id="pfRemove">Remove photo</button><button class="btn" type="button" data-do="view-self"><i data-lucide="eye"></i> Public profile</button><button class="btn" type="button" data-do="logout"><i data-lucide="log-out"></i> Log out</button></div>
   </form>
  </div>
  <div class="pf-stats" id="pfStats"></div>
  <div class="pf-bar" id="pfBar"></div><div class="pf-legend" id="pfLegend"></div>
+ <section class="kx-panel pf-ach" id="pfAchievements">
+  <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="trophy"></i>Achievements</div><h3>Your achievements</h3><p>Unlock them by using KIROKU. Other members see them on your public profile if you share achievements.</p></div><span class="pf-ach-count" id="pfAchCount">0 / 0</span></div>
+  <div class="pf-ach-bar" aria-hidden="true"><span id="pfAchFill"></span></div>
+  <p class="pf-ach-note" id="pfAchNote"></p>
+  <div class="kx-trophies wide" id="pfAchGrid"></div>
+ </section>
  <div class="theme-studio" id="themeStudio">
   <div class="theme-studio-head"><div><div class="eyebrow ic"><i data-lucide="palette"></i>Personalize KIROKU</div><h3>Appearance</h3><p>Pure black by default. Light is the only alternative. Your choice is saved on this browser, per account.</p></div></div>
   <div class="seg" role="group" aria-label="Colour theme">
@@ -1218,6 +1360,8 @@ footer>*{min-width:0}
   <p class="theme-status" id="shareStatus" aria-live="polite">Sharing settings are synced with your account.</p>
  </section>
 </section>
+
+<section id="view-member" class="view hidden" aria-live="polite"></section>
 
 <footer><span>© 2026 KIROKU · YOUR ANIME ARCHIVE</span><span class="footer-right"><a href="https://t.me/kirokuBYilyabot" target="_blank" rel="noopener">Support</a><a href="https://t.me/naeci_NZ" target="_blank" rel="noopener">Report a bug</a><span>Made by Ilya · KIROKU ✦ <button class="easter-egg" data-do="easter" title="A tiny secret" aria-label="A tiny secret">?</button></span></span></footer>
 </main>
@@ -1248,11 +1392,14 @@ footer>*{min-width:0}
 "use strict";
 var LANGS=["en","ru","uz"],cur="en";
 var ENTRIES=[["YOUR ANIME ARCHIVE","ТВОЙ АНИМЕ-АРХИВ","SENING ANIME ARXIVING"],["Members only","Только для участников","Faqat aʼzolar uchun"],["Welcome","С","Xush"],["back.","возвращением.","kelibsiz."],["Sign in with your email to enter your archive. Everything is synced securely across your devices.","Войдите по email, чтобы открыть свой архив. Всё надёжно синхронизируется между вашими устройствами.","Arxivingizga kirish uchun email orqali tizimga kiring. Hammasi qurilmalaringiz oʻrtasida xavfsiz sinxronlanadi."],["No password needed. We'll email you a secure login link and a one-time code.","Пароль не нужен. Мы пришлём на почту безопасную ссылку для входа и одноразовый код.","Parol kerak emas. Emailingizga xavfsiz kirish havolasi va bir martalik kod yuboramiz."],["Password","Пароль","Parol"],["Magic link","Ссылка для входа","Kirish havolasi"],["Email","Email","Email"],["Enter KIROKU","Войти в KIROKU","KIROKUga kirish"],["Send login link","Отправить ссылку для входа","Kirish havolasini yuborish"],["Check your email for your login link!","Проверьте почту — мы отправили ссылку для входа!","Kirish havolasi uchun pochtangizni tekshiring!"],["Login code","Код входа","Kirish kodi"],["Paste the 6-digit code from the email if it contains one.","Вставьте 6-значный код из письма, если он там есть.","Xatda 6 xonali kod boʻlsa, uni shu yerga qoʻying."],["Verify code","Проверить код","Kodni tekshirish"],["Resend email","Отправить письмо ещё раз","Xatni qayta yuborish"],["Use another email","Другой email","Boshqa email ishlatish"],["Forgot password?","Забыли пароль?","Parolni unutdingizmi?"],["Accounts are created by the owner. Sign in with email + password or a one-time email link.","Аккаунты создаёт только владелец. Входите по email и паролю или по одноразовой ссылке из письма.","Akkauntlarni faqat egasi yaratadi. Email va parol yoki bir martalik havola orqali kiring."],["KEEP YOUR PEAKLIST CLOSE","ДЕРЖИ СВОЙ ПИК-ЛИСТ ПОД РУКОЙ","PEAKLISTINGNI YONINGDA SAQLA"],["Reset your password","Сброс пароля","Parolni tiklash"],["Email of your KIROKU account","Email вашего аккаунта KIROKU","KIROKU akkauntingiz emaili"],["Send reset link","Отправить ссылку для сброса","Tiklash havolasini yuborish"],["If this email belongs to a KIROKU account, you will get a link to choose a new password. Accounts are created by the owner only.","Если этот email привязан к аккаунту KIROKU, вы получите ссылку для выбора нового пароля. Аккаунты создаёт только владелец.","Agar bu email KIROKU akkauntiga tegishli boʻlsa, yangi parol tanlash uchun havola yuboriladi. Akkauntlarni faqat egasi yaratadi."],["Choose a new password","Выберите новый пароль","Yangi parol tanlang"],["New password","Новый пароль","Yangi parol"],["Repeat password","Повторите пароль","Parolni takrorlang"],["Save password","Сохранить пароль","Parolni saqlash"],["KIROKU · LOGIN NOTICE","KIROKU · УВЕДОМЛЕНИЕ","KIROKU · KIRISH XABARI"],["Welcome back","С возвращением","Qaytganingiz bilan"],["Let's go","Поехали","Ketdik"],["Add a gem","Добавить жемчужину","Gavhar qoʻshish"],["Edit gem","Изменить жемчужину","Gavharni tahrirlash"],["Anime title","Название аниме","Anime nomi"],["Short description","Краткое описание","Qisqa tavsif"],["Tag","Тег","Teg"],["Watch status","Статус просмотра","Koʻrish holati"],["Watching","Смотрю","Koʻryapman"],["Completed","Просмотрено","Tugatilgan"],["Plan to Watch","В планах","Rejada"],["Plan to watch","В планах","Rejada"],["Dropped","Брошено","Tashlab ketilgan"],["On Hold","Отложено","Toʻxtatilgan"],["On hold","Отложено","Toʻxtatilgan"],["Cover image URL","Ссылка на обложку","Muqova rasmi havolasi"],["Optional. Paste a direct image link, or upload below. With no cover, KIROKU looks one up automatically.","Необязательно. Вставьте прямую ссылку на изображение или загрузите файл ниже. Без обложки KIROKU найдёт её сам.","Ixtiyoriy. Rasmga toʻgʻridan-toʻgʻri havolani qoʻying yoki quyida yuklang. Muqova boʻlmasa, KIROKU uni oʻzi topadi."],["Or upload poster","Или загрузите постер","Yoki poster yuklang"],["⚠ Uploading from a phone gallery can fail — not recommended. Paste an image link above instead (more reliable).","⚠ Загрузка из галереи телефона может не сработать — не рекомендуется. Лучше вставьте ссылку на изображение выше (надёжнее).","⚠ Telefon galereyasidan yuklash xato berishi mumkin — tavsiya etilmaydi. Yuqoriga rasm havolasini qoʻying (ishonchliroq)."],["Save card","Сохранить карточку","Kartani saqlash"],["Your uploaded poster is kept unless you add a link or a new file.","Загруженный постер сохранится, пока вы не добавите ссылку или новый файл.","Yuklangan poster siz havola yoki yangi fayl qoʻshmaguningizcha saqlanadi."],["Could not read that image (HEIC or a huge photo?). Please paste an image link instead.","Не удалось прочитать изображение (HEIC или слишком большое фото?). Вставьте ссылку на изображение.","Rasmni oʻqib boʻlmadi (HEIC yoki juda katta rasmmi?). Oʻrniga rasm havolasini qoʻying."],["ARCHIVE","АРХИВ","ARXIV"],["Explore","Обзор","Kashf etish"],["Rankings","Рейтинги","Reytinglar"],["Lab","Лаб","Lab"],["Log in","Войти","Kirish"],["Log out","Выйти","Chiqish"],["My gems","Мои жемчужины","Gavharlarim"],["Profile","Профиль","Profil"],["YOUR TASTE · YOUR RULES","ТВОЙ ВКУС · ТВОИ ПРАВИЛА","SENING DIDING · SENING QOIDALARING"],["CREATE YOUR","СОЗДАЙ СВОЙ","GAVHARLARING"],["LIST OF GEMS.","СПИСОК ЖЕМЧУЖИН.","ROʻYXATINI TUZ."],["A personal archive for the shows that matter. Rank your favourites, give every gem its own cover, and export your peaklist whenever you want.","Личный архив для тех шоу, что важны именно вам. Ранжируйте любимое, дайте каждой жемчужине свою обложку и экспортируйте пик-лист, когда захотите.","Siz uchun muhim animelarning shaxsiy arxivi. Sevimlilaringizni reytingga qoʻying, har bir gavharga oʻz muqovasini bering va peaklistni xohlagan vaqtda eksport qiling."],["Open rankings","Открыть рейтинги","Reytinglarni ochish"],["CREATE","СОЗДАЙ","YARAT"],["RANK","РАНЖИРУЙ","REYTING QIL"],["SHARE","ДЕЛИСЬ","ULASH"],["YOUR STORY, YOUR ARCHIVE","ТВОЯ ИСТОРИЯ, ТВОЙ АРХИВ","SENING HIKOYANG, SENING ARXIVING"],["Anime in your list","Аниме в вашем списке","Roʻyxatingizdagi anime"],["Favourites","Избранное","Sevimlilar"],["Your ranking potential","Ваш рейтинговый потенциал","Reyting salohiyatingiz"],["Showcase","Витрина","Vitrina"],["KIROKU showcase","Витрина KIROKU","KIROKU vitrinasi"],["This tier list belongs to the developer, Ilya — only he can edit it. Like a gem? Add it to your own list.","Этот тир-лист принадлежит разработчику Илье — редактировать его может только он. Понравилась жемчужина? Добавьте её в свой список.","Bu tier list dasturchi Ilyaga tegishli — uni faqat u tahrirlay oladi. Gavhar yoqdimi? Oʻz roʻyxatingizga qoʻshing."],["This is your public showcase, Ilya — only you (the developer) can edit it. Everyone else can add its gems to their own list.","Это ваша публичная витрина, Илья — редактировать её можете только вы (разработчик). Остальные могут добавлять её жемчужины в свои списки.","Bu sizning ochiq vitrinangiz, Ilya — uni faqat siz (dasturchi) tahrirlay olasiz. Boshqalar uning gavharlarini oʻz roʻyxatlariga qoʻshishi mumkin."],["Export peaklist","Экспорт пик-листа","Peaklistni eksport qilish"],["Rank order","По рангу","Reyting boʻyicha"],["A – Z","А – Я","A – Z"],["Favourites first","Сначала избранное","Avval sevimlilar"],["Community","Сообщество","Hamjamiyat"],["Friends’ archives","Архивы друзей","Doʻstlar arxivi"],["Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.","Смотрите рейтинги всех участников. Жемчужину друга можно добавить в свой список, но редактировать её может только владелец.","Hammaning reytinglarini koʻring. Doʻstingiz gavharini oʻz roʻyxatingizga qoʻshishingiz mumkin, lekin uni faqat egasi tahrirlay oladi."],["GROUP ACTIVITY","АКТИВНОСТЬ ГРУППЫ","GURUH FAOLLIGI"],["Currently watching","Сейчас смотрят","Hozir koʻrilmoqda"],["See what members have marked as watching, synced across devices.","Смотрите, что участники отметили как «смотрю». Синхронизируется между устройствами.","Aʼzolar nimani «koʻryapman» deb belgilaganini koʻring. Qurilmalar oʻrtasida sinxronlanadi."],["SYNCED","СИНХРОН.","SINXRON"],["Loading group activity…","Загрузка активности группы…","Guruh faolligi yuklanmoqda…"],["Loading friends…","Загрузка друзей…","Doʻstlar yuklanmoqda…"],["All statuses","Все статусы","Barcha holatlar"],["♥ Favourites only","♥ Только избранное","♥ Faqat sevimlilar"],["Your friends’ archives will appear here.","Здесь появятся архивы ваших друзей.","Doʻstlaringiz arxivi shu yerda paydo boʻladi."],["Your workspace","Ваше рабочее место","Ish maydoningiz"],["My rankings","Мои рейтинги","Mening reytinglarim"],["Create your list of gems from zero. Add covers, notes, and your own ranking.","Создайте список жемчужин с нуля. Добавляйте обложки, заметки и свой рейтинг.","Gavharlar roʻyxatini noldan yarating. Muqovalar, izohlar va oʻz reytingingizni qoʻshing."],["Add gem","Добавить","Qoʻshish"],["Import JSON","Импорт JSON","JSON import"],["Copy as text","Копировать как текст","Matn sifatida nusxalash"],["KIROKU LAB","ЛАБОРАТОРИЯ KIROKU","KIROKU LABORATORIYASI"],["Tools, boards & trophies","Инструменты, доски и трофеи","Vositalar, taxtalar va kuboklar"],["Duels, random picks, character tierlists, achievements and community boards — all saved to your account.","Дуэли, случайный выбор, тир-листы персонажей, достижения и доски сообщества — всё сохраняется в вашем аккаунте.","Duellar, tasodifiy tanlov, personajlar tier listlari, yutuqlar va hamjamiyat taxtalari — hammasi akkauntingizda saqlanadi."],["Anime Duel","Аниме-дуэль","Anime duel"],["Choose the better anime and build an Elo ranking.","Выбирайте лучшее аниме и стройте рейтинг Эло.","Eng yaxshi animeni tanlang va Elo reytingini tuzing."],["Random Roll","Случайный выбор","Tasodifiy tanlov"],["Let fate choose what you watch next.","Пусть судьба решит, что смотреть дальше.","Keyingi nimani koʻrishni taqdir hal qilsin."],["Top 5 Card","Карточка топ-5","Top 5 kartasi"],["Generate a themed image of your top anime.","Создайте тематическое изображение с вашим топом аниме.","Eng yaxshi animelaringizdan mavzuli rasm yarating."],["YOUR CHARACTERS","ВАШИ ПЕРСОНАЖИ","PERSONAJLARINGIZ"],["Character tierlists","Тир-листы персонажей","Personajlar tier listlari"],["Create custom topics and rank characters from S to D.","Создавайте свои темы и ранжируйте персонажей от S до D.","Oʻz mavzularingizni yarating va personajlarni S dan D gacha reytingga qoʻying."],["New topic","Новая тема","Yangi mavzu"],["Edit topic","Изменить тему","Mavzuni tahrirlash"],["Best villains","Лучшие злодеи","Eng yaxshi yovuzlar"],["Best heroes","Лучшие герои","Eng yaxshi qahramonlar"],["Strongest","Сильнейшие","Eng kuchlilar"],["Favourite characters","Любимые персонажи","Sevimli personajlar"],["Loading your character boards…","Загрузка ваших досок персонажей…","Personajlar taxtalari yuklanmoqda…"],["Add character","Добавить персонажа","Personaj qoʻshish"],["Edit character","Изменить персонажа","Personajni tahrirlash"],["Tap a character to move, edit or delete · Drag to move","Нажмите на персонажа, чтобы переместить, изменить или удалить · Перетащите для перемещения","Koʻchirish, tahrirlash yoki oʻchirish uchun personajga bosing · Sudrab koʻchiring"],["YOUR PROGRESS","ВАШ ПРОГРЕСС","SIZNING YUTUQLARINGIZ"],["Stats & trophies","Статистика и трофеи","Statistika va kuboklar"],["Achievements are private to your account and sync across devices.","Достижения видны только вам и синхронизируются между устройствами.","Yutuqlar faqat akkauntingizga tegishli va qurilmalar oʻrtasida sinxronlanadi."],["Achievements","Достижения","Yutuqlar"],["THE GROUP","ГРУППА","GURUH"],["Community boards & trophies","Доски и трофеи сообщества","Hamjamiyat taxtalari va kuboklari"],["Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.","Смотрите тир-листы и достижения других участников. Только чтение — редактировать может лишь владелец.","Boshqa aʼzolar ulashgan tier listlar va yutuqlarni koʻring. Faqat koʻrish uchun — tahrirlashni faqat egasi qila oladi."],["Loading members…","Загрузка участников…","Aʼzolar yuklanmoqda…"],["Refresh","Обновить","Yangilash"],["Character tierlist","Тир-лист персонажей","Personajlar tier listi"],["Pick a member to see their board.","Выберите участника, чтобы увидеть его доску.","Taxtasini koʻrish uchun aʼzoni tanlang."],["Pick a member to see their trophies.","Выберите участника, чтобы увидеть его трофеи.","Kuboklarini koʻrish uchun aʼzoni tanlang."],["Anime","Аниме","Anime"],["Characters","Персонажи","Personajlar"],["Duels","Дуэли","Duellar"],["Total","Всего","Jami"],["Completion","Завершено","Bajarilgan"],["Account","Аккаунт","Akkaunt"],["My profile","Мой профиль","Mening profilim"],["Your name, photo and settings.","Ваше имя, фото и настройки.","Ismingiz, rasmingiz va sozlamalar."],["Display name","Отображаемое имя","Koʻrinadigan ism"],["Username","Имя пользователя","Foydalanuvchi nomi"],["Bio","О себе","Oʻzim haqimda"],["Save profile","Сохранить профиль","Profilni saqlash"],["Remove photo","Удалить фото","Rasmni oʻchirish"],["Personalize KIROKU","Персонализация KIROKU","KIROKUni sozlash"],["Appearance","Внешний вид","Koʻrinish"],["Pure black by default. Light is the only alternative. Your choice is saved on this browser, per account.","По умолчанию — чистый чёрный. Единственная альтернатива — светлая тема. Выбор сохраняется в этом браузере для каждого аккаунта.","Standart holatda sof qora. Yagona muqobil — yorugʻ mavzu. Tanlovingiz shu brauzerda, har bir akkaunt uchun saqlanadi."],["AMOLED · Black","AMOLED · Чёрная","AMOLED · Qora"],["Light · Paper","Светлая · Бумага","Yorugʻ · Qogʻoz"],["AMOLED is active.","AMOLED активна.","AMOLED faol."],["Light is active.","Светлая тема активна.","Yorugʻ mavzu faol."],["Accent colour","Акцентный цвет","Aksent rangi"],["Accent colour updated.","Акцентный цвет изменён.","Aksent rangi oʻzgartirildi."],["Vermilion","Киноварь","Qizil"],["Amber","Янтарь","Amber"],["Lime","Лайм","Laym"],["Emerald","Изумруд","Zumrad"],["Cyan","Циан","Zangori"],["Blue","Синий","Koʻk"],["Violet","Фиолетовый","Binafsha"],["Pink","Розовый","Pushti"],["Language","Язык","Til"],["Lite mode","Лёгкий режим","Yengil rejim"],["Skips the heavier animations so KIROKU feels snappier on phones and older devices.","Отключает тяжёлые анимации, чтобы KIROKU работал быстрее на телефонах и старых устройствах.","Ogʻir animatsiyalarni oʻchiradi, shunda KIROKU telefonlar va eski qurilmalarda tezroq ishlaydi."],["Lite mode is on: heavier animations are skipped. Best for phones and older devices.","Лёгкий режим включён: тяжёлые анимации отключены. Лучше всего для телефонов и старых устройств.","Yengil rejim yoqilgan: ogʻir animatsiyalar oʻchirilgan. Telefonlar va eski qurilmalar uchun eng yaxshisi."],["Lite mode is on: heavier animations are skipped. Best for phones and older devices. (Switched on automatically for this device.)","Лёгкий режим включён: тяжёлые анимации отключены. Лучше всего для телефонов и старых устройств. (Включён автоматически для этого устройства.)","Yengil rejim yoqilgan: ogʻir animatsiyalar oʻchirilgan. Telefonlar va eski qurilmalar uchun eng yaxshisi. (Bu qurilma uchun avtomatik yoqilgan.)"],["Lite mode on — smoother and lighter.","Лёгкий режим включён — плавнее и легче.","Yengil rejim yoqildi — silliqroq va yengilroq."],["Lite mode off — full effects.","Лёгкий режим выключен — все эффекты.","Yengil rejim oʻchirildi — barcha effektlar."],["Lite mode is on for smoother speed. Change it in Profile → Appearance.","Лёгкий режим включён для плавной работы. Изменить: Профиль → Внешний вид.","Silliq ishlash uchun yengil rejim yoqilgan. Uni Profil → Koʻrinish boʻlimida oʻzgartiring."],["VISIBILITY","ВИДИМОСТЬ","KOʻRINUVCHANLIK"],["What the group can see","Что видит группа","Guruh nimani koʻra oladi"],["These switches are available to every member. Your data is private by default in the database; only what you enable here is exposed to others.","Эти переключатели доступны каждому участнику. По умолчанию ваши данные в базе закрыты; другим видно только то, что вы включите здесь.","Bu tugmalar har bir aʼzoga mavjud. Maʼlumotlaringiz bazada odatiy holda yopiq; boshqalarga faqat bu yerda yoqqaningiz koʻrinadi."],["Anime ranking","Рейтинг аниме","Anime reytingi"],["Let other members browse your ranked anime list in Friends’ archives.","Разрешить другим участникам просматривать ваш рейтинг аниме в «Архивах друзей».","Boshqa aʼzolar anime reytingingizni «Doʻstlar arxivi»da koʻrishiga ruxsat bering."],["Show your character boards in Community boards.","Показывать ваши доски персонажей в досках сообщества.","Personaj taxtalaringizni hamjamiyat taxtalarida koʻrsatish."],["Show unlocked trophies next to your community profile.","Показывать открытые трофеи рядом с вашим профилем в сообществе.","Ochilgan kuboklarni hamjamiyat profilingiz yonida koʻrsatish."],["Sharing settings are synced with your account.","Настройки доступа синхронизируются с вашим аккаунтом.","Ulashish sozlamalari akkauntingiz bilan sinxronlanadi."],["Everything is shared with other members.","Всё доступно другим участникам.","Hammasi boshqa aʼzolarga ochiq."],["Everything is private — only you can see it.","Всё скрыто — видите только вы.","Hammasi yopiq — faqat siz koʻrasiz."],["Some parts are private. Changes sync with your account.","Часть данных скрыта. Изменения синхронизируются с аккаунтом.","Baʼzi qismlar yopiq. Oʻzgarishlar akkaunt bilan sinxronlanadi."],["© 2026 KIROKU · YOUR ANIME ARCHIVE","© 2026 KIROKU · ТВОЙ АНИМЕ-АРХИВ","© 2026 KIROKU · SENING ANIME ARXIVING"],["Support","Поддержка","Yordam"],["Report a bug","Сообщить об ошибке","Xato haqida xabar berish"],["Made by Ilya · KIROKU ✦","Сделано Ильёй · KIROKU ✦","Ilya tomonidan yaratilgan · KIROKU ✦"],["Topic name","Название темы","Mavzu nomi"],["Cancel","Отмена","Bekor qilish"],["Save topic","Сохранить тему","Mavzuni saqlash"],["Delete topic","Удалить тему","Mavzuni oʻchirish"],["Character name","Имя персонажа","Personaj ismi"],["Anime / source","Аниме / источник","Anime / manba"],["Tier","Тир","Tier"],["Unranked","Без ранга","Reytingsiz"],["Portrait URL","Ссылка на портрет","Portret havolasi"],["Or upload portrait","Или загрузите портрет","Yoki portret yuklang"],["⚠ Uploading from a phone gallery can fail — not recommended. Use the portrait URL above instead.","⚠ Загрузка из галереи телефона может не сработать — не рекомендуется. Лучше используйте ссылку на портрет выше.","⚠ Telefon galereyasidan yuklash xato berishi mumkin — tavsiya etilmaydi. Yuqoridagi portret havolasidan foydalaning."],["Save character","Сохранить персонажа","Personajni saqlash"],["Delete character","Удалить персонажа","Personajni oʻchirish"],["Character","Персонаж","Personaj"],["Move to tier","Переместить в тир","Tierga koʻchirish"],["Edit","Изменить","Tahrirlash"],["Delete","Удалить","Oʻchirish"],["Which anime is better?","Какое аниме лучше?","Qaysi anime yaxshiroq?"],["Apply ranking","Применить рейтинг","Reytingni qoʻllash"],["Tonight you watch…","Сегодня вечером вы смотрите…","Bugun kechqurun koʻrasiz…"],["♥ Faves","♥ Избранное","♥ Sevimli"],["No repeats","Без повторов","Takrorlarsiz"],["Roll again","Бросить ещё раз","Yana tashlash"],["Your KIROKU image","Ваше изображение KIROKU","KIROKU rasmingiz"],["Close","Закрыть","Yopish"],["Share","Поделиться","Ulashish"],["Save image","Сохранить изображение","Rasmni saqlash"],["Language","Язык","Til"],["Sign-in method","Способ входа","Kirish usuli"],["Your password","Ваш пароль","Parolingiz"],["Email for a magic link","Email для ссылки входа","Kirish havolasi uchun email"],["6-digit login code","6-значный код входа","6 xonali kirish kodi"],["At least 8 characters","Минимум 8 символов","Kamida 8 ta belgi"],["e.g. Fullmetal Alchemist: Brotherhood","напр., Стальной алхимик: Братство","masalan, Fullmetal Alchemist: Brotherhood"],["Why is it on your list?","Почему это в вашем списке?","Nega bu roʻyxatingizda?"],["#1 · THE GOAT","#1 · ЛЕГЕНДА","#1 · ENG ZOʻRI"],["Main","Главное меню","Asosiy"],["Naoya Zenin, KIROKU mascot","Наоя Дзэнин, талисман KIROKU","Naoya Zenin, KIROKU talismani"],["Search anime...","Поиск аниме...","Anime qidirish..."],["Choose a friend","Выберите друга","Doʻstni tanlang"],["Filter friend list","Фильтр списка друга","Doʻst roʻyxatini filtrlash"],["Find a title...","Найти тайтл...","Nom boʻyicha qidirish..."],["Reset tiers","Сбросить тиры","Tierlarni tiklash"],["Export image","Экспорт изображения","Rasmni eksport qilish"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["Change photo","Сменить фото","Rasmni almashtirish"],["Favourite genre, current obsession…","Любимый жанр, текущее увлечение…","Sevimli janr, hozirgi qiziqish…"],["Colour theme","Цветовая тема","Rang mavzusi"],["Share anime ranking","Показывать рейтинг аниме","Anime reytingini ulashish"],["Share character tierlists","Показывать тир-листы персонажей","Personajlar tier listlarini ulashish"],["Share achievements","Показывать достижения","Yutuqlarni ulashish"],["A tiny secret","Маленький секрет","Kichik sir"],["Roll filters","Фильтры выбора","Tanlov filtrlari"],["Move up","Вверх","Yuqoriga"],["Move down","Вниз","Pastga"],["Favourite","В избранное","Sevimli"],["Watching now","Смотрю сейчас","Hozir koʻryapman"],["PERSONAL PICK","ЛИЧНЫЙ ВЫБОР","SHAXSIY TANLOV"],["FROM SHOWCASE","ИЗ ВИТРИНЫ","VITRINADAN"],["IMPORTED","ИМПОРТИРОВАНО","IMPORT QILINGAN"],["Add to my list","В мой список","Roʻyxatimga qoʻshish"],["In your list","Уже в списке","Roʻyxatingizda"],["No anime matches your search.","Ничего не найдено по вашему запросу.","Qidiruv boʻyicha anime topilmadi."],["Your list is waiting for its first gem.","Ваш список ждёт первую жемчужину.","Roʻyxatingiz birinchi gavharni kutmoqda."],["Tap “Add gem” to start from zero.","Нажмите «Добавить», чтобы начать с нуля.","Noldan boshlash uchun «Qoʻshish» tugmasini bosing."],["No anime match these filters.","Нет аниме по этим фильтрам.","Bu filtrlar boʻyicha anime yoʻq."],["No friends’ lists to show yet. They will appear here after they join KIROKU.","Пока нет списков друзей. Они появятся здесь, когда друзья присоединятся к KIROKU.","Hozircha doʻstlar roʻyxati yoʻq. Ular KIROKUga qoʻshilgach shu yerda paydo boʻladi."],["No shared anime lists yet","Пока нет открытых списков аниме","Hozircha ochiq anime roʻyxatlari yoʻq"],["You","Вы","Siz"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"],["Choose a member to browse their shared boards.","Выберите участника, чтобы посмотреть его открытые доски.","Ochiq taxtalarini koʻrish uchun aʼzoni tanlang."],["Achievements appear here.","Здесь появятся достижения.","Yutuqlar shu yerda paydo boʻladi."],["No character topic shared yet.","Пока нет открытых тем с персонажами.","Hozircha ochiq personaj mavzulari yoʻq."],["This member keeps character boards private.","Этот участник скрыл свои доски персонажей.","Bu aʼzo personaj taxtalarini yopiq saqlaydi."],["This member keeps achievements private.","Этот участник скрыл свои достижения.","Bu aʼzo yutuqlarini yopiq saqlaydi."],["Empty","Пусто","Boʻsh"],["Community boards refreshed.","Доски сообщества обновлены.","Hamjamiyat taxtalari yangilandi."],["Drop characters here","Перетащите персонажей сюда","Personajlarni shu yerga tashlang"],["Unranked characters appear here","Здесь появятся персонажи без ранга","Reytingsiz personajlar shu yerda paydo boʻladi"],["No topics yet","Тем пока нет","Mavzular hali yoʻq"],["Create a topic to begin","Создайте тему, чтобы начать","Boshlash uchun mavzu yarating"],["Your character universe starts here. Create a topic and add your first character.","Ваша вселенная персонажей начинается здесь. Создайте тему и добавьте первого персонажа.","Personajlar olamingiz shu yerdan boshlanadi. Mavzu yarating va birinchi personajni qoʻshing."],["Collector","Коллекционер","Kolleksioner"],["Reach 20 anime titles","Наберите 20 тайтлов","20 ta anime toʻplang"],["Devoted","Преданный","Sodiq"],["Favourite 3 anime titles","Добавьте в избранное 3 тайтла","3 ta animeni sevimliga qoʻshing"],["Judge","Судья","Hakam"],["Move 5 characters between tiers","Переместите 5 персонажей между тирами","5 ta personajni tierlar oʻrtasida koʻchiring"],["Curator","Куратор","Kurator"],["Create your own character topic","Создайте свою тему с персонажами","Oʻzingizning personaj mavzuingizni yarating"],["Gladiator","Гладиатор","Gladiator"],["Play 10 anime duels","Сыграйте 10 аниме-дуэлей","10 ta anime duelini oʻynang"],["Fate","Судьба","Taqdir"],["Use the random roll","Используйте случайный выбор","Tasodifiy tanlovdan foydalaning"],["Broadcaster","Вещатель","Ulashuvchi"],["Export an image card","Экспортируйте карточку-изображение","Rasm kartasini eksport qiling"],["Find the hidden Projection Sorcery secret","Найдите скрытый секрет Projection Sorcery","Yashirin Projection Sorcery sirini toping"],["Both sides","Обе стороны","Ikki tomon"],["Try two different themes","Попробуйте две разные темы","Ikki xil mavzuni sinab koʻring"],["titles eligible · completed and dropped stay off unless you turn them on.","в выборке · завершённые и брошенные исключены, пока вы их не включите.","ta nom tanlovda · tugatilgan va tashlab ketilganlar yoqmaguningizcha chiqmaydi."],["title eligible · completed and dropped stay off unless you turn them on.","в выборке · завершённые и брошенные исключены, пока вы их не включите.","ta nom tanlovda · tugatilgan va tashlab ketilganlar yoqmaguningizcha chiqmaydi."],["Add anime first.","Сначала добавьте аниме.","Avval anime qoʻshing."],["No titles match these filters. Turn on another status.","Нет тайтлов по этим фильтрам. Включите другой статус.","Bu filtrlarga mos nom yoʻq. Boshqa holatni yoqing."],["FATE HAS CHOSEN","СУДЬБА ВЫБРАЛА","TAQDIR TANLADI"],["MY TOP ANIME","МОЁ ТОП-АНИМЕ","MENING TOP ANIMELARIM"],["MEMBER","УЧАСТНИК","AʼZO"],["YOUR TASTE, YOUR RULES","ТВОЙ ВКУС, ТВОИ ПРАВИЛА","SENING DIDING, SENING QOIDALARING"],["CHARACTER TIERLIST","ТИР-ЛИСТ ПЕРСОНАЖЕЙ","PERSONAJLAR TIER LISTI"],["My KIROKU peaklist","Мой пик-лист KIROKU","Mening KIROKU peaklistim"],["Developer access granted.","Доступ разработчика предоставлен.","Dasturchi ruxsati berildi."],["Welcome, Ilya. Developer mode is active: the homepage showcase is editable through your account. The code icon marks your account.","Добро пожаловать, Илья. Режим разработчика активен: витрину на главной можно редактировать через ваш аккаунт. Значок кода отмечает ваш аккаунт.","Xush kelibsiz, Ilya. Dasturchi rejimi faol: bosh sahifadagi vitrinani akkauntingiz orqali tahrirlash mumkin. Kod belgisi akkauntingizni bildiradi."],["Your personal KIROKU archive is ready. Your list is synced with the group.","Ваш личный архив KIROKU готов. Ваш список синхронизирован с группой.","Shaxsiy KIROKU arxivingiz tayyor. Roʻyxatingiz guruh bilan sinxronlangan."],["🌸 Welcome to KIROKU, asad_fem!","🌸 Добро пожаловать в KIROKU, asad_fem!","🌸 KIROKUga xush kelibsiz, asad_fem!"],["Your special sakura profile is active. Your personal gems list starts completely empty.","Ваш особый профиль сакуры активен. Ваш личный список жемчужин начинается с чистого листа.","Maxsus sakura profilingiz faol. Shaxsiy gavharlar roʻyxatingiz butunlay boʻsh boshlanadi."],["✦ NAOYA ZENIN // Projection Sorcery. Hidden gem found.","✦ НАОЯ ДЗЭНИН // Projection Sorcery. Скрытая жемчужина найдена.","✦ NAOYA ZENIN // Projection Sorcery. Yashirin gavhar topildi."],["Projection Sorcery · 24 FPS. Naoya approves.","Projection Sorcery · 24 FPS. Наоя одобряет.","Projection Sorcery · 24 FPS. Naoya maʼqullaydi."],["Cloud sync failed. Your latest change was not saved.","Ошибка синхронизации. Последнее изменение не сохранено.","Sinxronlash xatosi. Oxirgi oʻzgarish saqlanmadi."],["Signed out safely.","Вы благополучно вышли.","Xavfsiz chiqildi."],["Your session ended.","Сеанс завершён.","Seans tugadi."],["Could not finish signing in. Please try again.","Не удалось завершить вход. Попробуйте ещё раз.","Kirishni yakunlab boʻlmadi. Qayta urinib koʻring."],["Could not connect to KIROKU cloud. Check your connection and try again.","Не удалось подключиться к облаку KIROKU. Проверьте соединение и попробуйте снова.","KIROKU bulutiga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."],["Log in to enter KIROKU.","Войдите, чтобы открыть KIROKU.","KIROKUga kirish uchun tizimga kiring."],["Log in first.","Сначала войдите в аккаунт.","Avval tizimga kiring."],["Already in your list.","Уже в вашем списке.","Allaqachon roʻyxatingizda."],["Could not copy the list.","Не удалось скопировать список.","Roʻyxatni nusxalab boʻlmadi."],["Your list is empty.","Ваш список пуст.","Roʻyxatingiz boʻsh."],["List copied — paste it anywhere.","Список скопирован — вставьте куда угодно.","Roʻyxat nusxalandi — istalgan joyga qoʻying."],["Card removed.","Карточка удалена.","Karta oʻchirildi."],["The cover link must start with http:// or https://","Ссылка на обложку должна начинаться с http:// или https://","Muqova havolasi http:// yoki https:// bilan boshlanishi kerak"],["That image is too large (max 8 MB).","Изображение слишком большое (макс. 8 МБ).","Rasm juda katta (maks. 8 MB)."],["Gem updated.","Жемчужина обновлена.","Gavhar yangilandi."],["Gem added to your ranking.","Жемчужина добавлена в ваш рейтинг.","Gavhar reytingingizga qoʻshildi."],["Peaklist exported.","Пик-лист экспортирован.","Peaklist eksport qilindi."],["Full KIROKU backup exported.","Полная резервная копия KIROKU экспортирована.","KIROKUning toʻliq zaxira nusxasi eksport qilindi."],["That file has no gems in it.","В этом файле нет жемчужин.","Bu faylda gavharlar yoʻq."],["That JSON file does not look like a KIROKU list.","Этот JSON-файл не похож на список KIROKU.","Bu JSON fayl KIROKU roʻyxatiga oʻxshamaydi."],["Could not save sharing settings. Run the latest KIROKU SQL migration.","Не удалось сохранить настройки доступа. Запустите последнюю SQL-миграцию KIROKU.","Ulashish sozlamalarini saqlab boʻlmadi. Oxirgi KIROKU SQL migratsiyasini ishga tushiring."],["Enter a valid email address.","Введите корректный email.","Toʻgʻri email manzilini kiriting."],["Too many attempts. Please wait a minute and try again.","Слишком много попыток. Подождите минуту и повторите.","Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring."],["Could not reach the server. Check your connection and try again.","Не удалось связаться с сервером. Проверьте соединение и попробуйте снова.","Serverga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."],["We could not send the login email. Please try again.","Не удалось отправить письмо для входа. Попробуйте ещё раз.","Kirish xatini yuborib boʻlmadi. Qayta urinib koʻring."],["Enter the 6-digit code from your email.","Введите 6-значный код из письма.","Emailingizdagi 6 xonali kodni kiriting."],["That code is invalid or has expired. Request a new one.","Код неверный или просрочен. Запросите новый.","Kod notoʻgʻri yoki muddati tugagan. Yangisini soʻrang."],["Open the link in the same browser where you requested it, or request a new link here.","Откройте ссылку в том же браузере, где вы её запрашивали, или запросите новую здесь.","Havolani uni soʻragan brauzeringizda oching yoki shu yerda yangisini soʻrang."],["Could not reach the server. Check your connection and request a new link.","Не удалось связаться с сервером. Проверьте соединение и запросите новую ссылку.","Serverga ulanib boʻlmadi. Aloqani tekshirib, yangi havola soʻrang."],["That login link has expired or was already used. Request a new one.","Ссылка для входа просрочена или уже использована. Запросите новую.","Kirish havolasining muddati tugagan yoki ishlatilgan. Yangisini soʻrang."],["That login link is invalid. Request a new one.","Ссылка для входа недействительна. Запросите новую.","Kirish havolasi yaroqsiz. Yangisini soʻrang."],["That login link could not be used. Request a new one.","Эту ссылку для входа не удалось использовать. Запросите новую.","Bu kirish havolasidan foydalanib boʻlmadi. Yangisini soʻrang."],["Could not check your session. Check your connection and refresh the page.","Не удалось проверить сеанс. Проверьте соединение и обновите страницу.","Seansni tekshirib boʻlmadi. Aloqani tekshirib, sahifani yangilang."],["If that email has an account, a reset link is on its way.","Если у этого email есть аккаунт, ссылка для сброса уже в пути.","Agar bu emailda akkaunt boʻlsa, tiklash havolasi yoʻlda."],["Enter your email address.","Введите ваш email.","Email manzilingizni kiriting."],["Wrong email or password.","Неверный email или пароль.","Email yoki parol notoʻgʻri."],["Password must be at least 8 characters.","Пароль должен быть не короче 8 символов.","Parol kamida 8 ta belgidan iborat boʻlishi kerak."],["The two passwords do not match.","Пароли не совпадают.","Ikkala parol mos kelmadi."],["Password updated.","Пароль обновлён.","Parol yangilandi."],["Could not update the password. Request a new reset link.","Не удалось обновить пароль. Запросите новую ссылку для сброса.","Parolni yangilab boʻlmadi. Yangi tiklash havolasini soʻrang."],["Sending…","Отправка…","Yuborilmoqda…"],["Working…","Подождите…","Bajarilmoqda…"],["Checking…","Проверка…","Tekshirilmoqda…"],["Create a topic first.","Сначала создайте тему.","Avval mavzu yarating."],["You have reached the 24-topic limit.","Достигнут лимит в 24 темы.","24 ta mavzu chegarasiga yetdingiz."],["Topic saved.","Тема сохранена.","Mavzu saqlandi."],["Use a valid http(s) portrait URL.","Укажите корректную ссылку http(s) на портрет.","Portret uchun toʻgʻri http(s) havolasini kiriting."],["A topic can contain up to 120 characters.","В одной теме может быть до 120 персонажей.","Bitta mavzuda 120 tagacha personaj boʻlishi mumkin."],["Image must be smaller than 8 MB.","Изображение должно быть меньше 8 МБ.","Rasm 8 MB dan kichik boʻlishi kerak."],["Character removed.","Персонаж удалён.","Personaj oʻchirildi."],["Add anime to your list first.","Сначала добавьте аниме в список.","Avval roʻyxatingizga anime qoʻshing."],["Preparing your Top 5 card…","Готовим вашу карточку топ-5…","Top 5 kartangiz tayyorlanmoqda…"],["Create a character topic first.","Сначала создайте тему с персонажами.","Avval personaj mavzusini yarating."],["Preparing your tierlist image…","Готовим изображение тир-листа…","Tier list rasmi tayyorlanmoqda…"],["Could not create the image.","Не удалось создать изображение.","Rasmni yaratib boʻlmadi."],["Image saved.","Изображение сохранено.","Rasm saqlandi."],["Sharing is not available here. Use Save image instead.","Здесь недоступна функция «Поделиться». Используйте «Сохранить изображение».","Bu yerda ulashish mavjud emas. Oʻrniga «Rasmni saqlash» dan foydalaning."],["This browser cannot share image files. Use Save image.","Этот браузер не может делиться файлами изображений. Используйте «Сохранить изображение».","Bu brauzer rasm fayllarini ulasha olmaydi. «Rasmni saqlash» dan foydalaning."],["Image shared.","Изображение отправлено.","Rasm ulashildi."],["Could not share the image.","Не удалось поделиться изображением.","Rasmni ulashib boʻlmadi."],["Add at least two anime first.","Сначала добавьте хотя бы два аниме.","Avval kamida ikkita anime qoʻshing."],["Your ranking has been updated.","Ваш рейтинг обновлён.","Reytingingiz yangilandi."],["Photo updated.","Фото обновлено.","Rasm yangilandi."],["That file is not a usable image.","Этот файл не является подходящим изображением.","Bu fayl yaroqli rasm emas."],["Photo removed.","Фото удалено.","Rasm oʻchirildi."],["Profile saved.","Профиль сохранён.","Profil saqlandi."],["Could not save profile. Run KIROKU-PROFILE-MIGRATION.sql in Supabase first.","Не удалось сохранить профиль. Сначала запустите KIROKU-PROFILE-MIGRATION.sql в Supabase.","Profilni saqlab boʻlmadi. Avval Supabase'da KIROKU-PROFILE-MIGRATION.sql ni ishga tushiring."],["Run the KIROKU Lab SQL migration to sync character boards and trophies.","Запустите SQL-миграцию KIROKU Lab, чтобы синхронизировать доски персонажей и трофеи.","Personaj taxtalari va kuboklarni sinxronlash uchun KIROKU Lab SQL migratsiyasini ishga tushiring."]];
+ENTRIES=ENTRIES.concat([["Members", "Участники", "Aʼzolar"], ["Tap anyone to open their profile.", "Нажмите на участника, чтобы открыть профиль.", "Profilni ochish uchun aʼzoga bosing."], ["Open profile", "Открыть профиль", "Profilni ochish"], ["Back", "Назад", "Orqaga"], ["Archive", "Архив", "Arxiv"], ["Progress", "Прогресс", "Taraqqiyot"], ["Copy link", "Копировать ссылку", "Havolani nusxalash"], ["Profile link copied.", "Ссылка на профиль скопирована.", "Profil havolasi nusxalandi."], ["Public profile", "Публичный профиль", "Ommaviy profil"], ["Member", "Участник", "Aʼzo"], ["Developer", "Разработчик", "Dasturchi"], ["Your achievements", "Ваши достижения", "Sizning yutuqlaringiz"], ["Unlock them by using KIROKU. Other members see them on your public profile if you share achievements.", "Открывайте их, пользуясь KIROKU. Другие участники видят их в вашем публичном профиле, если вы делитесь достижениями.", "KIROKUdan foydalanib ularni oching. Yutuqlarni ulashsangiz, boshqa aʼzolar ularni ommaviy profilingizda koʻradi."], ["Visible on your public profile.", "Видно в вашем публичном профиле.", "Ommaviy profilingizda koʻrinadi."], ["Hidden from other members (see Visibility below).", "Скрыто от других участников (см. «Видимость» ниже).", "Boshqa aʼzolardan yashirilgan (pastdagi «Koʻrinish» boʻlimiga qarang)."], ["This is how other members see your profile. Change it in Profile → Visibility.", "Так другие участники видят ваш профиль. Измените это в Профиль → Видимость.", "Boshqa aʼzolar profilingizni shunday koʻradi. Buni Profil → Koʻrinish boʻlimida oʻzgartiring."], ["This member keeps their anime list private.", "Этот участник скрыл свой список аниме.", "Bu aʼzo anime roʻyxatini yopiq saqlaydi."], ["Loading list…", "Загрузка списка…", "Roʻyxat yuklanmoqda…"], ["Could not load this list. Press Refresh to try again.", "Не удалось загрузить список. Нажмите «Обновить», чтобы повторить.", "Roʻyxatni yuklab boʻlmadi. Qayta urinish uchun «Yangilash» tugmasini bosing."], ["This member could not be found.", "Участник не найден.", "Aʼzo topilmadi."], ["That member could not be found.", "Участник не найден.", "Aʼzo topilmadi."], ["No anime in this list yet.", "В этом списке пока нет аниме.", "Bu roʻyxatda hali anime yoʻq."], ["Archivist", "Архивариус", "Arxivchi"], ["Reach 50 anime titles", "Соберите 50 аниме", "50 ta anime toʻplang"], ["Finisher", "Финишёр", "Yakunlovchi"], ["Complete 10 anime", "Досмотрите 10 аниме", "10 ta animeni tugating"], ["Face of KIROKU", "Лицо KIROKU", "KIROKU yuzi"], ["Upload a profile photo", "Загрузите фото профиля", "Profil rasmini yuklang"], ["Explorer", "Исследователь", "Kashfiyotchi"], ["Open 3 member profiles", "Откройте 3 профиля участников", "3 ta aʼzo profilini oching"], ["Polyglot", "Полиглот", "Poliглот"], ["Try all three languages", "Попробуйте все три языка", "Uchala tilni sinab koʻring"]]);
 var EX={ru:new Map(),uz:new Map()};
 ENTRIES.forEach(function(e){EX.ru.set(e[0],e[1]);EX.uz.set(e[0],e[2]);});
 function plRu(n,a,b,c){n=Math.abs(n);var m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20))?b:c;}
 var PATS=[];
 function P(re,ru,uz){PATS.push([re,function(m,L){var t=L==="ru"?ru:uz;return typeof t==="function"?t(m):t.replace(/\$(\d)/g,function(_,d){return m[+d];});}]);}
+P(/^All · (\d+)$/,"Все · $1","Barchasi · $1");
+P(/^(\d+) anime$/,"$1 аниме","$1 ta anime");
 function word(s,L){var r=trStr(s,L);return r===null?s:r;}
 P(/^(SHOWCASE|YOUR GEM) \/\/ (\d+)$/,function(m){return(m[1]==="SHOWCASE"?"ВИТРИНА":"ТВОЯ ЖЕМЧУЖИНА")+" // "+m[2];},function(m){return(m[1]==="SHOWCASE"?"VITRINA":"SENING GAVHARING")+" // "+m[2];});
 P(/^(\d+) characters?$/,function(m){return m[1]+" "+plRu(+m[1],"персонаж","персонажа","персонажей");},"$1 ta personaj");
@@ -1359,6 +1506,7 @@ if(LANGS.indexOf(saved)<0){var nl=String(navigator.language||"").toLowerCase();s
 setLang(saved,false);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 // KIROKU — Supabase-backed anime archive with shared community boards.
@@ -1444,7 +1592,7 @@ const state = {user:null, anime:[], search:"", sort:"rank", view:"home", friendL
 const profileDecoration = username => SEEDS.find(x => x.username.toLowerCase() === String(username||"").toLowerCase()) || {};
 const uuid = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
 function mapDbAnime(row){
- return {id:row.id, title:row.title, search:row.search_title||row.title, note:row.note||"", tag:row.tag||"", image:row.image_url||"", favorite:!!row.favorite, status:row.status||"plan_to_watch"};
+ return {id:row.id, title:row.title, search:row.search_title||row.title, note:row.note||"", tag:row.tag||"", image:row.image_url||"", favorite:!!row.favorite, status:row.status||"plan_to_watch", catalog:row.catalog_id||null};
 }
 function profileToUser(profile){
  const deco=profileDecoration(profile.username);
@@ -1479,6 +1627,7 @@ async function loadOwnList(){
  const {data,error}=await db.from("user_anime").select("id,user_id,catalog_id,title,search_title,note,tag,image_url,favorite,status,rank").eq("user_id",state.user.id).order("rank",{ascending:true}).order("created_at",{ascending:true});
  if(error) throw error;
  state.anime=(data||[]).map(mapDbAnime);
+ state.synced=new Map(state.anime.map((it,i)=>[it.id,rowSig(rowOf(it,i,state.user.id))]));
  if(!state.anime.length){
   // First-login migration: preserve this account's old local-browser list if present.
   const localSaved=getJSON("kiroku_list_"+state.user.username.toLowerCase(),null);
@@ -1491,28 +1640,28 @@ async function loadOwnList(){
   }
  }
 }
+const isUuid=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(id||""));
+function rowOf(item,index,owner){
+ const catalog=item.catalog||(/^a\d+$/.test(String(item.id||""))?String(item.id):null);
+ return {id:item.id,user_id:owner,catalog_id:catalog,title:String(item.title||"Untitled"),search_title:String(item.search||item.title||""),note:String(item.note||""),tag:String(item.tag||""),image_url:String(item.image||""),favorite:!!item.favorite,status:item.status||"plan_to_watch",rank:index};
+}
+const rowSig=r=>JSON.stringify([r.catalog_id,r.title,r.search_title,r.note,r.tag,r.image_url,r.favorite,r.status,r.rank]);
+// Only rows that actually changed are sent (a reorder used to re-upload every poster of the whole list,
+// and every row fired a realtime event at every other member).
 function saveList(){
  if(!state.user) return Promise.resolve(true);
  const owner=state.user.id;
- const isUuid=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(id||""));
- const rows=state.anime.map((item,index)=>{
-  const catalog=/^a\d+$/.test(String(item.id||""))?String(item.id):null;
-  if(!isUuid(item.id)) item.id=uuid();
-  return {id:item.id,user_id:owner,catalog_id:catalog,title:String(item.title||"Untitled"),search_title:String(item.search||item.title||""),note:String(item.note||""),tag:String(item.tag||""),image_url:String(item.image||""),favorite:!!item.favorite,status:item.status||"plan_to_watch",rank:index};
- });
- const ids=rows.map(r=>r.id);
+ const rows=state.anime.map((item,index)=>{if(!isUuid(item.id)) item.id=uuid();return rowOf(item,index,owner);});
  const persist=async()=>{
   state.savingCount++;
   try{
-   if(rows.length){
-    const {error}=await db.from("user_anime").upsert(rows,{onConflict:"id"});
-    if(error) throw error;
-    const {error:deleteError}=await db.from("user_anime").delete().eq("user_id",owner).not("id","in",`(${ids.join(",")})`);
-    if(deleteError) throw deleteError;
-   }else{
-    const {error}=await db.from("user_anime").delete().eq("user_id",owner);
-    if(error) throw error;
-   }
+   const synced=state.synced||(state.synced=new Map());
+   const now=new Set(rows.map(r=>r.id));
+   const changed=rows.filter(r=>synced.get(r.id)!==rowSig(r));
+   const removed=Array.from(synced.keys()).filter(id=>!now.has(id));
+   if(changed.length){const {error}=await db.from("user_anime").upsert(changed,{onConflict:"id"});if(error) throw error;}
+   if(removed.length){const {error}=await db.from("user_anime").delete().eq("user_id",owner).in("id",removed);if(error) throw error;}
+   changed.forEach(r=>synced.set(r.id,rowSig(r)));removed.forEach(id=>synced.delete(id));
    return true;
   }finally{state.savingCount=Math.max(0,state.savingCount-1);}
  };
@@ -1530,28 +1679,101 @@ async function fetchPublicLab(ids){
  const out={};(data||[]).forEach(r=>out[r.user_id]={tiers:r.tiers||null,trophies:r.trophies||{},updated_at:r.updated_at||""});
  return out;
 }
-async function refreshFriendLists(){
+let friendBusy=false,friendAgain=false,friendTimer=0;
+async function refreshFriendLists(force){
  if(!state.user) return;
- const select=$("friendSelect");
- const {data:profiles,error:pError}=await db.from("profiles").select(PROFILE_FIELDS).order("username").limit(500);
- if(pError){console.warn("Could not load member profiles",pError);return;}
- const people=(profiles||[]).filter(p=>p.id!==state.user.id && (p.share_anime!==false||p.share_tiers!==false||p.share_trophies!==false));
- const animeIds=people.filter(p=>p.share_anime!==false).map(p=>p.id);
- let rows=[];
- if(animeIds.length){
-  const {data,error:rError}=await db.from("user_anime").select("id,user_id,title,search_title,note,tag,image_url,favorite,status,rank").in("user_id",animeIds).order("rank",{ascending:true}).limit(1000);
-  if(rError)console.warn("Could not load member lists",rError);else rows=data||[];
+ if(friendBusy){friendAgain=true;return;}
+ friendBusy=true;
+ try{
+  const {data:profiles,error:pError}=await db.from("profiles").select(PROFILE_FIELDS).order("username").limit(500);
+  if(pError){console.warn("Could not load member profiles",pError);return;}
+  const prev=new Map(state.friendLists.map(f=>[f.user.id,f]));
+  // Everyone is listed (so avatars and profile pages always work); what they SHARE is applied per section.
+  const people=(profiles||[]).filter(p=>p.id!==state.user.id);
+  const labs=await fetchPublicLab(people.filter(p=>p.share_tiers!==false||p.share_trophies!==false).map(p=>p.id));
+  state.friendLists=people.map(p=>{
+   const user=profileToUser(p);let f=prev.get(p.id);
+   if(!f)f={user,anime:[],loaded:false,loadedAt:0,error:false,lab:null};
+   else{if(f.user.sharing.share_anime!==user.sharing.share_anime){f.anime=[];f.loaded=false;}f.user=user;if(force){f.loaded=false;}f.error=false;}
+   f.lab=labs[p.id]||null;return f;
+  });
+  await loadWatching();
+  fillFriendPicker();renderMembers();renderFriendArchive();renderCommunityPicker();renderGroupWatching();
+  if(state.view==="member")renderMember();
+ }finally{
+  friendBusy=false;
+  if(friendAgain){friendAgain=false;scheduleFriendRefresh(300);}
  }
- const labs=await fetchPublicLab(people.map(p=>p.id));
- state.friendLists=people.map(p=>({user:profileToUser(p),anime:rows.filter(r=>r.user_id===p.id).map(mapDbAnime),lab:labs[p.id]||null}));
- if(select){
-  const previous=select.value, withAnime=state.friendLists.filter(f=>f.user.sharing.share_anime);
-  select.innerHTML=withAnime.length?withAnime.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}</option>`).join(""):`<option value="">No shared anime lists yet</option>`;
-  if(withAnime.some(f=>f.user.id===previous))select.value=previous;
- }
- renderFriendArchive();
- renderCommunityPicker();
 }
+// Realtime can fire dozens of events for one change; collapse them into a single refresh, and
+// don't bother at all while the tab is in the background.
+function scheduleFriendRefresh(ms){
+ clearTimeout(friendTimer);
+ friendTimer=setTimeout(()=>{if(document.hidden){state.staleSocial=true;return;}refreshFriendLists();},ms==null?800:ms);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.staleSocial&&state.user){state.staleSocial=false;scheduleFriendRefresh(100);}});
+// A member's full list is fetched only when someone actually opens it.
+const animeLoading=new Map();
+function ensureAnime(f){
+ if(!f||!f.user.sharing.share_anime||f.loaded)return Promise.resolve(f);
+ const id=f.user.id;if(animeLoading.has(id))return animeLoading.get(id);
+ const p=(async()=>{
+  const {data,error}=await db.from("user_anime").select("id,user_id,title,search_title,note,tag,image_url,favorite,status,rank").eq("user_id",id).order("rank",{ascending:true}).limit(500);
+  if(error){console.warn("Could not load member list",error);f.error=true;return f;}
+  f.anime=(data||[]).map(mapDbAnime);f.loaded=true;f.error=false;f.loadedAt=Date.now();return f;
+ })().finally(()=>animeLoading.delete(id));
+ animeLoading.set(id,p);return p;
+}
+async function loadWatching(){
+ const ids=state.friendLists.filter(f=>f.user.sharing.share_anime).map(f=>f.user.id);
+ if(!ids.length){state.watching=[];return;}
+ const {data,error}=await db.from("user_anime").select("id,user_id,title,image_url,status,created_at").eq("status","watching").in("user_id",ids).order("created_at",{ascending:false}).limit(16);
+ if(error){console.warn("Could not load group activity",error);return;}
+ state.watching=data||[];
+}
+function fillFriendPicker(){
+ const select=$("friendSelect");if(!select)return;
+ const previous=select.value,withAnime=state.friendLists.filter(f=>f.user.sharing.share_anime);
+ select.innerHTML=withAnime.length?withAnime.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}</option>`).join(""):`<option value="">No shared anime lists yet</option>`;
+ if(withAnime.some(f=>f.user.id===previous))select.value=previous;
+ fillFaPeople();
+}
+function fillFaPeople(){
+ const el=$("faPeople"),sel=$("friendSelect");if(!el||!sel)return;
+ const list=state.friendLists.filter(f=>f.user.sharing.share_anime),cur=sel.value;
+ el.innerHTML=list.length?list.map(f=>{const n=f.user.display_name||f.user.username;return `<button class="fa-person" type="button" role="radio" aria-checked="${f.user.id===cur}" data-fa-person="${esc(f.user.id)}"><span class="fa-pav">${avatarInner(f.user)}</span><span class="nm">${esc(n)}</span></button>`;}).join(""):'<span class="fa-none">No shared anime lists yet</span>';
+}
+function syncFaPeople(){
+ const sel=$("friendSelect"),el=$("faPeople");if(!sel||!el)return;
+ el.querySelectorAll(".fa-person").forEach(b=>{const on=b.dataset.faPerson===sel.value;if(b.getAttribute("aria-checked")!==String(on))b.setAttribute("aria-checked",String(on));});
+}
+function renderFaChips(chosen){
+ const el=$("faChips");if(!el)return;
+ const status=$("friendStatusFilter").value||"all",fav=$("friendFavoritesOnly").checked;
+ let h=`<button class="fa-fav" type="button" data-fa-fav="1" aria-pressed="${fav}"><i data-lucide="heart"></i><span>Favourites</span></button>`;
+ if(chosen&&chosen.loaded){
+  const L=chosen.anime;
+  h+=[["all","All"],["watching","Watching"],["completed","Completed"],["plan_to_watch","Plan to watch"],["on_hold","On hold"],["dropped","Dropped"]].map(([k,l])=>{
+   const n=k==="all"?L.length:L.filter(a=>(a.status||"plan_to_watch")===k).length;
+   if(k!=="all"&&!n&&status!==k)return "";
+   return `<button class="fa-chip" type="button" aria-pressed="${status===k}" data-fa-status="${k}">${l} · ${n}</button>`;
+  }).join("");
+ }
+ if(el.dataset.sig!==h){el.dataset.sig=h;el.innerHTML=h;icons();}
+}
+function faCard(c,stats){
+ const u=c.user,name=u.display_name||u.username;
+ return `<div class="fa-card"><button class="fa-av av-btn" type="button" data-member="${esc(u.id)}" aria-label="Open profile">${avatarInner(u)}</button><div class="fa-who"><b>${esc(name)}</b><small>@${esc(u.username)}</small>${u.bio?`<p>${esc(u.bio)}</p>`:""}</div><button class="btn small fa-open" type="button" data-member="${esc(u.id)}"><i data-lucide="user-round"></i> Open profile</button>${stats?`<div class="fa-stats"><span><b>${stats[0]}</b><small>Anime</small></span><span><b>${stats[1]}</b><small>Favourites</small></span><span><b>${stats[2]}</b><small>Watching</small></span></div>`:""}</div>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-fa-person],[data-fa-status],[data-fa-fav]");if(!b)return;
+ if(b.dataset.faPerson){
+  const sel=$("friendSelect");if(sel.value===b.dataset.faPerson)return;
+  sel.value=b.dataset.faPerson;$("friendStatusFilter").value="all";renderFriendArchive();
+  const box=$("faPeople");if(box)box.scrollTo({left:b.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:isLite()?"auto":"smooth"});
+ }else if(b.dataset.faStatus){$("friendStatusFilter").value=b.dataset.faStatus;renderFriendArchive();}
+ else if(b.dataset.faFav){const c=$("friendFavoritesOnly");c.checked=!c.checked;renderFriendArchive();}
+});
 function communityPeople(){return state.friendLists.filter(f=>f.user.sharing.share_tiers||f.user.sharing.share_trophies);}
 function renderCommunityPicker(previous){
  const select=$("communitySelect");if(!select)return;
@@ -1561,71 +1783,189 @@ function renderCommunityPicker(previous){
  if(people.some(f=>f.user.id===keep))select.value=keep;
  renderCommunityBoard();
 }
+// ---- shared builders (community tab + member page) ----
+function charChipHTML(c){return `<div class="kx-char"><span class="kx-char-poster" data-kx-public="1" data-kx-name="${esc(c.name)}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></div>`;}
+function boardHTML(topic){return `<h4 class="kx-mini-title">${esc(topic.name)}</h4>`+KX_TIERS.concat([""]).map(t=>`<div class="kx-tier-row"><div class="kx-tier-label tier-${t.toLowerCase()||"unranked"}"><b>${t||"—"}</b></div><div class="kx-tier-drop">${topic.chars.filter(c=>c.tier===t).map(charChipHTML).join("")||'<span class="kx-tier-empty">Empty</span>'}</div></div>`).join("");}
+function hydrateBoard(el){el.querySelectorAll(".kx-char-poster[data-kx-public]").forEach(p=>{if(!p.querySelector("img"))kxQueueCharPoster(p.dataset.kxName,p);});}
+function achCardHTML(t,i,ts,withProg){
+ const done=!!ts;let extra="";
+ if(done){if(typeof ts==="number"&&ts>1e11)extra=`<em>${esc(new Date(ts).toLocaleDateString(({ru:"ru-RU",uz:"uz-UZ",en:"en-GB"})[KI18N.lang]||"en-GB",{day:"numeric",month:"short"}))}</em>`;}
+ else if(withProg&&t.p){const pr=t.p(),c=Math.min(pr[0],pr[1]);extra=`<span class="kx-prog" aria-hidden="true"><span style="width:${Math.round(c/pr[1]*100)}%"></span></span><em>${c} / ${pr[1]}</em>`;}
+ return `<div class="kx-trophy ${done?"unlocked":""}" style="--tc:var(--p${i%8+1})"><span class="kx-trophy-icon"><i data-lucide="${t.icon}"></i></span><b>${t.name}</b><small>${t.hint}</small>${extra}</div>`;
+}
 function renderCommunityBoard(){
  const meta=$("communityMeta"),board=$("communityBoard"),trophies=$("communityTrophies");
  if(!board||!trophies)return;
  const select=$("communitySelect"),person=state.friendLists.find(f=>f.user.id===(select&&select.value)&&(f.user.sharing.share_tiers||f.user.sharing.share_trophies));
  if(!person){if(meta)meta.innerHTML="";board.innerHTML='<div class="empty">Choose a member to browse their shared boards.</div>';trophies.innerHTML='<div class="empty">Achievements appear here.</div>';return;}
  const name=person.user.display_name||person.user.username;
- if(meta)meta.innerHTML=`<div class="kx-profile-strip"><span class="kx-profile-avatar">${esc(name.slice(0,1).toUpperCase())}</span><div class="kx-profile-copy"><b>${esc(name)}</b><small>@${esc(person.user.username)} · COMMUNITY</small></div><span class="kx-profile-stat"><b>${esc(person.anime.length)}</b><small>Anime</small></span></div>`;
  const data=kxNorm(person.lab&&person.lab.tiers?person.lab:{tiers:{active:"",topics:[]},trophies:(person.lab&&person.lab.trophies)||{}}),topic=data.tiers.topics.find(t=>t.id===data.tiers.active)||data.tiers.topics[0];
+ const count=KX_TROPHIES.filter(t=>data.trophies[t.id]).length;
+ if(meta)meta.innerHTML=`<div class="kx-profile-strip"><button class="kx-profile-avatar av-btn" type="button" data-member="${esc(person.user.id)}" aria-label="Open profile">${avatarInner(person.user)}</button><div class="kx-profile-copy"><b>${esc(name)}</b><small>@${esc(person.user.username)} · COMMUNITY</small></div>${person.user.sharing.share_trophies?`<span class="kx-profile-stat"><b>${count}</b><small>Achievements</small></span>`:""}<button class="btn small" type="button" data-member="${esc(person.user.id)}"><i data-lucide="user-round"></i> Open profile</button></div>`;
  if(!person.user.sharing.share_tiers||!topic){
   board.innerHTML=`<div class="empty">${person.user.sharing.share_tiers?"No character topic shared yet.":"This member keeps character boards private."}</div>`;
- }else{
-  const chip=c=>`<div class="kx-char"><span class="kx-char-poster" data-kx-public="1" data-kx-name="${esc(c.name)}"><span>${esc(Array.from(c.name)[0]||"?")}</span>${cleanImg(c.image)?`<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}</span><b>${esc(c.name)}</b><small>${esc(c.from||"Character")}</small></div>`;
-  board.innerHTML=`<h4 class="kx-mini-title">${esc(topic.name)}</h4>`+KX_TIERS.concat([""]).map(t=>`<div class="kx-tier-row"><div class="kx-tier-label tier-${t.toLowerCase()||"unranked"}"><b>${t||"—"}</b></div><div class="kx-tier-drop">${topic.chars.filter(c=>c.tier===t).map(chip).join("")||'<span class="kx-tier-empty">Empty</span>'}</div></div>`).join("");
-  // Friends' boards never looked portraits up, so covers that were missing or broken stayed blank. Look them up now.
-  board.querySelectorAll(".kx-char-poster[data-kx-public]").forEach(el=>{if(!el.querySelector("img"))kxQueueCharPoster(el.dataset.kxName,el);});
- }
+ }else{board.innerHTML=boardHTML(topic);hydrateBoard(board);}
  if(!person.user.sharing.share_trophies){
   trophies.innerHTML='<div class="empty">This member keeps achievements private.</div>';
  }else{
-  const count=KX_TROPHIES.filter(t=>data.trophies[t.id]).length;
-  trophies.innerHTML=`<div class="kx-trophy-head"><h4>Achievements</h4><span>${count} / ${KX_TROPHIES.length}</span></div>`+KX_TROPHIES.map((t,i)=>`<div class="kx-trophy ${data.trophies[t.id]?"unlocked":""}" style="--tc:var(--p${i%8+1})"><span class="kx-trophy-icon"><i data-lucide="${t.icon}"></i></span><b>${t.name}</b><small>${t.hint}</small></div>`).join("");
+  trophies.innerHTML=`<div class="kx-trophy-head"><h4>Achievements</h4><span>${count} / ${KX_TROPHIES.length}</span></div>`+KX_TROPHIES.map((t,i)=>achCardHTML(t,i,data.trophies[t.id],false)).join("");
  }
  icons();
 }
 function renderFriendArchive(){
  const select=$("friendSelect"), target=$("friendArchiveList"), meta=$("kxFriendMeta");
  if(!target)return;
- const chosen=state.friendLists.find(f=>f.user.id===(select&&select.value));
- if(!chosen){if(meta)meta.innerHTML="";target.innerHTML='<div class="empty">No friends’ lists to show yet. They will appear here after they join KIROKU.</div>';renderGroupWatching();return;}
+ const chosen=state.friendLists.find(f=>f.user.id===(select&&select.value)&&f.user.sharing.share_anime);
+ syncFaPeople();renderFaChips(chosen);
+ if(!chosen){if(meta)meta.innerHTML="";target.innerHTML='<div class="empty">No friends’ lists to show yet. They will appear here after they join KIROKU.</div>';target.dataset.sig="";renderGroupWatching();return;}
  const status=$("friendStatusFilter")?.value||"all", favOnly=$("friendFavoritesOnly")?.checked||false;
+ 
+ if(!chosen.loaded){
+  if(meta)meta.innerHTML=faCard(chosen,null);
+  if(chosen.error){target.innerHTML='<div class="empty">Could not load this list. Press Refresh to try again.</div>';target.dataset.sig="";}
+  else{target.innerHTML='<div class="empty">Loading list…</div>';target.dataset.sig="";ensureAnime(chosen).then(()=>{if(select&&select.value===chosen.user.id)renderFriendArchive();});}
+  icons();return;
+ }
  let items=chosen.anime.slice();
  if(status!=="all")items=items.filter(a=>(a.status||"plan_to_watch")===status);
  if(favOnly)items=items.filter(a=>a.favorite);
  const favCount=chosen.anime.filter(a=>a.favorite).length, watching=chosen.anime.filter(a=>a.status==="watching").length;
- if(meta)meta.innerHTML=`<div class="kx-profile-strip"><span class="kx-profile-avatar">${avatarInner(chosen.user)}</span><div class="kx-profile-copy"><b>${esc(chosen.user.display_name||chosen.user.username)}</b><small>@${esc(chosen.user.username)} · ${chosen.user.bio?esc(chosen.user.bio.slice(0,60)):"Member"}</small></div><span class="kx-profile-stat"><b>${chosen.anime.length}</b><small>Anime</small></span><span class="kx-profile-stat"><b>${favCount}</b><small>Favourites</small></span><span class="kx-profile-stat"><b>${watching}</b><small>Watching</small></span></div>`;
- const localEntries=items.map((item,i)=>({item,rank:i+1}));   // friend lists use their own filters, not your search/sort
- target.innerHTML=localEntries.length?localEntries.map(e=>cardHTML(e,{readOnly:true,canMove:false,total:items.length,owned:new Set(state.anime.map(a=>String(a.title).toLowerCase()))})).join(''):`<div class="empty">No anime match these filters.</div>`;
- items.forEach(item=>{if(cleanImg(item.image))return;const poster=target.querySelector(`.poster[data-id="${CSS.escape(item.id)}"]`);if(poster)attachPoster(poster,item);});
+ if(meta)meta.innerHTML=faCard(chosen,[chosen.anime.length,favCount,watching]);
+ const owned=new Set(state.anime.map(a=>String(a.title).toLowerCase()));
+ const sig=[chosen.user.id,chosen.loadedAt,status,favOnly,owned.size].join("|");
+ if(target.dataset.sig!==sig){
+  target.dataset.sig=sig;
+  const entries=items.map((item,i)=>({item,rank:i+1}));   // friend lists use their own filters, not your search/sort
+  target.innerHTML=entries.length?entries.map(e=>cardHTML(e,{readOnly:true,canMove:false,total:items.length,owned})).join(''):`<div class="empty">No anime match these filters.</div>`;
+  fillCovers(target,items);
+ }
  renderGroupWatching();icons();
 }
+function fillCovers(container,items){items.forEach(item=>{if(cleanImg(item.image))return;const poster=container.querySelector(`.poster[data-id="${CSS.escape(item.id)}"]`);if(poster)attachPoster(poster,item);});}
 function renderGroupWatching(){
  const target=$("kxGroupWatching");if(!target)return;
+ const byId=new Map(state.friendLists.map(f=>[f.user.id,f.user]));
  const entries=[];
- if(state.user)state.anime.filter(a=>a.status==="watching").forEach(a=>entries.push({user:"You",item:a}));
- state.friendLists.forEach(f=>f.anime.filter(a=>a.status==="watching").forEach(a=>entries.push({user:f.user.display_name||f.user.username,item:a})));
- target.innerHTML=entries.length?entries.slice(0,12).map(x=>`<div class="kx-watch-card"><div class="kx-watch-poster">${cleanImg(x.item.image)?`<img class="cover" src="${esc(x.item.image)}" alt="" loading="lazy" data-id="${esc(x.item.id)}">`:`<span>${esc(Array.from(x.item.title)[0]||"?")}</span>`}</div><div class="kx-watch-copy"><b>${esc(x.item.title)}</b><small>${esc(x.user)} · Watching now</small></div><span class="kx-live-dot" aria-label="Watching">●</span></div>`).join(""):'<div class="kx-watch-empty">Nobody has marked an anime as currently watching yet.</div>';
+ if(state.user)state.anime.filter(a=>a.status==="watching").forEach(a=>entries.push({u:state.user,you:true,item:a}));
+ (state.watching||[]).forEach(r=>{const u=byId.get(r.user_id);if(u)entries.push({u,item:mapDbAnime(r)});});
+ target.innerHTML=entries.length?entries.slice(0,12).map(x=>`<div class="kx-watch-card"><div class="kx-watch-poster">${cleanImg(x.item.image)?`<img class="cover" src="${esc(x.item.image)}" alt="" loading="lazy" decoding="async" data-id="${esc(x.item.id)}">`:`<span>${esc(Array.from(x.item.title)[0]||"?")}</span>`}</div><div class="kx-watch-copy"><b>${esc(x.item.title)}</b><small>${esc(x.you?"You":(x.u.display_name||x.u.username))} · Watching now</small></div><button class="mini-av" type="button" data-member="${esc(x.u.id)}" aria-label="Open profile">${avatarInner(x.u)}</button><span class="kx-live-dot" aria-label="Watching">●</span></div>`).join(""):'<div class="kx-watch-empty">Nobody has marked an anime as currently watching yet.</div>';
+}
+// ---- members directory + public profile page ----
+function personFor(id){
+ if(state.user&&id===state.user.id)return {user:state.user,anime:state.anime,loaded:true,self:true,lab:{tiers:kxData.tiers,trophies:kxData.trophies}};
+ return state.friendLists.find(f=>f.user.id===id)||null;
+}
+function renderMembers(){
+ const el=$("membersStrip");if(!el)return;
+ const chip=(u,me)=>{const name=u.display_name||u.username;return `<button class="member-chip${me?" me":""}" type="button" role="listitem" data-member="${esc(u.id)}" aria-label="${esc(name)}"><span class="member-av">${avatarInner(u)}</span><b>${esc(me?"You":name)}</b><small>@${esc(u.username)}</small></button>`;};
+ const sorted=state.friendLists.slice().sort((a,b)=>String(a.user.display_name||a.user.username).localeCompare(String(b.user.display_name||b.user.username)));
+ el.innerHTML=(state.user?chip(state.user,true):"")+sorted.map(f=>chip(f.user,false)).join("");
+ icons();
+}
+function memberLab(p){
+ const lab=p.lab;
+ return kxNorm(lab&&lab.tiers?lab:{tiers:{active:"",topics:[]},trophies:(lab&&lab.trophies)||{}});
+}
+function openMember(id,opts){
+ if(!state.user)return;
+ const p=personFor(id);if(!p){showToast("That member could not be found.");return;}
+ state.memberId=id;state.mpStatus="all";state.mpTopic="";
+ if(!p.self&&typeof kxBump==="function"&&kxDataReady)kxBump("visits");
+ if(!(opts&&opts.noPush)){try{history.pushState({kv:"member",id},"","#u/"+encodeURIComponent(p.user.username));}catch(e){}}
+ showView("member");
+}
+function memberBack(){
+ if(history.state&&history.state.kv==="member"){history.back();return;}
+ showView(state.lastMain||"home");
+}
+function openFromHash(){
+ const m=/^#u\/(.+)$/.exec(location.hash||"");if(!m||!state.user)return false;
+ let uname="";try{uname=decodeURIComponent(m[1]).toLowerCase();}catch(e){return false;}
+ const p=state.user.username.toLowerCase()===uname?personFor(state.user.id):state.friendLists.find(f=>f.user.username.toLowerCase()===uname);
+ if(!p)return false;
+ openMember(p.user.id,{noPush:true});return true;
+}
+window.addEventListener("popstate",()=>{
+ if(!state.user)return;
+ if(!openFromHash()&&state.view==="member")showView(state.lastMain||"home");
+});
+function copyProfileLink(){
+ const p=personFor(state.memberId);if(!p)return;
+ const url=location.href.split("#")[0]+"#u/"+encodeURIComponent(p.user.username);
+ fallbackCopy(url,()=>showToast("Profile link copied."));
+}
+function memberStatusChips(list){
+ const keys=[["all","All"],["watching","Watching"],["completed","Completed"],["plan_to_watch","Plan to watch"],["on_hold","On hold"],["dropped","Dropped"]];
+ return keys.map(([k,l])=>{const n=k==="all"?list.length:list.filter(a=>(a.status||"plan_to_watch")===k).length;if(k!=="all"&&!n)return "";return `<button class="kx-roll-chip${state.mpStatus===k?" on":""}" type="button" aria-pressed="${state.mpStatus===k}" data-mp-status="${k}">${l} · ${n}</button>`;}).join("");
+}
+function renderMemberList(){
+ const p=personFor(state.memberId),target=$("mpList"),chips=$("mpChips");if(!p||!target)return;
+ const list=p.anime||[];
+ if(chips)chips.innerHTML=memberStatusChips(list);
+ const items=state.mpStatus==="all"?list.slice():list.filter(a=>(a.status||"plan_to_watch")===state.mpStatus);
+ const owned=new Set(state.anime.map(a=>String(a.title).toLowerCase()));
+ target.innerHTML=items.length?items.map((item,i)=>cardHTML({item,rank:i+1},{readOnly:true,canMove:false,total:items.length,owned})).join(""):'<div class="empty">No anime match these filters.</div>';
+ fillCovers(target,items);icons();
+}
+function renderMember(){
+ const root=$("view-member");if(!root)return;
+ const back=`<div class="mp-back"><button class="btn small" type="button" data-do="member-back"><i data-lucide="arrow-left"></i> Back</button></div>`;
+ const p=personFor(state.memberId);
+ if(!p){root.innerHTML=back+'<div class="empty">This member could not be found.</div>';icons();return;}
+ const u=p.user,sh=u.sharing,name=u.display_name||u.username,self=!!p.self,data=memberLab(p);
+ const topics=data.tiers.topics;
+ if(!topics.some(t=>t.id===state.mpTopic))state.mpTopic=data.tiers.active||(topics[0]&&topics[0].id)||"";
+ const topic=topics.find(t=>t.id===state.mpTopic)||null;
+ const unlocked=KX_TROPHIES.filter(t=>data.trophies[t.id]).length;
+ if(!self&&sh.share_anime&&!p.loaded&&!p.error)ensureAnime(p).then(()=>{if(state.view==="member"&&state.memberId===u.id)renderMember();});
+ const list=p.anime||[],listReady=self||p.loaded;
+ const dash="—",chars=topics.reduce((n,t)=>n+t.chars.length,0);
+ const stat=(label,val,ic,c)=>`<div class="stat" style="--tc:var(${c})"><i class="stat-ic" data-lucide="${ic}"></i><strong>${val}</strong><span>${label}</span></div>`;
+ const stats=[
+  stat("Anime",sh.share_anime&&listReady?list.length:dash,"tv","--p4"),
+  stat("Favourites",sh.share_anime&&listReady?list.filter(a=>a.favorite).length:dash,"heart","--p6"),
+  stat("Completed",sh.share_anime&&listReady?list.filter(a=>a.status==="completed").length:dash,"check-circle","--p3"),
+  stat("Characters",sh.share_tiers?chars:dash,"users","--p5"),
+  stat("Achievements",sh.share_trophies?unlocked+" / "+KX_TROPHIES.length:dash,"trophy","--p2")
+ ].join("");
+ const role=u.role==="admin"?"Developer":"Member";
+ let animeSec;
+ if(!sh.share_anime)animeSec='<div class="empty mp-private"><i data-lucide="lock"></i> This member keeps their anime list private.</div>';
+ else if(!listReady)animeSec=p.error?'<div class="empty">Could not load this list. Press Refresh to try again.</div>':'<div class="empty">Loading list…</div>';
+ else animeSec=list.length?'<div class="mp-chips" id="mpChips"></div><div class="tier-list" id="mpList"></div>':'<div class="empty">No anime in this list yet.</div>';
+ let boardSec;
+ if(!sh.share_tiers)boardSec='<div class="empty mp-private"><i data-lucide="lock"></i> This member keeps character boards private.</div>';
+ else if(!topic)boardSec='<div class="empty">No character topic shared yet.</div>';
+ else boardSec=(topics.length>1?`<div class="mp-chips">${topics.map(t=>`<button class="kx-roll-chip${t.id===topic.id?" on":""}" type="button" aria-pressed="${t.id===topic.id}" data-mp-topic="${esc(t.id)}">${esc(t.name)}</button>`).join("")}</div>`:"")+`<div id="mpBoard" class="kx-public-board">${boardHTML(topic)}</div>`;
+ const achSec=sh.share_trophies?`<div class="kx-trophies wide">${KX_TROPHIES.map((t,i)=>achCardHTML(t,i,data.trophies[t.id],false)).join("")}</div>`:'<div class="empty mp-private"><i data-lucide="lock"></i> This member keeps achievements private.</div>';
+ root.innerHTML=back+
+  (self?'<div class="mp-note"><i data-lucide="eye"></i><span>This is how other members see your profile. Change it in Profile → Visibility.</span></div>':"")+
+  `<div class="mp-hero"><div class="mp-av">${avatarInner(u)}</div><div class="mp-info"><span class="mp-role${u.role==="admin"?" dev":""}">${role}</span><h2 class="mp-name">${esc(name)}</h2><div class="mp-handle">@${esc(u.username)}</div>${u.bio?`<p class="mp-bio">${esc(u.bio)}</p>`:""}<div class="mp-actions"><button class="btn small" type="button" data-do="share-profile"><i data-lucide="link"></i> Copy link</button></div></div></div>`+
+  `<div class="pf-stats mp-stats">${stats}</div>`+
+  `<div class="section-title"><div><div class="eyebrow ic"><i data-lucide="layers"></i>Archive</div><h2>Anime ranking</h2></div></div>${animeSec}`+
+  `<section class="kx-panel"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="users"></i>Characters</div><h3>Character tierlist</h3></div></div>${boardSec}</section>`+
+  `<section class="kx-panel"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="trophy"></i>Progress</div><h3>Achievements</h3></div>${sh.share_trophies?`<span class="pf-ach-count">${unlocked} / ${KX_TROPHIES.length}</span>`:""}</div>${achSec}</section>`;
+ if($("mpList"))renderMemberList();
+ const mb=$("mpBoard");if(mb)hydrateBoard(mb);
+ icons();
 }
 async function startRealtime(){
  if(state.realtime) await db.removeChannel(state.realtime);
- const id=state.user.id;
+ const id=state.user.id;let ownTimer=0;
+ const reloadOwn=()=>{clearTimeout(ownTimer);ownTimer=setTimeout(async()=>{if(!state.user||state.savingCount>0)return;try{await loadOwnList();renderAll();}catch(e){console.warn(e);}},600);};
+ const other=payload=>{
+  if(!state.user)return;
+  const row=payload.new&&Object.keys(payload.new).length?payload.new:payload.old||{};
+  const uid=row.user_id||row.id;
+  if(uid&&uid===state.user.id)return;
+  if(payload.table==="user_anime"){state.friendLists.forEach(f=>{if(!uid||f.user.id===uid)f.loaded=false;});}
+  scheduleFriendRefresh();
+ };
  state.realtime=db.channel("kiroku-live-"+id)
-  .on("postgres_changes",{event:"*",schema:"public",table:"user_anime",filter:"user_id=eq."+id},async()=>{
-   if(!state.user||state.savingCount>0)return;
-   try{await loadOwnList();renderAll();}catch(e){console.warn(e);}
-  })
-  .on("postgres_changes",{event:"*",schema:"public",table:"user_anime"},async payload=>{
-   if(!state.user)return;
-   const changed=(payload.new&&payload.new.user_id)||(payload.old&&payload.old.user_id);
-   if(changed&&changed!==state.user.id)await refreshFriendLists();
-  })
-  .on("postgres_changes",{event:"*",schema:"public",table:"user_kiroku_data"},async payload=>{
-   if(!state.user)return;
-   const changed=(payload.new&&payload.new.user_id)||(payload.old&&payload.old.user_id);
-   if(changed&&changed!==state.user.id)await refreshFriendLists();
-  })
+  .on("postgres_changes",{event:"*",schema:"public",table:"user_anime",filter:"user_id=eq."+id},reloadOwn)
+  .on("postgres_changes",{event:"*",schema:"public",table:"user_anime"},other)
+  .on("postgres_changes",{event:"*",schema:"public",table:"user_kiroku_data"},other)
+  .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},other)
   .subscribe();
 }
 let welcomeShownFor="";
@@ -1672,7 +2012,7 @@ async function loadAccount(session, welcome){
   loadTheme();updateUserButton();renderAll();showView("home");
   await Promise.allSettled([refreshFriendLists(),startRealtime()]);
   if(typeof kxLoadExtraData==="function")await kxLoadExtraData();
-  kxRenderAll();syncSharingUI();renderCommunityBoard();
+  kxRenderAll();syncSharingUI();renderCommunityBoard();openFromHash();
   if(welcome){welcomeShownFor=state.user.id;showWelcome(state.user);}
   maybeShowRecovery();
  }catch(error){
@@ -1834,12 +2174,16 @@ function drawInto(elementId, source, readOnly){
  const list = $(elementId); if (!list) return;
  const entries = visibleEntries(source);
  if (!entries.length) {
+  list.dataset.sig = "";
   list.innerHTML = source.length
    ? `<div class="empty">No anime matches your search.</div>`
    : `<div class="empty"><strong>Your list is waiting for its first gem.</strong><br>Tap “Add gem” to start from zero.</div>`;
   return;
  }
  const opts = {readOnly, canMove: !readOnly && state.sort === "rank" && !state.search.trim(), total: source.length, owned: new Set(state.anime.map(a => String(a.title).toLowerCase()))};
+ const sig = JSON.stringify([readOnly, opts.canMove, opts.total, opts.owned.size, entries.map(e => [e.rank, e.item.id, e.item.title, e.item.note, e.item.tag, e.item.image, e.item.favorite, e.item.status])]);
+ if (list.dataset.sig === sig) return;
+ list.dataset.sig = sig;
  list.innerHTML = entries.map(e => cardHTML(e, opts)).join("");
  // Items without a cover get one looked up automatically.
  entries.forEach(e => {
@@ -2112,14 +2456,17 @@ function importList(event){
 }
 
 /* ---------------- Views & navigation ---------------- */
-const VIEW_ORDER = ["home","builder","features","profile"];
+const VIEW_ORDER = ["home","builder","features","profile","member"];
 let viewToken = 0;
 const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function showView(name, force){
  if (!state.user && !force) { showToast("Log in to enter KIROKU."); return; }
  const prev = state.view, target = $("view-" + name), current = document.querySelector(".view:not(.hidden)");
  state.view = name;
- document.querySelectorAll(".nav-link,.tab").forEach(l => l.classList.toggle("active", l.dataset.view === name));
+ // A member page keeps the tab you came from highlighted.
+ if (name !== "member") { state.lastMain = name; if (/^#u\//.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
+ state.tabView = name === "member" ? (state.lastMain || "home") : name;
+ document.querySelectorAll(".nav-link,.tab").forEach(l => l.classList.toggle("active", l.dataset.view === state.tabView));
  document.body.classList.toggle("rankings-view", name === "builder");
  $("fab").classList.toggle("hidden", name !== "home");
  moveNavIndicator(); moveTabIndicator();
@@ -2135,6 +2482,7 @@ function showView(name, force){
    if (!isLite()) target.querySelectorAll(".tier-list").forEach(l => { l.classList.add("enter"); setTimeout(() => l.classList.remove("enter"), 1400); });
   }
   if (name === "profile") renderProfile();
+  if (name === "member") renderMember();
   if (name === "home" || name === "builder") renderAll();
  };
  if (current && !sameView && !isLite() && !reducedMotion()) {
@@ -2155,11 +2503,20 @@ function placeIndicator(box, active, xVar, wVar){
 }
 function moveNavIndicator(){
  const links = $("navLinks");
- placeIndicator(links, links.querySelector('.nav-link[data-view="' + state.view + '"]'), "--nav-x", "--nav-w");
+ placeIndicator(links, links.querySelector('.nav-link[data-view="' + (state.tabView || state.view) + '"]'), "--nav-x", "--nav-w");
 }
+// Bottom bar: the pill is positioned purely by CSS from --tab-i (index of the active tab).
+// No measuring, so it can never be out of place after a resize, rotation or language change.
 function moveTabIndicator(){
- const bar = $("tabbar");
- placeIndicator(bar, bar && bar.querySelector('.tab[data-view="' + state.view + '"]'), "--tab-x", "--tab-w");
+ const bar = $("tabbar"); if (!bar) return;
+ const tabs = Array.from(bar.querySelectorAll(".tab")), hl = state.tabView || state.view;
+ const i = tabs.findIndex(t => t.dataset.view === hl);
+ const first = !bar.classList.contains("has-indicator");
+ if (first) bar.classList.add("instant");
+ bar.style.setProperty("--tab-i", String(Math.max(0, i)));
+ if (i < 0) bar.setAttribute("data-none", ""); else bar.removeAttribute("data-none");
+ bar.classList.add("has-indicator");
+ if (first) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove("instant")));
 }
 
 /* ---------------- Modals ---------------- */
@@ -2196,7 +2553,7 @@ async function toggleSharing(key){
   if(error)throw error;
   state.user.sharing=payload;
   syncSharingUI();
-  await refreshFriendLists();
+  await refreshFriendLists(true);
   showToast((key==="share_anime"?"Anime ranking":key==="share_tiers"?"Character boards":"Achievements")+(next?" are now shared.":" are now private."));
  }catch(error){
   console.warn("KIROKU sharing:",error);
@@ -2516,8 +2873,11 @@ async function loginSubmit(event){
 /* ---------------- Wiring ---------------- */
 document.addEventListener("click", e => {
  if (e.target.classList.contains("modal-backdrop")) { closeModal(e.target.id); return; }
- const t = e.target.closest("[data-go],[data-act],[data-close],[data-theme-pick],[data-do]");
+ const t = e.target.closest("[data-go],[data-act],[data-close],[data-theme-pick],[data-do],[data-member],[data-mp-status],[data-mp-topic]");
  if (!t) return;
+ if (t.dataset.member) { openMember(t.dataset.member); return; }
+ if (t.dataset.mpStatus) { state.mpStatus = t.dataset.mpStatus; renderMemberList(); return; }
+ if (t.dataset.mpTopic) { state.mpTopic = t.dataset.mpTopic; renderMember(); return; }
  if (t.dataset.go) { e.preventDefault(); showView(t.dataset.go); return; }
  if (t.dataset.close) { closeModal(t.dataset.close); return; }
  if (t.dataset.themePick) { pickTheme(t.dataset.themePick); return; }
@@ -2533,6 +2893,9 @@ document.addEventListener("click", e => {
  }
  switch (t.dataset.do) {
   case "add": openCardEditor(); break;
+  case "member-back": memberBack(); break;
+  case "view-self": openMember(state.user.id); break;
+  case "share-profile": copyProfileLink(); break;
   case "export": exportList(); break;
   case "copy-text": copyText(); break;
   case "import-json": $("jsonImport").click(); break;
@@ -2561,14 +2924,17 @@ $("friendSelect").addEventListener("change", renderFriendArchive);
 $("friendStatusFilter").addEventListener("change", renderFriendArchive);
 $("friendFavoritesOnly").addEventListener("change", renderFriendArchive);
 $("communitySelect").addEventListener("change", () => renderCommunityBoard());
-$("communityRefresh").addEventListener("click", async () => { await refreshFriendLists(); showToast("Community boards refreshed."); });
+$("communityRefresh").addEventListener("click", async () => { await refreshFriendLists(true); showToast("Community boards refreshed."); });
 $("cardForm").addEventListener("submit", saveCard);
 $("jsonImport").addEventListener("change", importList);
 
 /* ---------------- Profile ---------------- */
+function avHue(str){let h=0;for(const ch of String(str||""))h=(h*31+ch.charCodeAt(0))%360;return h;}
 function avatarInner(u){
  const a=u&&u.avatar_url;
- return /^(data:image\/|https:\/\/)/.test(a||"")?`<img src="${esc(a)}" alt="">`:esc(String((u&&(u.display_name||u.username))||"?").slice(0,1).toUpperCase());
+ if(/^(data:image\/|https:\/\/)/.test(a||""))return `<img src="${esc(a)}" alt="" loading="lazy" decoding="async">`;
+ const nm=String((u&&(u.display_name||u.username))||"?");
+ return `<span class="av-ini" style="--h:${avHue(u&&u.username||nm)}">${esc((Array.from(nm)[0]||"?").toUpperCase())}</span>`;
 }
 function renderProfile(){
  const u=state.user; if(!u) return;
@@ -2584,13 +2950,14 @@ function renderProfile(){
  $("pfLegend").style.display=tracked?"flex":"none";
  $("pfBar").innerHTML=tracked?rows.map(r=>`<span style="flex:${c(r[0])};background:${r[2]}"></span>`).join(""):"";
  $("pfLegend").innerHTML=tracked?rows.filter(r=>c(r[0])).map(r=>`<span><i style="background:${r[2]}"></i>${r[1]} · ${c(r[0])}</span>`).join(""):"";
+ if(typeof kxRenderTrophies==="function")kxRenderTrophies();
  icons();
 }
-function fileToAvatar(file){return new Promise((ok,no)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const S=256,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.85));};img.onerror=()=>no(new Error("bad image"));img.src=url;});}
+function fileToAvatar(file){return new Promise((ok,no)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const S=192,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.8));};img.onerror=()=>no(new Error("bad image"));img.src=url;});}
 async function saveProfile(patch){
  const {error}=await db.from("profiles").update(patch).eq("id",state.user.id);
  if(error){console.warn(error);showToast("Could not save profile. Run KIROKU-PROFILE-MIGRATION.sql in Supabase first.");return false;}
- Object.assign(state.user,patch);updateUserButton();renderProfile();return true;
+ Object.assign(state.user,patch);updateUserButton();renderProfile();if(typeof kxCheckTrophies==="function"&&kxDataReady)kxCheckTrophies();renderMembers();return true;
 }
 $("pfPick").addEventListener("click",()=>$("pfFile").click());
 $("pfFile").addEventListener("change",async e=>{
@@ -2619,9 +2986,20 @@ $("searchInput2").addEventListener("input", e => syncSearch(e.target.value));
 $("sortSelect").addEventListener("change", e => syncSort(e.target.value));
 $("sortSelect2").addEventListener("change", e => syncSort(e.target.value));
 
-window.addEventListener("resize", () => { moveNavIndicator(); moveTabIndicator(); });
+window.addEventListener("resize", () => { moveNavIndicator(); });
+(function(){
+ // Hide the fixed bottom bar while the on-screen keyboard is open (it used to float on top of the form).
+ const vv = window.visualViewport; if (!vv) return;
+ let base = vv.height;
+ const check = () => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
+  if (!typing) base = Math.max(base, vv.height);
+  document.body.classList.toggle("kbd", typing && base - vv.height > 140);
+ };
+ vv.addEventListener("resize", check); document.addEventListener("focusin", () => setTimeout(check, 60)); document.addEventListener("focusout", () => setTimeout(check, 60));
+})();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveNavIndicator(); moveTabIndicator(); });
-window.addEventListener("kiroku:lang", () => { requestAnimationFrame(() => { moveNavIndicator(); moveTabIndicator(); }); });
+window.addEventListener("kiroku:lang", () => { requestAnimationFrame(() => { moveNavIndicator(); moveTabIndicator(); }); kxNoteLang(); });
 
 /* ============================================================
    KIROKU LAB — Original's character boards and play tools,
@@ -2646,23 +3024,32 @@ const KX_DEFAULT_TIERS={active:"kx-villains",topics:[
   {id:"kx-c12",name:"Kazuma Satou",from:"KONOSUBA",image:"",tier:"C"},
   {id:"kx-c13",name:"Denji",from:"Chainsaw Man",image:"",tier:""}]}
 ]};
+const favCount=()=>state.anime.filter(a=>a.favorite).length,doneCount=()=>state.anime.filter(a=>a.status==="completed").length;
+const bits=n=>{let c=0;n=n|0;while(n){c+=n&1;n>>=1;}return c;};
+// p() = [current, target] gives the progress bar; ok() is derived from it when not given.
 const KX_TROPHIES=[
- {id:"collect",icon:"library",name:"Collector",hint:"Reach 20 anime titles",ok:()=>state.anime.length>=20},
- {id:"love",icon:"heart",name:"Devoted",hint:"Favourite 3 anime titles",ok:()=>state.anime.filter(a=>a.favorite).length>=3},
- {id:"judge",icon:"scale",name:"Judge",hint:"Move 5 characters between tiers",ok:()=>kxData.stats.moves>=5},
+ {id:"collect",icon:"library",name:"Collector",hint:"Reach 20 anime titles",p:()=>[state.anime.length,20]},
+ {id:"archivist",icon:"book-open",name:"Archivist",hint:"Reach 50 anime titles",p:()=>[state.anime.length,50]},
+ {id:"love",icon:"heart",name:"Devoted",hint:"Favourite 3 anime titles",p:()=>[favCount(),3]},
+ {id:"finisher",icon:"check-circle",name:"Finisher",hint:"Complete 10 anime",p:()=>[doneCount(),10]},
+ {id:"judge",icon:"scale",name:"Judge",hint:"Move 5 characters between tiers",p:()=>[kxData.stats.moves,5]},
  {id:"curate",icon:"layers",name:"Curator",hint:"Create your own character topic",ok:()=>kxData.tiers.topics.some(t=>!t.seed)},
- {id:"duel",icon:"swords",name:"Gladiator",hint:"Play 10 anime duels",ok:()=>kxData.stats.duels>=10},
- {id:"luck",icon:"clover",name:"Fate",hint:"Use the random roll",ok:()=>kxData.stats.rolls>=1},
- {id:"share",icon:"image",name:"Broadcaster",hint:"Export an image card",ok:()=>kxData.stats.shares>=1},
- {id:"egg",icon:"zap",name:"24 FPS",hint:"Find the hidden Projection Sorcery secret",ok:()=>kxData.stats.egg>=1},
- {id:"both",icon:"palette",name:"Both sides",hint:"Try two different themes",ok:()=>kxData.stats.themes>=2}
+ {id:"duel",icon:"swords",name:"Gladiator",hint:"Play 10 anime duels",p:()=>[kxData.stats.duels,10]},
+ {id:"luck",icon:"clover",name:"Fate",hint:"Use the random roll",p:()=>[kxData.stats.rolls,1]},
+ {id:"share",icon:"image",name:"Broadcaster",hint:"Export an image card",p:()=>[kxData.stats.shares,1]},
+ {id:"egg",icon:"zap",name:"24 FPS",hint:"Find the hidden Projection Sorcery secret",p:()=>[kxData.stats.egg,1]},
+ {id:"both",icon:"palette",name:"Both sides",hint:"Try two different themes",p:()=>[kxData.stats.themes,2]},
+ {id:"face",icon:"camera",name:"Face of KIROKU",hint:"Upload a profile photo",ok:()=>!!(state.user&&state.user.avatar_url)},
+ {id:"explorer",icon:"compass",name:"Explorer",hint:"Open 3 member profiles",p:()=>[kxData.stats.visits,3]},
+ {id:"polyglot",icon:"languages",name:"Polyglot",hint:"Try all three languages",p:()=>[bits(kxData.stats.langs),3]}
 ];
-let kxData={tiers:structuredClone(KX_DEFAULT_TIERS),stats:{moves:0,duels:0,rolls:0,shares:0,egg:0,themes:0},trophies:{}};
+KX_TROPHIES.forEach(t=>{if(!t.ok&&t.p)t.ok=()=>{const r=t.p();return r[0]>=r[1];};});
+let kxData={tiers:structuredClone(KX_DEFAULT_TIERS),stats:{moves:0,duels:0,rolls:0,shares:0,egg:0,themes:0,visits:0,langs:0},trophies:{}};
 let kxSaveQueue=Promise.resolve(),kxSaving=false,kxDataReady=false,kxRealtime=null,kxTopicEdit="",kxCharEdit="",kxDuel=null,kxRollTimer=0,kxImageBlob=null,kxImageName="kiroku";
 let kxMissingTableWarned=false;
 const kxId=()=>"kx-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function kxNorm(raw){
- const out={tiers:{active:"",topics:[]},stats:{moves:0,duels:0,rolls:0,shares:0,egg:0,themes:0},trophies:{}};
+ const out={tiers:{active:"",topics:[]},stats:{moves:0,duels:0,rolls:0,shares:0,egg:0,themes:0,visits:0,langs:0},trophies:{}};
  const t=raw&&raw.tiers&&Array.isArray(raw.tiers.topics)?raw.tiers:KX_DEFAULT_TIERS;
  t.topics.slice(0,24).forEach((topic,i)=>{if(!topic||typeof topic!=="object")return;const seen=new Set();const chars=(Array.isArray(topic.chars)?topic.chars:[]).slice(0,120).filter(Boolean).map((c,j)=>{let id=cleanId(c.id,"kx-"+i+"-"+j);if(seen.has(id))id=id+"-"+j;seen.add(id);return{id,name:String(c.name||"Unknown").slice(0,60),from:String(c.from||"").slice(0,60),image:cleanImg(c.image),tier:KX_TIERS.includes(c.tier)?c.tier:""};});out.tiers.topics.push({id:cleanId(topic.id,"kx-topic-"+i),name:String(topic.name||"Topic").slice(0,40),seed:topic.seed===true,chars});});
  out.tiers.active=out.tiers.topics.some(x=>x.id===t.active)?t.active:(out.tiers.topics[0]?.id||"");
@@ -2689,7 +3076,7 @@ async function kxLoadExtraData(){
   kxDataReady=true;
   if(!kxMissingTableWarned){kxMissingTableWarned=true;showToast("Run the KIROKU Lab SQL migration to sync character boards and trophies.");}
  }
- kxRenderAll();
+ kxNoteLang();kxRenderAll();
 }
 async function kxSaveExtraData(silent){
  if(!state.user||!kxDataReady)return;
@@ -2710,9 +3097,22 @@ function kxRenderStats(){
  el.innerHTML=rows.map(([n,l,ic,c])=>`<div class="kx-stat" style="--tc:var(${c})"><i data-lucide="${ic}"></i><b>${n}</b><small>${l}</small></div>`).join("");icons();
 }
 function kxRenderTrophies(){
- const el=$("kxTrophies");if(!el)return;
- el.innerHTML=KX_TROPHIES.map((t,i)=>`<div class="kx-trophy ${kxData.trophies[t.id]?"unlocked":""}" style="--tc:var(--p${i%8+1})"><span class="kx-trophy-icon"><i data-lucide="${t.icon}"></i></span><b>${t.name}</b><small>${t.hint}</small></div>`).join("");
- $("kxTrophyCount").textContent=KX_TROPHIES.filter(t=>kxData.trophies[t.id]).length+" / "+KX_TROPHIES.length+" unlocked";icons();
+ const total=KX_TROPHIES.length,n=KX_TROPHIES.filter(t=>kxData.trophies[t.id]).length;
+ const cards=KX_TROPHIES.map((t,i)=>achCardHTML(t,i,kxData.trophies[t.id],true)).join("");
+ const el=$("kxTrophies");
+ if(el){el.innerHTML=cards;$("kxTrophyCount").textContent=n+" / "+total+" unlocked";}
+ const g=$("pfAchGrid");
+ if(g){
+  g.innerHTML=cards;$("pfAchCount").textContent=n+" / "+total;$("pfAchFill").style.width=Math.round(n/total*100)+"%";
+  $("pfAchNote").textContent=state.user&&state.user.sharing.share_trophies?"Visible on your public profile.":"Hidden from other members (see Visibility below).";
+ }
+ icons();
+}
+// Remember which interface languages were tried (bitmask) for the Polyglot achievement.
+function kxNoteLang(){
+ if(!state.user||!kxDataReady)return;
+ const bit=({en:1,ru:2,uz:4})[KI18N.lang]||0;
+ if(bit&&!(kxData.stats.langs&bit)){kxData.stats.langs|=bit;kxCheckTrophies();kxSaveExtraData(true);}
 }
 function kxTopic(){return kxData.tiers.topics.find(t=>t.id===kxData.tiers.active)||null;}
 function kxFindChar(id){for(const t of kxData.tiers.topics){const c=t.chars.find(x=>x.id===id);if(c)return c;}return null;}
