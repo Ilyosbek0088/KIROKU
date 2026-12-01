@@ -1752,7 +1752,7 @@ html[data-theme="light"]{--hv-shadow:0 14px 30px -20px rgba(10,10,20,.35)}
    </div>
    <div class="wv-ctrl">
     <div class="seg wp-tabs" role="tablist" aria-label="Language">
-     <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true" title="Russian streaming is under maintenance. Check back soon.">RU · Maintenance</button>
+     <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true">RU · AniLiberty</button>
      <button class="seg-btn" type="button" role="tab" data-wp-tab="en" aria-pressed="false" aria-disabled="true">EN · Anivexa</button>
     </div>
     <div id="wpProvWrap" hidden><div class="wp-eps-label">Provider</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Provider"></div></div>
@@ -1763,6 +1763,7 @@ html[data-theme="light"]{--hv-shadow:0 14px 30px -20px rgba(10,10,20,.35)}
     <div id="wpQualWrap" hidden><div class="wp-eps-label">Quality</div><div class="wp-eps" id="wpQuality" role="group" aria-label="Quality"></div></div>
    </div>
    <p class="wp-note" id="wpStatus" aria-live="polite"></p>
+   <p class="wp-note" id="wpCredit" hidden><span>Russian voice-over and video:</span> <a href="https://aniliberty.top" target="_blank" rel="noopener">AniLibria</a></p>
    <p class="wp-note">Streams come from third-party providers. Availability may vary.</p>
   </div>
   <aside class="wv-side">
@@ -1892,6 +1893,7 @@ ENTRIES=ENTRIES.concat([
  ["Already in this topic.","Уже в этой теме.","Bu mavzuda allaqachon bor."],
  ["Your boards are still loading. Try again in a moment.","Ваши доски ещё загружаются. Повторите через мгновение.","Taxtalaringiz hali yuklanmoqda. Birozdan soʻng urinib koʻring."]]);
 ENTRIES=ENTRIES.concat([["Watch","Смотреть","Koʻrish"],["Looking for players…","Ищем плееры…","Pleyerlar qidirilmoqda…"],["Loading stream…","Загружаем поток…","Oqim yuklanmoqda…"],["No players found for this title.","Для этого тайтла плееры не найдены.","Bu nom uchun pleyer topilmadi."],["Could not load players. Try again.","Не удалось загрузить плееры. Попробуйте снова.","Pleyerlarni yuklab boʻlmadi. Qayta urinib koʻring."],["Could not play this episode.","Не удалось воспроизвести серию.","Bu qismni ijro etib boʻlmadi."],["Retry","Повторить","Qayta urinish"],["Episodes","Серии","Qismlar"],["Episode","Серия","Qism"],["Not available for this title","Недоступно для этого тайтла","Bu nom uchun mavjud emas"],["Streams come from third-party providers. Availability may vary.","Потоки предоставляют сторонние сервисы. Доступность может меняться.","Oqimlar uchinchi tomon xizmatlaridan olinadi. Mavjudlik oʻzgarishi mumkin."],["RU · Maintenance","RU · На обслуживании","RU · Texnik ishlar"],["EN · Anivexa","EN · Anivexa","EN · Anivexa"],["Russian streaming is under maintenance. Check back soon.","Русская озвучка временно на обслуживании. Загляните позже.","Ruscha translyatsiya vaqtincha texnik ishlar tufayli ishlamayapti. Keyinroq qayta urinib koʻring."],["Provider","Провайдер","Provayder"],["This provider's format isn't supported yet.","Формат этого провайдера пока не поддерживается.","Bu provayder formati hali qoʻllab-quvvatlanmaydi."],["No English streams found for this title.","Английские потоки для этого тайтла не найдены.","Bu nom uchun inglizcha oqim topilmadi."],["Quality","Качество","Sifat"],["Auto","Авто","Avto"]]);
+ENTRIES=ENTRIES.concat([["RU · AniLiberty","RU · AniLiberty","RU · AniLiberty"],["No streams found for this title.","Для этого тайтла потоки не найдены.","Bu nom uchun oqimlar topilmadi."],["No Russian streams found for this title.","Русские потоки для этого тайтла не найдены.","Bu nom uchun ruscha oqim topilmadi."],["Russian voice-over and video:","Русская озвучка и видео:","Ruscha ovoz va video:"]]);
 ENTRIES=ENTRIES.concat([["Today","Сегодня","Bugun"],["Birthdays today","Именинники сегодня","Bugungi tugʻilgan kunlar"]]);
 ENTRIES=ENTRIES.concat([["Topics","Темы","Mavzular"],["Refresh","Обновить","Yangilash"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"]]);
 ENTRIES=ENTRIES.concat([["Previous episode","Предыдущая серия","Oldingi qism"],["Next episode","Следующая серия","Keyingi qism"],["Title page","Страница тайтла","Nom sahifasi"],["Link copied.","Ссылка скопирована.","Havola nusxalandi."]]);
@@ -4355,12 +4357,12 @@ function exInit(){
  exSyncControls();
 }
 
-/* ---------------- Watch: EN · Anivexa (v4.5.1) ----------------
-   RU · Kodik is intentionally OFF: the tab is shown but permanently disabled
-   ("under maintenance"). It never calls the backend and there is no fake/broken
-   playback attempt — Russian streaming returns in a later update. */
+/* ---------------- Watch: RU · AniLiberty + EN · Anivexa (v4.8) ----------------
+   Both languages are looked up in parallel through the get-players Edge Function ({anilistId} for EN,
+   {anilistId,lang:"ru"} for RU). A tab is enabled only once its source really has streams for the title.
+   The tab that matches the site language is shown first; the other one is a click away. */
 const KA={tok:0,id:0};
-const WP={tok:0,hls:null,hlsP:null,id:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0};
+const WP={tok:0,pk:0,hls:null,hlsP:null,id:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0,lang:"",avail:{en:null,ru:null},ru:null,err:false};
 // sessionStorage can throw (private mode, blocked storage) — every access is guarded and the player works without it.
 const wpSS={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
 WP.qPref=Number(wpSS.get("kiroku_wp_q"))||0; // preferred quality height (0 = Auto), kept across episodes in this session
@@ -4397,6 +4399,8 @@ function wpTeardown(){
  wpQualHide();
  $("wpEpsWrap").hidden=true;$("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
  WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;WP.embed="";
+ WP.lang="";WP.avail={en:null,ru:null};WP.ru=null;WP.err=false;
+ const cr=$("wpCredit");if(cr)cr.hidden=true;
 }
 /* ---- Quality control: only for streams played by KIROKU's own <video> (hls.js levels, or several mp4 sources).
    Embeds (iframe) have their own player, which owns quality — nothing is shown for them. ---- */
@@ -4452,12 +4456,13 @@ function wpLoading(text){wpMsg(`<div class="wp-spin"></div><span>${esc(tx(text))
 function wpFail(text,retry,attr){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<button class="btn small" type="button" ${attr||"data-wp-retry"}>${tx("Retry")}</button>`:""}`);}
 // A single episode failed (no streams / unsupported format / every stream errored): message + retry inside the player.
 function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(text,true,"data-wp-retry-ep");}
-// RU is permanently disabled (maintenance); EN is enabled once providers were found.
-function wpTabs(enAvail){
+// A tab is enabled once its source has streams for this title; while a lookup is still running it stays dimmed (aria-busy).
+function wpTabs(){
  document.querySelectorAll("#view-watch [data-wp-tab]").forEach(b=>{
-  const l=b.dataset.wpTab,ok=l==="en"&&enAvail;
-  b.setAttribute("aria-pressed",String(ok));
+  const l=b.dataset.wpTab,ok=WP.avail[l]===true;
+  b.setAttribute("aria-pressed",String(ok&&WP.lang===l));
   b.setAttribute("aria-disabled",String(!ok));
+  b.setAttribute("aria-busy",String(WP.avail[l]===null));
  });
 }
 function wpCurProvider(){return WP.providers&&WP.providers.find(p=>p.slug===WP.provider);}
@@ -4482,11 +4487,21 @@ function wpRenderEpisodes(){
  const p=wpCurProvider();
  WP.eps=(p&&p[WP.audio]&&p[WP.audio].length)?p[WP.audio]:(p?(p.sub.length?(WP.audio="sub",p.sub):(WP.audio="dub",p.dub)):[]);
  wpRenderAudio();
+ wpRenderEpList("No English streams found for this title.");
+}
+// Russian: one release, all episodes are voiced (no provider / SUB-DUB choice).
+function wpRenderRu(){
+ WP.eps=(WP.ru&&Array.isArray(WP.ru.episodes))?WP.ru.episodes:[];
+ $("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
+ wpRenderEpList("No Russian streams found for this title.");
+}
+// The episode list + first pick, shared by both languages.
+function wpRenderEpList(emptyMsg){
  const bar=$("wpEps");
- if(!WP.eps||!WP.eps.length){$("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;wpFail("No English streams found for this title.",false);return;}
+ if(!WP.eps||!WP.eps.length){$("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;wpFail(emptyMsg,false);return;}
  $("wpEpsWrap").hidden=false;
  bar.innerHTML=WP.eps.map((e,i)=>`<button class="wp-ep" type="button" data-wp-ep="${i}" aria-pressed="false" aria-label="${esc(tx("Episode "+(e.number||i+1)))}"${e.title?` title="${esc(e.title)}"`:""}>${e.number||i+1}</button>`).join("");
- // start on the episode from the link / the one being watched (kept when provider or audio changes); otherwise the first
+ // start on the episode from the link / the one being watched (kept when provider, audio or language changes); otherwise the first
  let i=0;
  if(WP.want){const j=WP.eps.findIndex(e=>Number(e.number)===WP.want);if(j>=0)i=j;}
  wpPick(i);
@@ -4508,36 +4523,89 @@ async function wvMeta(id,tok){
   info.hidden=false;icons();
  }catch(e){}
 }
-async function wpLoad(){
- wpTeardown();
- const tok=WP.tok,id=WP.id;
- if(!id)return;
- const cached=exStore.get("ANIME:"+id);
- $("wpTitle").textContent=(cached&&cached.title)||"";
- wpTabs(false);
- wpLoading("Looking for players…");
- wvMeta(id,tok);
+// English (Anivexa): providers with sub/dub episode lists.
+async function wpFetchEn(tok,id){
  try{
   const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id}});
   if(tok!==WP.tok)return;
   if(error||!data)throw error||new Error("empty");
   // Providers that never play in KIROKU (framing refused / file removed / encrypted manifest). Filtered here too, so an old deployed get-players can never show them.
   const WP_DEAD=["pahenime","aniwaves","reanime"];
-  const providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&!WP_DEAD.includes(p.slug.toLowerCase())&&(p.sub?.length||p.dub?.length)):[];
-  WP.providers=providers;
-  wpTabs(providers.length>0);
-  if(!providers.length){wpFail("No English streams found for this title.",false);return;}
-  // last choices of this browser session (sessionStorage may be unavailable — then simply the defaults)
-  const sp=wpSS.get("kiroku_wp_prov"),sa=wpSS.get("kiroku_wp_audio");
-  WP.provider=(providers.find(p=>p.slug===sp)||providers[0]).slug;
-  if(sa==="sub"||sa==="dub")WP.audio=sa;
-  wpRenderProviders();
-  wpRenderEpisodes();
+  WP.providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&!WP_DEAD.includes(p.slug.toLowerCase())&&(p.sub?.length||p.dub?.length)):[];
+  WP.avail.en=WP.providers.length>0;
  }catch(e){
   if(tok!==WP.tok)return;
-  console.warn("get-players failed:",e,e&&e.context&&e.context.status);
-  wpFail("Could not load players. Try again.",true);
+  console.warn("get-players (en) failed:",e,e&&e.context&&e.context.status);
+  WP.avail.en=false;WP.err=true;
  }
+}
+// Russian (AniLiberty): the Edge Function finds the matching release by title and returns its episodes.
+// An older deployed get-players ignores lang:"ru" and returns no `ru` field -> the tab simply stays disabled.
+async function wpFetchRu(tok,id){
+ try{
+  const cached=exStore.get("ANIME:"+id);
+  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id,lang:"ru",title:(cached&&cached.title)||""}});
+  if(tok!==WP.tok)return;
+  if(error||!data)throw error||new Error("empty");
+  const r=data.ru;
+  WP.ru=(r&&Array.isArray(r.episodes)&&r.episodes.length)?r:null;
+  WP.avail.ru=!!WP.ru;
+ }catch(e){
+  if(tok!==WP.tok)return;
+  console.warn("get-players (ru) failed:",e,e&&e.context&&e.context.status);
+  WP.avail.ru=false;WP.err=true;
+ }
+}
+// Shows one language (tab, provider/audio bars, episode list, first episode). Also used by the tab buttons.
+function wpUseLang(l){
+ WP.lang=l;wpTabs();
+ WP.eps=null;WP.ep=-1;
+ const cr=$("wpCredit");if(cr)cr.hidden=l!=="ru";
+ if(l==="ru"){wpRenderRu();return;}
+ // last provider / audio choice of this browser session (sessionStorage may be unavailable — then the defaults)
+ const ps=WP.providers||[],sp=wpSS.get("kiroku_wp_prov"),sa=wpSS.get("kiroku_wp_audio");
+ if(ps.length&&!ps.some(p=>p.slug===WP.provider))WP.provider=(ps.find(p=>p.slug===sp)||ps[0]).slug;
+ if(sa==="sub"||sa==="dub")WP.audio=sa;
+ wpRenderProviders();wpRenderEpisodes();
+}
+function wpSelectLang(l){
+ if(l===WP.lang||WP.avail[l]!==true)return;
+ wpSS.set("kiroku_wp_lang",l);
+ WP.pk++; // cancels any stream request still running for the previous language
+ wpClearStage();wpQualHide();
+ const st=$("wpStatus");if(st)st.textContent="";
+ wpUseLang(l);
+}
+async function wpLoad(){
+ wpTeardown();
+ const tok=WP.tok,id=WP.id;
+ if(!id)return;
+ const cached=exStore.get("ANIME:"+id);
+ $("wpTitle").textContent=(cached&&cached.title)||"";
+ wpTabs();
+ wpLoading("Looking for players…");
+ wvMeta(id,tok);
+ // Which language opens first: the one chosen earlier in this session, else the site language (Russian -> RU, otherwise EN).
+ // If that source is still searching but the other one already has streams, wait a few seconds for it, then show the other.
+ const saved=wpSS.get("kiroku_wp_lang");
+ const prefer=(saved==="ru"||saved==="en")?saved:((document.documentElement.getAttribute("lang")||"")==="ru"?"ru":"en");
+ const other=prefer==="ru"?"en":"ru";
+ let grace=false;
+ const settle=()=>{
+  if(tok!==WP.tok)return;
+  wpTabs();
+  if(WP.lang)return; // something is already showing; the other tab just became available
+  const a=WP.avail;
+  if(a[prefer]===true){wpUseLang(prefer);return;}
+  if((a[prefer]===false||grace)&&a[other]===true){wpUseLang(other);return;}
+  if(a.en===false&&a.ru===false){
+   if(WP.err)wpFail("Could not load players. Try again.",true);
+   else wpFail("No streams found for this title.",false);
+  }
+ };
+ setTimeout(()=>{grace=true;settle();},5000);
+ wpFetchEn(tok,id).then(settle);
+ wpFetchRu(tok,id).then(settle);
 }
 function wpSelectProvider(slug){
  if(slug===WP.provider||!WP.providers||!WP.providers.some(p=>p.slug===slug))return;
@@ -4568,14 +4636,15 @@ function wpSyncEp(i,e){
 function wpStep(d){const i=WP.ep+d;if(WP.eps&&i>=0&&i<WP.eps.length)wpPick(i);}
 async function wpPick(i){
  const eps=WP.eps,e=eps&&eps[i];if(!e)return;
- const tok=WP.tok;WP.ep=i;WP.want=Number(e.number)||0;
+ const tok=WP.tok,pk=++WP.pk;WP.ep=i;WP.want=Number(e.number)||0;
+ const live=()=>tok===WP.tok&&pk===WP.pk; // page still open AND no newer episode / language was picked meanwhile
  wpSyncEp(i,e);
  const st=$("wpStage"),status=$("wpStatus");
  status.textContent="";
  wpLoading("Loading stream…"); // also silences whatever was playing before
  try{
   const {data,error}=await db.functions.invoke("get-players",{body:{episodeId:e.id}});
-  if(tok!==WP.tok)return;
+  if(!live())return;
   const streams=(!error&&data&&Array.isArray(data.streams)?data.streams:[]);
   if(!streams.length)throw new Error("nostreams");
   const supported=streams.filter(s=>s&&s.url&&(s.format==="hls"||s.format==="mp4"));
@@ -4587,15 +4656,34 @@ async function wpPick(i){
   }
   st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video>';
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
-  const sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
+  let sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
+  const qh=x=>parseInt(x.quality,10)||0;
   if(WP.qPref&&sorted[0]&&sorted[0].format==="mp4"){ // honour the quality picked earlier in this session
-   const j=sorted.findIndex(x=>x.format==="mp4"&&(parseInt(x.quality,10)||0)===WP.qPref);
+   const j=sorted.findIndex(x=>x.format==="mp4"&&qh(x)===WP.qPref);
    if(j>0)sorted.unshift(sorted.splice(j,1)[0]);
+  }else if(WP.qPref&&WP.lang==="ru"&&sorted[0]&&qh(sorted[0])!==WP.qPref&&sorted.some(x=>qh(x)===WP.qPref)){
+   sorted=sorted.filter(x=>qh(x)===WP.qPref).concat(sorted.filter(x=>qh(x)!==WP.qPref)); // RU: one HLS file per quality
   }
-  await wpTryStreams(sorted,0,tok,status);
+  // A stream may carry `alt` (the same stream through stream-proxy): it is tried right after the direct URL fails, before dropping to a lower quality.
+  const list=[];sorted.forEach(x=>{list.push(x);if(x.alt)list.push(Object.assign({},x,{url:x.alt,alt:""}));});
+  await wpTryStreams(list,0,tok,status,pk);
  }catch(err){
-  if(tok===WP.tok)wpFailEp("Could not play this episode.");
+  if(live())wpFailEp("Could not play this episode.");
  }
+}
+// Quality picker for sources that give ONE hls file per quality (AniLiberty: 480 / 720 / 1080) instead of a master playlist.
+// Switching re-attaches the chosen file at the same position; the list is rotated so the chosen stream (and its proxy twin) goes first.
+function wpHlsListQuality(list,cur,v,tok,status,pk){
+ const byH=new Map();
+ list.forEach(x=>{if(!x||x.format!=="hls")return;const h=parseInt(x.quality,10)||0;if(h>0&&!byH.has(h))byH.set(h,x);});
+ if(byH.size<2){wpQualHide();return;}
+ const hs=[...byH.keys()].sort((a,b)=>b-a),curH=parseInt(cur.quality,10)||0;
+ wpQualShow(hs.map(h=>({key:String(h),label:h+"p",h})),String(curH),key=>{
+  const target=byH.get(Number(key));if(!target||!v.isConnected)return;
+  const i=list.indexOf(target),chain=list.slice(i).concat(list.slice(0,i));
+  wpQualSave(Number(key));
+  wpTryStreams(chain,0,tok,status,pk,{t:v.currentTime||0,paused:v.paused});
+ });
 }
 // Tries each candidate stream in priority order; a fatal HLS error or a native <video> error
 // falls through to the next one instead of giving up on the whole episode.
@@ -4615,8 +4703,9 @@ function wpShowEmbed(url,status){
  st.innerHTML="";st.appendChild(f);
  status.textContent="";
 }
-async function wpTryStreams(list,idx,tok,status){
- if(tok!==WP.tok)return;
+async function wpTryStreams(list,idx,tok,status,pk,resume){
+ const live=()=>tok===WP.tok&&pk===WP.pk;
+ if(!live())return;
  const s=list[idx];
  if(!s){ // every direct stream failed — fall back to the provider's own player page, if it has one
   if(WP.embed){wpShowEmbed(WP.embed,status);return;}
@@ -4633,21 +4722,23 @@ async function wpTryStreams(list,idx,tok,status){
   if(i===0)tr.default=true;
   v.appendChild(tr);
  });
- const next=()=>wpTryStreams(list,idx+1,tok,status);
+ const next=()=>wpTryStreams(list,idx+1,tok,status,pk,resume);
+ if(resume&&resume.t>0)v.addEventListener("loadedmetadata",()=>{try{v.currentTime=resume.t;}catch(_){}},{once:true}); // quality switch keeps the position
  if(s.format==="hls"){
-  const H=await wpLoadHls();if(tok!==WP.tok)return;
+  const H=await wpLoadHls();if(!live())return;
   if(H&&H.isSupported()){
    const h=new H({enableWorker:true});WP.hls=h;
    let fell=false;
-   h.on(H.Events.ERROR,(_,det)=>{if(det&&det.fatal&&tok===WP.tok&&!fell){fell=true;try{h.destroy();}catch(_){}WP.hls=null;next();}});
-   h.on(H.Events.MANIFEST_PARSED,()=>{if(tok===WP.tok&&WP.hls===h)wpHlsQuality(h);});
+   h.on(H.Events.ERROR,(_,det)=>{if(det&&det.fatal&&live()&&!fell){fell=true;try{h.destroy();}catch(_){}WP.hls=null;next();}});
+   // one master playlist with several levels -> hls.js levels; one file per quality (RU) -> the list-based picker
+   h.on(H.Events.MANIFEST_PARSED,()=>{if(live()&&WP.hls===h){wpHlsQuality(h);if(!WP.qPick)wpHlsListQuality(list,s,v,tok,status,pk);}});
    h.loadSource(s.url);h.attachMedia(v);
-  }else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=s.url;}
+  }else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=s.url;wpHlsListQuality(list,s,v,tok,status,pk);}
   else{next();return;}
  }else{v.src=s.url;wpMp4Quality(list,s,v);}
- v.onerror=()=>{if(tok===WP.tok)next();};
+ v.onerror=()=>{if(live())next();};
  status.textContent="";
- const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
+ if(!(resume&&resume.paused)){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}
 }
 function wpInit(){
  document.addEventListener("click",e=>{
@@ -4659,7 +4750,7 @@ function wpInit(){
   }
   if(k.dataset.watchTitle!==undefined){krWatchTitle(k.dataset.watchTitle);return;} // library cards: only a title
   if(k.dataset.krAnime){krOpen({type:"anime",id:Number(k.dataset.krAnime)});return;}
-  if(k.dataset.wpTab){return;} // RU stays disabled on purpose; EN is informational
+  if(k.dataset.wpTab){wpSelectLang(k.dataset.wpTab);return;}
   if(k.dataset.wpProvider){wpSelectProvider(k.dataset.wpProvider);return;}
   if(k.dataset.wpAudio){if(k.getAttribute("aria-disabled")==="true")return;wpSelectAudio(k.dataset.wpAudio);return;}
   if(k.dataset.wpQ!==undefined){if(WP.qPick){WP.qPick(k.dataset.wpQ);wpQualMark(k.dataset.wpQ);}return;}
