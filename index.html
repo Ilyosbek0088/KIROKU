@@ -1376,6 +1376,34 @@ html[data-lite="1"] .rv{transform:translate3d(0,10px,0);will-change:auto}
 html[data-lite="1"] .rv.in{transition:opacity .3s ease-out,transform .3s ease-out;transition-delay:0ms!important}
 @media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;transform:none;transition:none}}
 .btn.icon-only{min-width:38px;width:38px;padding-left:0;padding-right:0;gap:0}
+
+/* ---------- v4.7: hover / focus polish ----------
+   Every interactive surface now transitions colour, border AND box-shadow with one shared easing, so nothing snaps.
+   Hover colours stay inside the theme (neutral tints of --fg), no accent glow on neutral buttons. */
+:root{--hv-t:.24s;--hv-shadow:0 14px 34px -20px rgba(0,0,0,.75);--hv-shadow-in:0 0 0 0 transparent}
+html[data-theme="light"]{--hv-shadow:0 14px 30px -20px rgba(10,10,20,.35)}
+.btn,.icon-btn,.field,.stat,.tier,.kx-tool,.kx-duel-card,.kx-move-tier,.kx-topic,.kx-roll-chip,.kx-suggestions button,
+.fa-person,.fa-chip,.fa-fav,.member-chip,.wp-ep,.seg-btn,.ex-add,.ex-poster,.ka-cc,.ka-cc-add,.lang-opt,.ex-credit,
+.footer-right a,.kx-watch-card,.pf-cam,.swatch,.kx-char-poster,.close{
+ transition-property:background-color,background,color,border-color,box-shadow,opacity,transform,filter;
+ transition-duration:var(--hv-t);transition-timing-function:var(--ease)}
+.btn:active,.icon-btn:active{transition-duration:.1s}
+/* neutral buttons: soft tint + a clearer (not pure white) border instead of a hard flip */
+@media(hover:hover) and (pointer:fine){
+ .btn:hover{background:var(--soft2);border-color:color-mix(in srgb,var(--fg) 42%,transparent)}
+ .btn.ghost:hover{border-color:var(--bd2)}
+ /* primary: gentle dim + neutral shadow (the orange glow on a white button looked muddy) */
+ .btn.primary:hover{background:color-mix(in srgb,var(--fg) 90%,var(--bg));opacity:1;border-color:transparent;box-shadow:0 10px 26px -12px color-mix(in srgb,var(--fg) 45%,transparent)}
+ /* cards lift with a soft shadow that fades in */
+ .tier:hover,.stat:hover,.kx-tool:hover,.kx-watch-card:hover,.kx-duel-card:hover{box-shadow:var(--hv-shadow)}
+ .ex-card:hover .ex-poster,.ka-cc:hover{box-shadow:var(--hv-shadow);border-color:var(--bd2)}
+ .ka-cc:hover{transform:translateY(-3px)}
+ .ex-card:hover .ex-poster{transform:translateY(-2px)}
+ /* inverted pills: softer than a full black/white flip */
+ .kx-move-tier:hover:not([aria-pressed="true"]),.ex-add:hover:not(:disabled){background:color-mix(in srgb,var(--fg) 14%,var(--soft));color:var(--fg);border-color:var(--bd2)}
+ .ka-cc-add:hover{background:var(--fg);color:var(--bg)}
+}
+.field:focus{box-shadow:0 0 0 4px var(--ac-soft)}
 </style>
 </head>
 <body class="locked auth-checking">
@@ -4493,7 +4521,9 @@ async function wpLoad(){
   const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id}});
   if(tok!==WP.tok)return;
   if(error||!data)throw error||new Error("empty");
-  const providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&(p.sub?.length||p.dub?.length)):[];
+  // Providers that never play in KIROKU (framing refused / file removed / encrypted manifest). Filtered here too, so an old deployed get-players can never show them.
+  const WP_DEAD=["pahenime","aniwaves","reanime"];
+  const providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&!WP_DEAD.includes(p.slug.toLowerCase())&&(p.sub?.length||p.dub?.length)):[];
   WP.providers=providers;
   wpTabs(providers.length>0);
   if(!providers.length){wpFail("No English streams found for this title.",false);return;}
