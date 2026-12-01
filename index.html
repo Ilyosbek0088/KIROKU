@@ -1159,11 +1159,10 @@ footer>*{min-width:0}
 .ex-d-desc.is-loading{opacity:.6}
 .ex-d-form{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--bd)}
 .ex-d-form .btn{width:100%}
-/* ---------- Watch modal (v4.5) ---------- */
+/* ---------- Watch (v4.5 player styles, v5.3 page) ---------- */
 .ex-watch{position:absolute;z-index:3;left:8px;bottom:8px;width:38px;height:38px;background:var(--bg);border-color:var(--bd2)}
 .ex-watch svg{width:18px;height:18px}
 .ex-d-watch{margin-bottom:12px}
-.modal.watch-modal{width:min(900px,100%)}
 .wp-tabs{margin-bottom:14px}
 .wp-tabs .seg-btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
 .wp-audio{margin:2px 0 0;max-width:220px}
@@ -1267,14 +1266,123 @@ html[data-lite="1"] .ex-body>*,html[data-lite="1"] .ex-body.sw-r>*,html[data-lit
 .nav-actions #userButton .dev-badge{margin-left:2px}
 @media(max-width:860px){.nav-actions #userButton .dev-badge{display:none}}
 /* explore search: the magnifier wrapper is taken out of flow so it can't add an invisible line above the input */
-.ex-bar .search>i[data-lucide]{position:absolute;left:15px;top:0;bottom:0;width:18px;display:grid;place-items:center;pointer-events:none}
-.ex-bar .search>i[data-lucide] svg{position:static;left:auto;top:auto;transform:none;width:18px;height:18px}
+.search>i[data-lucide]{position:absolute;left:15px;top:0;bottom:0;width:18px;display:grid;place-items:center;pointer-events:none}
+.search>i[data-lucide] svg{position:static;left:auto;top:auto;transform:none;width:18px;height:18px}
+/* ---------- Watch page + title page (v5.3) ---------- */
+.wv-top{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.wv-crumb{min-width:0;flex:1}
+.wv-crumb h2{margin:6px 0 0;font:700 clamp(18px,2.4vw,26px)/1.2 var(--sans);letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wv-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.wv-main,.wv-side{min-width:0}
+.wv-side{display:grid;gap:14px}
+.wv-stepbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.wv-stepbar .btn{flex:none;min-width:48px}
+.wv-now{flex:1;min-width:0;text-align:center;font:700 13px/1.35 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wv-now small{color:var(--mut);font:500 12px var(--sans)}
+.wv-ctrl{display:grid;gap:2px;margin-top:14px}
+.wv-card{border:1px solid var(--bd);border-radius:var(--r-l);background:var(--soft);padding:14px}
+.wv-card .wp-eps-label{margin-top:0}
+.wv-eplist{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px;scrollbar-width:thin}
+.wv-eplist .wp-ep{min-width:0;padding:0 4px}
+.wv-info{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start}
+.wv-cover{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:var(--r-s);border:1px solid var(--bd2);background:var(--soft2)}
+.wv-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wv-meta{min-width:0}
+.wv-meta b{display:block;font:700 14px/1.3 var(--sans);letter-spacing:-.01em}
+.wv-meta small{display:block;margin-top:3px;color:var(--mut);font:500 11px/1.4 var(--sans)}
+.wv-meta .btn{margin-top:12px}
+.wp-audio [aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.wp-stage .wp-msg .btn{margin-top:2px}
+@media(max-width:860px){
+ .wv-top{margin-top:0}
+ .wv-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .wv-main .wp-stage{margin:0 -14px;width:calc(100% + 28px);border-radius:0;border-left:0;border-right:0}
+ .wv-side .wv-card{padding:12px}
+ .wv-eplist{max-height:none;grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+ .wp-audio{max-width:none}
+}
+/* title page (#/anime/:id) */
+.ka-hero{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:end;min-height:300px;padding:28px;overflow:hidden;isolation:isolate;border:1px solid var(--bd);border-radius:var(--r-xl);background:var(--soft)}
+.ka-bg{position:absolute;inset:0;z-index:-2}
+.ka-bg img{width:100%;height:100%;object-fit:cover;opacity:.45}
+.ka-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 72%,transparent) 55%,color-mix(in srgb,var(--bg) 38%,transparent))}
+.ka-cover{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:var(--r-m);border:1px solid var(--bd2);background:var(--soft2)}
+.ka-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ka-body{min-width:0}
+.ka-title{margin:10px 0 0;font:700 clamp(26px,4vw,44px)/1.1 var(--sans);letter-spacing:-.04em}
+.ka-alt{margin:8px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
+.ka-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.ka-actions .field{width:auto;min-width:168px;min-height:44px}
+.ka-add .t-done,.ka-add .ic-done{display:none}
+.ka-hero.is-added .ka-add .t-add,.ka-hero.is-added .ka-add .ic-add{display:none}
+.ka-hero.is-added .ka-add .t-done{display:inline}
+.ka-hero.is-added .ka-add .ic-done{display:inline-grid}
+.ka-hero.is-added .ka-add{opacity:.7}
+.ka-hero.is-added #kaStatus{opacity:.5}
+.ka-sec{margin-top:34px}
+.ka-sec .ex-d-desc{max-width:78ch;font-size:14px}
+.ka-trailer{position:relative;margin-top:14px;aspect-ratio:16/9;max-width:760px;overflow:hidden;background:#000;border:1px solid var(--bd);border-radius:var(--r-l)}
+.ka-trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ka-trailer[hidden]{display:none}
+.ka-cast .ex-strip{gap:14px}
+.ka-cc{flex:none;width:176px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:var(--r-l);background:var(--soft);overflow:hidden}
+.ka-cc-img{position:relative;aspect-ratio:4/5;background:var(--soft2)}
+.ka-cc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.ka-cc-body{display:grid;gap:7px;padding:11px 12px 13px;min-width:0}
+.ka-cc-body>b{font:700 13px/1.3 var(--sans);letter-spacing:-.01em}
+.ka-role{justify-self:start;font:700 9px/1 var(--mono);letter-spacing:.1em}
+.ka-va{display:flex;align-items:center;gap:8px;min-width:0;padding-top:7px;border-top:1px solid var(--bd)}
+.ka-va-img{position:relative;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--soft2);border:1px solid var(--bd)}
+.ka-va-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ka-va-t{display:grid;min-width:0;font:600 11px/1.3 var(--sans)}
+.ka-va-t small{color:var(--mut);font:600 8px/1.2 var(--mono);letter-spacing:.14em}
+.ka-rel{display:block;margin-top:4px;color:var(--ac);font:700 9px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:860px){
+ .ka-hero{grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding:18px 16px;border-radius:var(--r-l)}
+ .ka-cover{width:112px}
+ .ka-hero:before{background:linear-gradient(0deg,var(--bg) 14%,color-mix(in srgb,var(--bg) 78%,transparent) 62%,color-mix(in srgb,var(--bg) 42%,transparent))}
+ .ka-actions{gap:8px}
+ .ka-actions .ka-watch,.ka-actions>[data-ka-trailer],.ka-actions>a.btn{flex:1 1 100%}
+ .ka-actions .field,.ka-actions .ka-add{flex:1 1 calc(50% - 4px);min-width:0;padding-inline:12px}
+ .ka-sec{margin-top:26px}
+ .ka-cast .ex-strip,.ka-sec .ex-strip{margin:0 -14px;padding-inline:14px;scroll-padding-inline:14px}
+ .ka-cc{width:150px}
+}
+
+/* ---------- v4.6 ---------- */
+/* cast -> tierlist quick add */
+.ka-cc-add{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--bd2);border-radius:50%;background:var(--glass2);color:var(--fg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .18s,color .18s,transform .18s var(--ease)}
+.ka-cc-add .i{width:16px;height:16px}
+@media(hover:hover) and (pointer:fine){.ka-cc-add:hover{background:var(--fg);color:var(--bg);transform:scale(1.08)}}
+.ka-cc-add:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* navbar: longer RU/UZ labels and wide system fonts must never push the bar past its container */
+.nav-links{max-width:100%}
+.nav-actions #userButton .login-label{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:861px) and (max-width:1180px){
+ html[lang="uz"] .nav-link .i,html[lang="ru"] .nav-link .i{display:none}
+ html[lang="uz"] .nav-link,html[lang="ru"] .nav-link{padding:0 12px;font-size:12px}
+ html[lang="uz"] .nav-actions .btn,html[lang="ru"] .nav-actions .btn{padding-left:10px;padding-right:10px}
+}
+@media(min-width:861px) and (max-width:1000px){
+ html[lang="uz"] .nav-link,html[lang="ru"] .nav-link{padding:0 10px}
+ html[lang="uz"] .brand-mark+span,html[lang="ru"] .brand-mark+span{font-size:17px}
+}
+/* smooth scroll-in for cards: opacity + transform only (compositor-friendly), no layout work */
+.rv{opacity:0;transform:translate3d(0,18px,0) scale(.985);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .55s var(--ease)}
+.tier.rv,.tier-list.enter .tier.rv{animation:none!important}
+/* Lite mode (auto-on for phones) keeps a lighter version: short fade + small rise, no stagger, no will-change */
+html[data-lite="1"] .rv{transform:translate3d(0,10px,0);will-change:auto}
+html[data-lite="1"] .rv.in{transition:opacity .3s ease-out,transform .3s ease-out;transition-delay:0ms!important}
+@media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;transform:none;transition:none}}
+.btn.icon-only{min-width:38px;width:38px;padding-left:0;padding-right:0;gap:0}
 </style>
 </head>
 <body class="locked auth-checking">
 
 <!-- Inline icon sprite: keeps KIROKU fully offline inside a WebView. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
 <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
 <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
@@ -1599,6 +1707,42 @@ html[data-lite="1"] .ex-body>*,html[data-lite="1"] .ex-body.sw-r>*,html[data-lit
 </section>
 
 <section id="view-member" class="view hidden" aria-live="polite"></section>
+<section id="view-anime" class="view hidden" aria-live="polite"></section>
+<section id="view-watch" class="view hidden" aria-live="polite">
+ <div class="wv-top">
+  <button class="icon-btn" type="button" data-do="route-back" aria-label="Back" title="Back"><i data-lucide="arrow-left"></i></button>
+  <div class="wv-crumb"><div class="eyebrow ic"><i data-lucide="play"></i>Watch</div><h2 id="wpTitle" class="ex-title"></h2></div>
+  <button class="icon-btn" type="button" data-do="route-copy" aria-label="Copy link" title="Copy link"><i data-lucide="link"></i></button>
+ </div>
+ <div class="wv-grid">
+  <div class="wv-main">
+   <div class="wp-stage" id="wpStage"></div>
+   <div class="wv-stepbar" id="wpStepbar" hidden>
+    <button class="btn small" type="button" id="wpPrev" data-wp-step="-1" aria-label="Previous episode"><i data-lucide="arrow-left"></i></button>
+    <div class="wv-now" id="wpNow"></div>
+    <button class="btn small" type="button" id="wpNext" data-wp-step="1" aria-label="Next episode"><i data-lucide="arrow-right"></i></button>
+   </div>
+   <div class="wv-ctrl">
+    <div class="seg wp-tabs" role="tablist" aria-label="Language">
+     <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true" title="Russian streaming is under maintenance. Check back soon.">RU · Maintenance</button>
+     <button class="seg-btn" type="button" role="tab" data-wp-tab="en" aria-pressed="false" aria-disabled="true">EN · Anivexa</button>
+    </div>
+    <div id="wpProvWrap" hidden><div class="wp-eps-label">Provider</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Provider"></div></div>
+    <div id="wpAudioWrap" hidden><div class="seg wp-audio" id="wpAudio" role="tablist" aria-label="Audio">
+     <button class="seg-btn" type="button" role="tab" data-wp-audio="sub" aria-pressed="false">SUB</button>
+     <button class="seg-btn" type="button" role="tab" data-wp-audio="dub" aria-pressed="false">DUB</button>
+    </div></div>
+    <div id="wpQualWrap" hidden><div class="wp-eps-label">Quality</div><div class="wp-eps" id="wpQuality" role="group" aria-label="Quality"></div></div>
+   </div>
+   <p class="wp-note" id="wpStatus" aria-live="polite"></p>
+   <p class="wp-note">Streams come from third-party providers. Availability may vary.</p>
+  </div>
+  <aside class="wv-side">
+   <div class="wv-card" id="wpEpsWrap" hidden><div class="wp-eps-label">Episodes</div><div class="wv-eplist" id="wpEps" role="group" aria-label="Episodes"></div></div>
+   <div class="wv-card wv-info" id="wvInfo" hidden></div>
+  </aside>
+ </div>
+</section>
 
 <footer><span>© 2026 KIROKU · YOUR ANIME ARCHIVE</span><span class="footer-right"><a href="https://t.me/kirokuBYilyabot" target="_blank" rel="noopener">Support</a><a href="https://t.me/naeci_NZ" target="_blank" rel="noopener">Report a bug</a><span>Made by Ilya · KIROKU ✦ <button class="easter-egg" data-do="easter" title="A tiny secret" aria-label="A tiny secret">?</button></span></span></footer>
 </main>
@@ -1624,23 +1768,6 @@ html[data-lite="1"] .ex-body>*,html[data-lite="1"] .ex-body.sw-r>*,html[data-lit
  <div class="modal-head"><div><div class="eyebrow" id="exModalKind">Anime</div><h2 id="exModalTitle">Title</h2></div><button class="close" data-close="exModal" aria-label="Close"><i data-lucide="x"></i></button></div>
  <div id="exModalBody"></div>
 </div></div>
-<div class="modal-backdrop" id="watchModal" role="dialog" aria-modal="true" aria-labelledby="wpTitle"><div class="modal watch-modal">
- <div class="modal-head"><div><div class="eyebrow ic"><i data-lucide="play"></i>Watch</div><h2 id="wpTitle">Title</h2></div><button class="close" data-close="watchModal" aria-label="Close"><i data-lucide="x"></i></button></div>
- <div class="seg wp-tabs" role="tablist" aria-label="Language">
-  <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true" title="Russian streaming is under maintenance. Check back soon.">RU · Maintenance</button>
-  <button class="seg-btn" type="button" role="tab" data-wp-tab="en" aria-pressed="false" aria-disabled="true">EN · Anivexa</button>
- </div>
- <div class="wp-stage" id="wpStage"></div>
- <div id="wpProvWrap" hidden><div class="wp-eps-label">Provider</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Provider"></div></div>
- <div id="wpAudioWrap" hidden><div class="seg wp-audio" id="wpAudio" role="tablist" aria-label="Audio">
-  <button class="seg-btn" type="button" role="tab" data-wp-audio="sub" aria-pressed="false">SUB</button>
-  <button class="seg-btn" type="button" role="tab" data-wp-audio="dub" aria-pressed="false">DUB</button>
- </div></div>
- <div id="wpEpsWrap" hidden><div class="wp-eps-label">Episodes</div><div class="wp-eps" id="wpEps" role="group" aria-label="Episodes"></div></div>
- <p class="wp-note" id="wpStatus" aria-live="polite"></p>
- <p class="wp-note">Streams come from third-party providers. Availability may vary.</p>
-</div></div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1736,9 +1863,11 @@ ENTRIES=ENTRIES.concat([
  ["AniList is busy right now. Please try again in a moment.","AniList сейчас перегружен. Попробуйте чуть позже.","AniList hozir band. Birozdan soʻng qayta urinib koʻring."],
  ["Already in this topic.","Уже в этой теме.","Bu mavzuda allaqachon bor."],
  ["Your boards are still loading. Try again in a moment.","Ваши доски ещё загружаются. Повторите через мгновение.","Taxtalaringiz hali yuklanmoqda. Birozdan soʻng urinib koʻring."]]);
-ENTRIES=ENTRIES.concat([["Watch","Смотреть","Koʻrish"],["Looking for players…","Ищем плееры…","Pleyerlar qidirilmoqda…"],["Loading stream…","Загружаем поток…","Oqim yuklanmoqda…"],["No players found for this title.","Для этого тайтла плееры не найдены.","Bu nom uchun pleyer topilmadi."],["Could not load players. Try again.","Не удалось загрузить плееры. Попробуйте снова.","Pleyerlarni yuklab boʻlmadi. Qayta urinib koʻring."],["Could not play this episode.","Не удалось воспроизвести серию.","Bu qismni ijro etib boʻlmadi."],["Retry","Повторить","Qayta urinish"],["Episodes","Серии","Qismlar"],["Episode","Серия","Qism"],["Not available for this title","Недоступно для этого тайтла","Bu nom uchun mavjud emas"],["Streams come from third-party providers. Availability may vary.","Потоки предоставляют сторонние сервисы. Доступность может меняться.","Oqimlar uchinchi tomon xizmatlaridan olinadi. Mavjudlik oʻzgarishi mumkin."],["RU · Maintenance","RU · На обслуживании","RU · Texnik ishlar"],["EN · Anivexa","EN · Anivexa","EN · Anivexa"],["Russian streaming is under maintenance. Check back soon.","Русская озвучка временно на обслуживании. Загляните позже.","Ruscha translyatsiya vaqtincha texnik ishlar tufayli ishlamayapti. Keyinroq qayta urinib koʻring."],["Provider","Провайдер","Provayder"],["This provider's format isn't supported yet.","Формат этого провайдера пока не поддерживается.","Bu provayder formati hali qoʻllab-quvvatlanmaydi."],["No English streams found for this title.","Английские потоки для этого тайтла не найдены.","Bu nom uchun inglizcha oqim topilmadi."]]);
+ENTRIES=ENTRIES.concat([["Watch","Смотреть","Koʻrish"],["Looking for players…","Ищем плееры…","Pleyerlar qidirilmoqda…"],["Loading stream…","Загружаем поток…","Oqim yuklanmoqda…"],["No players found for this title.","Для этого тайтла плееры не найдены.","Bu nom uchun pleyer topilmadi."],["Could not load players. Try again.","Не удалось загрузить плееры. Попробуйте снова.","Pleyerlarni yuklab boʻlmadi. Qayta urinib koʻring."],["Could not play this episode.","Не удалось воспроизвести серию.","Bu qismni ijro etib boʻlmadi."],["Retry","Повторить","Qayta urinish"],["Episodes","Серии","Qismlar"],["Episode","Серия","Qism"],["Not available for this title","Недоступно для этого тайтла","Bu nom uchun mavjud emas"],["Streams come from third-party providers. Availability may vary.","Потоки предоставляют сторонние сервисы. Доступность может меняться.","Oqimlar uchinchi tomon xizmatlaridan olinadi. Mavjudlik oʻzgarishi mumkin."],["RU · Maintenance","RU · На обслуживании","RU · Texnik ishlar"],["EN · Anivexa","EN · Anivexa","EN · Anivexa"],["Russian streaming is under maintenance. Check back soon.","Русская озвучка временно на обслуживании. Загляните позже.","Ruscha translyatsiya vaqtincha texnik ishlar tufayli ishlamayapti. Keyinroq qayta urinib koʻring."],["Provider","Провайдер","Provayder"],["This provider's format isn't supported yet.","Формат этого провайдера пока не поддерживается.","Bu provayder formati hali qoʻllab-quvvatlanmaydi."],["No English streams found for this title.","Английские потоки для этого тайтла не найдены.","Bu nom uchun inglizcha oqim topilmadi."],["Quality","Качество","Sifat"],["Auto","Авто","Avto"]]);
 ENTRIES=ENTRIES.concat([["Today","Сегодня","Bugun"],["Birthdays today","Именинники сегодня","Bugungi tugʻilgan kunlar"]]);
 ENTRIES=ENTRIES.concat([["Topics","Темы","Mavzular"],["Refresh","Обновить","Yangilash"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"]]);
+ENTRIES=ENTRIES.concat([["Previous episode","Предыдущая серия","Oldingi qism"],["Next episode","Следующая серия","Keyingi qism"],["Title page","Страница тайтла","Nom sahifasi"],["Link copied.","Ссылка скопирована.","Havola nusxalandi."]]);
+ENTRIES=ENTRIES.concat([["Anime","Аниме","Anime"],["Synopsis","Сюжет","Qisqacha mazmun"],["Cast","Персонажи и сэйю","Aktyorlar"],["Relations","Связанные тайтлы","Bogʻliq nomlar"],["Recommendations","Рекомендации","Tavsiyalar"],["Trailer","Трейлер","Treyler"],["Hide trailer","Скрыть трейлер","Treylerni yashirish"],["This title could not be found.","Этот тайтл не найден.","Bu nom topilmadi."],["MAIN","ГЛАВНЫЙ","ASOSIY"],["SUPPORTING","ВТОРОЙ ПЛАН","IKKINCHI DARAJALI"],["BACKGROUND","ФОН","FON"],["Winter","Зима","Qish"],["Spring","Весна","Bahor"],["Summer","Лето","Yoz"],["Fall","Осень","Kuz"],["Sequel","Продолжение","Davomi"],["Prequel","Приквел","Oldingi qism"],["Side story","Сайд-стори","Yon hikoya"],["Spin-off","Спин-офф","Spin-off"],["Adaptation","Адаптация","Moslashuv"],["Alternative","Альтернатива","Muqobil"],["Summary","Краткий пересказ","Qisqacha"],["Other","Другое","Boshqa"],["Source","Первоисточник","Manba"],["Parent","Основная история","Asosiy hikoya"],["Compilation","Компиляция","Toʻplam"],["Contains","Содержит","Oʻz ichiga oladi"],["Studio","Студия","Studiya"]]);
 var EX={ru:new Map(),uz:new Map()};
 ENTRIES.forEach(function(e){EX.ru.set(e[0],e[1]);EX.uz.set(e[0],e[2]);});
 function plRu(n,a,b,c){n=Math.abs(n);var m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20))?b:c;}
@@ -1768,6 +1897,8 @@ P(/^Replace your current list of (\d+) with (\d+) imported gems\?$/,"Замен�
 P(/^Delete “(.+)” and all its characters\?$/,"Удалить «$1» и всех её персонажей?","«$1» va undagi barcha personajlar oʻchirilsinmi?");
 P(/^Remove (.+) from this topic\?$/,"Убрать «$1» из этой темы?","«$1» ni bu mavzudan olib tashlaymizmi?");
 P(/^(\d+) episodes?$/,function(m){return m[1]+" "+plRu(+m[1],"серия","серии","серий");},"$1 ta qism");
+P(/^Episode (\d+(?:\.\d+)?)$/,"Серия $1","$1-qism");
+P(/^(\d+) min$/,"$1 мин","$1 daq");
 P(/^(\d+) chapters?$/,function(m){return m[1]+" "+plRu(+m[1],"глава","главы","глав");},"$1 ta bob");
 P(/^(.+) added to “(.+)”\.$/,"«$1» добавлен в тему «$2».","«$1» «$2» mavzusiga qoʻshildi.");
 var SH={ru:{"Anime ranking":"Рейтинг аниме","Character boards":"Доски персонажей","Achievements":"Достижения"},uz:{"Anime ranking":"Anime reytingi","Character boards":"Personaj taxtalari","Achievements":"Yutuqlar"}};
@@ -2265,7 +2396,7 @@ function renderMemberList(){
 }
 function renderMember(){
  const root=$("view-member");if(!root)return;
- const back=`<div class="mp-back"><button class="btn small" type="button" data-do="member-back"><i data-lucide="arrow-left"></i> Back</button></div>`;
+ const back=`<div class="mp-back"><button class="icon-btn" type="button" data-do="member-back" aria-label="Back" title="Back"><i data-lucide="arrow-left"></i></button></div>`;
  const p=personFor(state.memberId);
  if(!p){root.innerHTML=back+'<div class="empty">This member could not be found.</div>';icons();return;}
  const u=p.user,sh=u.sharing,name=u.display_name||u.username,self=!!p.self,data=memberLab(p);
@@ -2296,7 +2427,7 @@ function renderMember(){
  const achSec=sh.share_trophies?`<div class="kx-trophies wide">${KX_TROPHIES.map((t,i)=>achCardHTML(t,i,data.trophies[t.id],false)).join("")}</div>`:'<div class="empty mp-private"><i data-lucide="lock"></i> This member keeps achievements private.</div>';
  root.innerHTML=back+
   (self?'<div class="mp-note"><i data-lucide="eye"></i><span>This is how other members see your profile. Change it in Profile → Visibility.</span></div>':"")+
-  `<div class="mp-hero"><div class="mp-av">${avatarInner(u)}</div><div class="mp-info"><span class="mp-role${u.role==="admin"?" dev":""}">${role}</span><h2 class="mp-name">${esc(name)}${devBadge(u)}</h2><div class="mp-handle">@${esc(u.username)}</div>${u.bio?`<p class="mp-bio">${esc(u.bio)}</p>`:""}<div class="mp-actions"><button class="btn small" type="button" data-do="share-profile"><i data-lucide="link"></i> Copy link</button></div></div></div>`+
+  `<div class="mp-hero"><div class="mp-av">${avatarInner(u)}</div><div class="mp-info"><span class="mp-role${u.role==="admin"?" dev":""}">${role}</span><h2 class="mp-name">${esc(name)}${devBadge(u)}</h2><div class="mp-handle">@${esc(u.username)}</div>${u.bio?`<p class="mp-bio">${esc(u.bio)}</p>`:""}<div class="mp-actions"><button class="icon-btn" type="button" data-do="share-profile" aria-label="Copy link" title="Copy link"><i data-lucide="link"></i></button></div></div></div>`+
   `<div class="pf-stats mp-stats">${stats}</div>`+
   `<div class="section-title"><div><div class="eyebrow ic"><i data-lucide="layers"></i>Archive</div><h2>Anime ranking</h2></div></div>${animeSec}`+
   `<section class="kx-panel"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="users"></i>Characters</div><h3>Character tierlist</h3></div></div>${boardSec}</section>`+
@@ -2365,7 +2496,9 @@ async function loadAccount(session, welcome){
   state.user=profileToUser(profile);
   await loadOwnList();
   document.body.classList.remove("locked");$("loginGate").style.display="none";
-  loadTheme();updateUserButton();renderAll();showView("home");
+  const bootRoute=krParse(location.hash); // read BEFORE showView() strips route hashes
+  loadTheme();updateUserButton();renderAll();
+  if(bootRoute){state.lastMain="home";krOpen(bootRoute,{replace:true});}else showView("home");
   await Promise.allSettled([refreshFriendLists(),startRealtime()]);
   if(typeof kxLoadExtraData==="function")await kxLoadExtraData();
   kxRenderAll();syncSharingUI();renderCommunityBoard();openFromHash();
@@ -2502,8 +2635,8 @@ function visibleEntries(list){
 function adoptHTML(it, opts){
  const owned = opts.owned && opts.owned.has(String(it.title).toLowerCase());
  return owned
-  ? `<div class="card-actions"><button class="icon-btn" data-watch-title="${esc(it.title)}" title="Watch" aria-label="Watch"><i data-lucide="play"></i></button><button class="btn small" disabled><i data-lucide="check"></i> In your list</button></div>`
-  : `<div class="card-actions"><button class="icon-btn" data-watch-title="${esc(it.title)}" title="Watch" aria-label="Watch"><i data-lucide="play"></i></button><button class="btn small primary" data-act="adopt" data-id="${esc(it.id)}"><i data-lucide="plus"></i> Add to my list</button></div>`;
+  ? `<div class="card-actions"><button class="icon-btn" data-watch-title="${esc(it.title)}" title="Watch" aria-label="Watch"><i data-lucide="play"></i></button><button class="btn small icon-only" disabled aria-label="In your list" title="In your list"><i data-lucide="check"></i></button></div>`
+  : `<div class="card-actions"><button class="icon-btn" data-watch-title="${esc(it.title)}" title="Watch" aria-label="Watch"><i data-lucide="play"></i></button><button class="btn small primary icon-only" data-act="adopt" data-id="${esc(it.id)}" aria-label="Add to my list" title="Add to my list"><i data-lucide="plus"></i></button></div>`;
 }
 
 function statusLabel(status){return ({watching:"Watching now",completed:"Completed",plan_to_watch:"Plan to watch",dropped:"Dropped",on_hold:"On hold"})[status]||"Plan to watch";}
@@ -2814,16 +2947,26 @@ function importList(event){
 }
 
 /* ---------------- Views & navigation ---------------- */
-const VIEW_ORDER = ["home","explore","builder","features","profile","member"];
+const VIEW_ORDER = ["home","explore","builder","features","profile","member","anime","watch"];
+// Routes (#/watch/:anilistId/:episode, #/anime/:anilistId). "cur" = the route being shown; see krOpen().
+const KR = {cur:null, resolving:false, title0:document.title};
 let viewToken = 0;
 const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function showView(name, force){
  if (!state.user && !force) { showToast("Log in to enter KIROKU."); return; }
  const prev = state.view, target = $("view-" + name), current = document.querySelector(".view:not(.hidden)");
  state.view = name;
- // A member page keeps the tab you came from highlighted.
- if (name !== "member") { state.lastMain = name; if (/^#u\//.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
- state.tabView = name === "member" ? (state.lastMain || "home") : name;
+ // Leaving the Watch page for ANY reason (tab, Back, logout, another route) stops playback right here.
+ if (prev === "watch" && name !== "watch" && typeof wpTeardown === "function") wpTeardown();
+ if (prev === "anime" && name !== "anime" && typeof kaTeardown === "function") kaTeardown();
+ // Member / title / watch pages are "sub-pages": they keep the tab you came from highlighted.
+ const sub = name === "member" || name === "anime" || name === "watch";
+ if (!sub) {
+  state.lastMain = name; KR.cur = null;
+  if (document.title !== KR.title0) document.title = KR.title0;
+  if (/^#u\//.test(location.hash) || /^#\/(watch|anime)\//.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+ }
+ state.tabView = sub ? (state.lastMain || "home") : name;
  document.querySelectorAll(".nav-link,.tab").forEach(l => l.classList.toggle("active", l.dataset.view === state.tabView));
  document.body.classList.toggle("rankings-view", name === "builder");
  $("fab").classList.toggle("hidden", name !== "home");
@@ -2841,6 +2984,8 @@ function showView(name, force){
   }
   if (name === "profile") renderProfile();
   if (name === "member") renderMember();
+  if (name === "watch" && typeof wpLoad === "function") wpLoad();
+  if (name === "anime" && typeof kaEnter === "function") kaEnter();
   if (name === "explore") exEnter();
   if (name === "home" || name === "builder") renderAll();
  };
@@ -2887,7 +3032,6 @@ function openModal(id){
 }
 function closeModal(id){ const m=$(id);if(m)closeModalNode(m); }
 function closeModalNode(m){
- if(m.id==="watchModal"&&typeof wpTeardown==="function")wpTeardown();
  const url=m.dataset&&m.dataset.objectUrl;
  if(url){URL.revokeObjectURL(url);m.dataset.objectUrl="";}
  m.classList.remove("open");
@@ -3255,6 +3399,8 @@ document.addEventListener("click", e => {
  switch (t.dataset.do) {
   case "add": openCardEditor(); break;
   case "member-back": memberBack(); break;
+  case "route-back": krBack(); break;
+  case "route-copy": krCopy(); break;
   case "view-self": openMember(state.user.id); break;
   case "share-profile": copyProfileLink(); break;
   case "export": exportList(); break;
@@ -3901,15 +4047,19 @@ function exOwnedSets(){
 }
 const exIsOwned=(it,sets)=>{if(!it||it.kind==="CHAR")return false;sets=sets||exOwnedSets();return sets.titles.has(it.title.toLowerCase())||(!!it.alt&&sets.titles.has(it.alt.toLowerCase()));};
 function exRefreshOwned(){
- const root=$("view-explore");if(!root||!exStore.size)return;
+ if(!exStore.size)return;
  const sets=exOwnedSets();
- root.querySelectorAll(".ex-card[data-key],.ex-spot[data-key]").forEach(el=>{
+ [$("view-explore"),$("view-anime")].forEach(root=>{if(!root)return;
+ root.querySelectorAll(".ex-card[data-key],.ex-spot[data-key],.ka-hero[data-key]").forEach(el=>{
   const it=exStore.get(el.dataset.key);if(!it||it.kind==="CHAR")return;
   const on=exIsOwned(it,sets);
   if(el.classList.contains("is-added")===on)return;
   el.classList.toggle("is-added",on);
   const b=el.querySelector(".ex-add");
   if(b){const t=tx(on?"In your list":"Add to my list");b.setAttribute("aria-label",t);b.title=t;}
+  const kb=el.querySelector(".ka-add");if(kb)kb.disabled=on;
+  const ks=el.querySelector("#kaStatus");if(ks)ks.disabled=on;
+ });
  });
  exSyncModalState();
 }
@@ -4158,7 +4308,11 @@ function exInit(){
   if(el.dataset.exScroll){const strip=el.closest(".ex-rail").querySelector(".ex-strip");strip.scrollBy({left:Number(el.dataset.exScroll)*strip.clientWidth*.85,behavior:isLite()?"auto":"smooth"});return;}
   if(el.hasAttribute("data-ex-retry")){exReload();return;}
   if(el.dataset.exTier!==undefined){document.querySelectorAll("#exTierPick [data-ex-tier]").forEach(b=>b.setAttribute("aria-pressed",b===el?"true":"false"));return;}
-  if(el.dataset.exOpen){exOpen(el.dataset.exOpen);return;}
+  if(el.dataset.exOpen){
+   const it=exStore.get(el.dataset.exOpen);
+   if(it&&it.kind==="ANIME"){krOpen({type:"anime",id:it.id});return;} // quick actions (+ add, play) on the cards are untouched
+   exOpen(el.dataset.exOpen);return;
+  }
   if(el.dataset.exAdd!==undefined){
    const inModal=!!el.closest("#exModal"),it=inModal?exCur:exStore.get(el.dataset.exAdd);
    if(!it)return;
@@ -4177,7 +4331,11 @@ function exInit(){
    RU · Kodik is intentionally OFF: the tab is shown but permanently disabled
    ("under maintenance"). It never calls the backend and there is no fake/broken
    playback attempt — Russian streaming returns in a later update. */
-const WP={tok:0,hls:null,hlsP:null,item:null,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:""};
+const KA={tok:0,id:0};
+const WP={tok:0,hls:null,hlsP:null,id:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0};
+// sessionStorage can throw (private mode, blocked storage) — every access is guarded and the player works without it.
+const wpSS={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
+WP.qPref=Number(wpSS.get("kiroku_wp_q"))||0; // preferred quality height (0 = Auto), kept across episodes in this session
 const WP_HLS_SRC="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
 const WP_RESOLVE_Q="query($id:Int,$s:String){Media(id:$id,search:$s,type:ANIME){id idMal title{romaji english}}}";
 function wpLoadHls(){
@@ -4186,9 +4344,9 @@ function wpLoadHls(){
  WP.hlsP=new Promise(ok=>{const s=document.createElement("script");s.src=WP_HLS_SRC;s.onload=()=>ok(window.Hls||null);s.onerror=()=>{WP.hlsP=null;ok(null);};document.head.appendChild(s);});
  return WP.hlsP;
 }
-// Stops everything: in-flight requests (token), the HLS instance and the <video> element.
-function wpTeardown(){
- WP.tok++;
+// Silences and empties the player area. A detached <video> can keep playing audio, so media is
+// paused/cleared and iframes are pointed at about:blank BEFORE the element is removed.
+function wpClearStage(){
  if(WP.hls){try{WP.hls.destroy();}catch(e){}WP.hls=null;}
  const st=$("wpStage");
  if(st){
@@ -4196,18 +4354,79 @@ function wpTeardown(){
   st.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});
   st.innerHTML="";
  }
+}
+// Stops everything: in-flight requests (token), the HLS instance and the <video>/<iframe>. Runs whenever the
+// Watch page is left, reloaded or replaced, so audio can never continue in the background.
+function wpTeardown(){
+ WP.tok++;
+ wpClearStage();
  const eps=$("wpEps");if(eps)eps.innerHTML="";
  const provs=$("wpProviders");if(provs)provs.innerHTML="";
  const s=$("wpStatus");if(s)s.textContent="";
+ const info=$("wvInfo");if(info){info.innerHTML="";info.hidden=true;}
+ const t=$("wpTitle");if(t)t.textContent="";
+ const sb=$("wpStepbar");if(sb)sb.hidden=true;
+ wpQualHide();
  $("wpEpsWrap").hidden=true;$("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
  WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;WP.embed="";
 }
-function wpMsg(html){const st=$("wpStage");if(st){st.innerHTML=`<div class="wp-msg">${html}</div>`;icons();}}
+/* ---- Quality control: only for streams played by KIROKU's own <video> (hls.js levels, or several mp4 sources).
+   Embeds (iframe) have their own player, which owns quality — nothing is shown for them. ---- */
+function wpQualHide(){
+ WP.qPick=null;
+ const w=$("wpQualWrap"),b=$("wpQuality");
+ if(b)b.innerHTML="";if(w)w.hidden=true;
+}
+// opts: [{key,label}], active: key. Needs at least 2 options, otherwise there is nothing to choose.
+function wpQualShow(opts,active,onPick){
+ const w=$("wpQualWrap"),b=$("wpQuality");if(!w||!b)return;
+ if(!opts||opts.length<2){wpQualHide();return;}
+ WP.qPick=onPick;
+ b.innerHTML=opts.map(o=>`<button class="wp-ep" type="button" data-wp-q="${esc(o.key)}" aria-pressed="${String(o.key)===String(active)}">${o.key==="auto"?esc(tx("Auto")):esc(o.label)}</button>`).join("");
+ w.hidden=false;
+}
+function wpQualMark(key){document.querySelectorAll("#wpQuality [data-wp-q]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wpQ===String(key))));}
+function wpQualSave(h){WP.qPref=h||0;wpSS.set("kiroku_wp_q",String(WP.qPref));}
+// hls.js: Auto + one entry per level (label = height; bitrate is added only if two levels share a height).
+function wpHlsQuality(h){
+ const lv=Array.isArray(h.levels)?h.levels:[];
+ if(lv.length<2){wpQualHide();return;}
+ const order=lv.map((l,i)=>({i,h:Number(l.height)||0,b:Number(l.bitrate)||0})).sort((a,b)=>(b.h-a.h)||(b.b-a.b));
+ const dup=new Set(),seen=new Set();order.forEach(o=>{const k=o.h||("b"+o.b);if(seen.has(k))dup.add(k);seen.add(k);});
+ const label=o=>{const k=o.h||("b"+o.b),base=o.h?o.h+"p":(o.b?Math.round(o.b/1000)+" kbps":"Level "+(o.i+1));return dup.has(k)&&o.h&&o.b?base+" · "+Math.round(o.b/1000)+"k":base;};
+ const opts=[{key:"auto",label:"Auto"}].concat(order.map(o=>({key:String(o.i),label:label(o),h:o.h})));
+ // restore the session's choice if this stream has a level of that height; otherwise stay on Auto
+ let active="auto";
+ if(WP.qPref){const hit=order.find(o=>o.h===WP.qPref);if(hit){active=String(hit.i);try{h.currentLevel=hit.i;}catch(e){}}}
+ wpQualShow(opts,active,key=>{
+  if(!WP.hls||WP.hls!==h)return;
+  if(key==="auto"){h.currentLevel=-1;wpQualSave(0);}
+  else{h.currentLevel=Number(key);const o=opts.find(x=>x.key===key);wpQualSave(o&&o.h||0);}
+ });
+}
+// mp4: only when several mp4 sources with different heights were returned for the episode.
+function wpMp4Quality(list,cur,v){
+ const mp4=list.filter(x=>x&&x.format==="mp4"&&(parseInt(x.quality,10)||0)>0);
+ const byH=new Map();mp4.forEach(x=>{const h=parseInt(x.quality,10);if(!byH.has(h))byH.set(h,x);});
+ if(byH.size<2){wpQualHide();return;}
+ const hs=[...byH.keys()].sort((a,b)=>b-a);
+ const curH=parseInt(cur.quality,10)||0;
+ wpQualShow(hs.map(h=>({key:String(h),label:h+"p",h})),String(curH),key=>{
+  const target=byH.get(Number(key));if(!target||!v.isConnected)return;
+  const t=v.currentTime,paused=v.paused;
+  v.src=target.url;
+  v.addEventListener("loadedmetadata",()=>{try{if(t>0)v.currentTime=t;}catch(e){}if(!paused){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}},{once:true});
+  wpQualSave(Number(key));
+ });
+}
+function wpMsg(html){const st=$("wpStage");if(st){wpClearStage();wpQualHide();st.innerHTML=`<div class="wp-msg">${html}</div>`;icons();}}
 function wpLoading(text){wpMsg(`<div class="wp-spin"></div><span>${esc(tx(text))}</span>`);}
-function wpFail(text,retry){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<button class="btn small" type="button" data-wp-retry>${tx("Retry")}</button>`:""}`);}
+function wpFail(text,retry,attr){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<button class="btn small" type="button" ${attr||"data-wp-retry"}>${tx("Retry")}</button>`:""}`);}
+// A single episode failed (no streams / unsupported format / every stream errored): message + retry inside the player.
+function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(text,true,"data-wp-retry-ep");}
 // RU is permanently disabled (maintenance); EN is enabled once providers were found.
 function wpTabs(enAvail){
- document.querySelectorAll("#watchModal [data-wp-tab]").forEach(b=>{
+ document.querySelectorAll("#view-watch [data-wp-tab]").forEach(b=>{
   const l=b.dataset.wpTab,ok=l==="en"&&enAvail;
   b.setAttribute("aria-pressed",String(ok));
   b.setAttribute("aria-disabled",String(!ok));
@@ -4222,9 +4441,9 @@ function wpRenderProviders(){
 }
 function wpRenderAudio(){
  const p=wpCurProvider(),wrap=$("wpAudioWrap");
- const has={sub:!!(p&&p.sub.length),dub:!!(p&&p.dub.length)};
- if(!has.sub||!has.dub){wrap.hidden=true;return;} // nothing to pick when only one exists
- wrap.hidden=false;
+ if(!p){wrap.hidden=true;return;}
+ const has={sub:!!p.sub.length,dub:!!p.dub.length};
+ wrap.hidden=false; // both buttons stay visible so it is clear what exists; a missing one is disabled
  document.querySelectorAll("#wpAudio [data-wp-audio]").forEach(b=>{
   const a=b.dataset.wpAudio;
   b.setAttribute("aria-pressed",String(a===WP.audio));
@@ -4236,37 +4455,52 @@ function wpRenderEpisodes(){
  WP.eps=(p&&p[WP.audio]&&p[WP.audio].length)?p[WP.audio]:(p?(p.sub.length?(WP.audio="sub",p.sub):(WP.audio="dub",p.dub)):[]);
  wpRenderAudio();
  const bar=$("wpEps");
- if(!WP.eps||!WP.eps.length){$("wpEpsWrap").hidden=true;wpFail("No English streams found for this title.",false);return;}
+ if(!WP.eps||!WP.eps.length){$("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;wpFail("No English streams found for this title.",false);return;}
  $("wpEpsWrap").hidden=false;
- bar.innerHTML=WP.eps.map((e,i)=>`<button class="wp-ep" type="button" data-wp-ep="${i}" aria-pressed="false" aria-label="${esc(tx("Episode"))} ${e.number||i+1}">${e.number||i+1}</button>`).join("");
- wpPick(0);
+ bar.innerHTML=WP.eps.map((e,i)=>`<button class="wp-ep" type="button" data-wp-ep="${i}" aria-pressed="false" aria-label="${esc(tx("Episode "+(e.number||i+1)))}"${e.title?` title="${esc(e.title)}"`:""}>${e.number||i+1}</button>`).join("");
+ // start on the episode from the link / the one being watched (kept when provider or audio changes); otherwise the first
+ let i=0;
+ if(WP.want){const j=WP.eps.findIndex(e=>Number(e.number)===WP.want);if(j>=0)i=j;}
+ wpPick(i);
 }
-async function wpOpen(item){
- WP.item=item;
- $("wpTitle").textContent=item.title||"";
+const WV_Q="query($id:Int){Media(id:$id,type:ANIME){id idMal title{romaji english native} coverImage{large} format status episodes seasonYear startDate{year} averageScore genres}}";
+// Cover + title + meta for the side card. Purely cosmetic: if AniList is slow or down, playback is unaffected.
+async function wvMeta(id,tok){
+ try{
+  const d=await exGql(WV_Q,{id});
+  if(tok!==WP.tok)return;
+  const m=d&&d.Media;if(!m)return;
+  const it=exMediaItem(m),t=m.title||{};
+  const title=it.title,img=cleanImg(it.image);
+  $("wpTitle").textContent=title;
+  try{document.title=title+" · KIROKU";}catch(e){}
+  const info=$("wvInfo");
+  info.innerHTML=`<div class="wv-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">`:""}</div>
+   <div class="wv-meta"><b class="ex-title">${esc(title)}</b>${t.native?`<small class="ex-title">${esc(t.native)}</small>`:""}<div class="chip-row">${exChipsHTML(it)}</div><button class="btn small" type="button" data-kr-anime="${esc(String(m.id))}"><i data-lucide="eye"></i> Title page</button></div>`;
+  info.hidden=false;icons();
+ }catch(e){}
+}
+async function wpLoad(){
  wpTeardown();
- const tok=WP.tok;
- openModal("watchModal");
+ const tok=WP.tok,id=WP.id;
+ if(!id)return;
+ const cached=exStore.get("ANIME:"+id);
+ $("wpTitle").textContent=(cached&&cached.title)||"";
  wpTabs(false);
  wpLoading("Looking for players…");
+ wvMeta(id,tok);
  try{
-  let anilistId=item.anilistId;
-  if(!anilistId){ // library cards, or Explore items cached before v4.5
-   try{
-    const d=await exGql(WP_RESOLVE_Q,{s:item.title});
-    const m=d&&d.Media;if(m)anilistId=m.id;
-   }catch(e){}
-   if(tok!==WP.tok)return;
-  }
-  if(!anilistId)throw new Error("no anilist id");
-  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId}});
+  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id}});
   if(tok!==WP.tok)return;
   if(error||!data)throw error||new Error("empty");
   const providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&(p.sub?.length||p.dub?.length)):[];
   WP.providers=providers;
   wpTabs(providers.length>0);
   if(!providers.length){wpFail("No English streams found for this title.",false);return;}
-  WP.provider=providers[0].slug;
+  // last choices of this browser session (sessionStorage may be unavailable — then simply the defaults)
+  const sp=wpSS.get("kiroku_wp_prov"),sa=wpSS.get("kiroku_wp_audio");
+  WP.provider=(providers.find(p=>p.slug===sp)||providers[0]).slug;
+  if(sa==="sub"||sa==="dub")WP.audio=sa;
   wpRenderProviders();
   wpRenderEpisodes();
  }catch(e){
@@ -4277,24 +4511,38 @@ async function wpOpen(item){
 }
 function wpSelectProvider(slug){
  if(slug===WP.provider||!WP.providers||!WP.providers.some(p=>p.slug===slug))return;
- WP.provider=slug;WP.audio="sub";
+ WP.provider=slug;wpSS.set("kiroku_wp_prov",slug);
  wpRenderProviders();
  wpRenderEpisodes();
 }
 function wpSelectAudio(a){
  const p=wpCurProvider();if(!p||a===WP.audio||!p[a]||!p[a].length)return;
- WP.audio=a;
+ WP.audio=a;wpSS.set("kiroku_wp_audio",a);
  wpRenderEpisodes();
 }
+// Highlights the episode, updates the prev/next bar and keeps the address bar shareable.
+// replaceState (not pushState): changing episodes never piles up history, so Back leaves the Watch page in one press.
+function wpSyncEp(i,e){
+ document.querySelectorAll("#wpEps .wp-ep").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wpEp==String(i))));
+ const cur=document.querySelector("#wpEps .wp-ep[aria-pressed=true]"),box=$("wpEps");
+ if(cur&&box)box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2+cur.offsetHeight/2); // scrolls the list only, never the page
+ const n=e.number||i+1;
+ $("wpStepbar").hidden=false;
+ $("wpNow").innerHTML=`<b>${esc(tx("Episode "+n))}</b>${e.title?` <small class="ex-title">· ${esc(e.title)}</small>`:""}`;
+ $("wpPrev").disabled=i<=0;$("wpNext").disabled=i>=WP.eps.length-1;
+ if(KR.cur&&KR.cur.type==="watch"&&state.view==="watch"){
+  KR.cur.ep=n;
+  try{history.replaceState(history.state,"","#/watch/"+WP.id+"/"+n);}catch(_){}
+ }
+}
+function wpStep(d){const i=WP.ep+d;if(WP.eps&&i>=0&&i<WP.eps.length)wpPick(i);}
 async function wpPick(i){
  const eps=WP.eps,e=eps&&eps[i];if(!e)return;
- const tok=WP.tok;WP.ep=i;
- document.querySelectorAll("#wpEps .wp-ep").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wpEp==String(i))));
- const cur=document.querySelector("#wpEps .wp-ep[aria-pressed=true]");if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
+ const tok=WP.tok;WP.ep=i;WP.want=Number(e.number)||0;
+ wpSyncEp(i,e);
  const st=$("wpStage"),status=$("wpStatus");
- st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video>';
- status.textContent=tx("Loading stream…");
- if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
+ status.textContent="";
+ wpLoading("Loading stream…"); // also silences whatever was playing before
  try{
   const {data,error}=await db.functions.invoke("get-players",{body:{episodeId:e.id}});
   if(tok!==WP.tok)return;
@@ -4305,13 +4553,18 @@ async function wpPick(i){
   WP.embed=embed?embed.url:"";
   if(!supported.length){
    if(WP.embed){wpShowEmbed(WP.embed,status);return;}
-   status.textContent=tx("This provider's format isn't supported yet.");return;
+   wpFailEp("This provider's format isn't supported yet.");return; // e.g. dash/other: reported, never bypassed
   }
+  st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video>';
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
   const sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
+  if(WP.qPref&&sorted[0]&&sorted[0].format==="mp4"){ // honour the quality picked earlier in this session
+   const j=sorted.findIndex(x=>x.format==="mp4"&&(parseInt(x.quality,10)||0)===WP.qPref);
+   if(j>0)sorted.unshift(sorted.splice(j,1)[0]);
+  }
   await wpTryStreams(sorted,0,tok,status);
  }catch(err){
-  if(tok===WP.tok)status.textContent=tx("Could not play this episode.");
+  if(tok===WP.tok)wpFailEp("Could not play this episode.");
  }
 }
 // Tries each candidate stream in priority order; a fatal HLS error or a native <video> error
@@ -4319,7 +4572,8 @@ async function wpPick(i){
 // Shows a provider's own player page. Sandboxed on purpose: no allow-top-navigation and no
 // allow-popups, so nothing inside can redirect KIROKU to another site or open pop-up ads.
 function wpShowEmbed(url,status){
- if(!/^https:\/\//i.test(url)){status.textContent=tx("Could not play this episode.");return;}
+ wpQualHide(); // the provider's own player owns quality for embeds
+ if(!/^https:\/\//i.test(url)){wpFailEp("Could not play this episode.");return;}
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  const st=$("wpStage");
  st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}v.removeAttribute("src");});
@@ -4336,11 +4590,12 @@ async function wpTryStreams(list,idx,tok,status){
  const s=list[idx];
  if(!s){ // every direct stream failed — fall back to the provider's own player page, if it has one
   if(WP.embed){wpShowEmbed(WP.embed,status);return;}
-  status.textContent=tx("Could not play this episode.");return;
+  wpFailEp("Could not play this episode.");return;
  }
  const v=$("wpVideo");if(!v)return;
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  v.removeAttribute("src");try{v.load();}catch(_){}
+ wpQualHide();
  document.querySelectorAll("#wpVideo track").forEach(t=>t.remove());
  (s.subtitles||[]).filter(t=>t.format==="vtt").forEach((t,i)=>{
   const tr=document.createElement("track");
@@ -4355,34 +4610,228 @@ async function wpTryStreams(list,idx,tok,status){
    const h=new H({enableWorker:true});WP.hls=h;
    let fell=false;
    h.on(H.Events.ERROR,(_,det)=>{if(det&&det.fatal&&tok===WP.tok&&!fell){fell=true;try{h.destroy();}catch(_){}WP.hls=null;next();}});
+   h.on(H.Events.MANIFEST_PARSED,()=>{if(tok===WP.tok&&WP.hls===h)wpHlsQuality(h);});
    h.loadSource(s.url);h.attachMedia(v);
   }else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=s.url;}
   else{next();return;}
- }else v.src=s.url;
+ }else{v.src=s.url;wpMp4Quality(list,s,v);}
  v.onerror=()=>{if(tok===WP.tok)next();};
  status.textContent="";
  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
 }
 function wpInit(){
  document.addEventListener("click",e=>{
-  const k=e.target.closest("[data-watch-key],[data-watch-title],[data-wp-tab],[data-wp-provider],[data-wp-audio],[data-wp-ep],[data-wp-retry]");
+  const k=e.target.closest("[data-watch-key],[data-watch-title],[data-wp-tab],[data-wp-provider],[data-wp-audio],[data-wp-ep],[data-wp-step],[data-wp-retry],[data-wp-retry-ep],[data-wp-q],[data-kr-anime]");
   if(!k)return;
-  if(k.dataset.watchKey){
+  if(k.dataset.watchKey){ // Explore card / detail: AniList id is already known
    const it=exStore.get(k.dataset.watchKey);if(!it)return;
-   wpOpen({anilistId:it.id,title:it.alt||it.title});return;
+   krOpen({type:"watch",id:it.id});return;
   }
-  if(k.dataset.watchTitle!==undefined){wpOpen({title:k.dataset.watchTitle});return;}
-  if(k.dataset.wpTab){
-   if(k.dataset.wpTab!=="en"||k.getAttribute("aria-disabled")==="true")return; // RU stays disabled on purpose
-   return;
-  }
+  if(k.dataset.watchTitle!==undefined){krWatchTitle(k.dataset.watchTitle);return;} // library cards: only a title
+  if(k.dataset.krAnime){krOpen({type:"anime",id:Number(k.dataset.krAnime)});return;}
+  if(k.dataset.wpTab){return;} // RU stays disabled on purpose; EN is informational
   if(k.dataset.wpProvider){wpSelectProvider(k.dataset.wpProvider);return;}
   if(k.dataset.wpAudio){if(k.getAttribute("aria-disabled")==="true")return;wpSelectAudio(k.dataset.wpAudio);return;}
+  if(k.dataset.wpQ!==undefined){if(WP.qPick){WP.qPick(k.dataset.wpQ);wpQualMark(k.dataset.wpQ);}return;}
   if(k.dataset.wpEp!==undefined){wpPick(Number(k.dataset.wpEp));return;}
-  if(k.hasAttribute("data-wp-retry")&&WP.item)wpOpen(WP.item);
+  if(k.dataset.wpStep!==undefined){wpStep(Number(k.dataset.wpStep));return;}
+  if(k.hasAttribute("data-wp-retry-ep")){wpPick(WP.ep);return;}
+  if(k.hasAttribute("data-wp-retry")&&WP.id)wpLoad();
  });
 }
 wpInit();
+
+/* ---------------- Anime title page (#/anime/:id) ----------------
+   One AniList request (cached by exGql). id AND idMal are always requested. Relation / recommendation cards are the
+   normal Explore cards (exCardHTML), so their quick actions and click-through work exactly like Explore. */
+const KA_CARD="id idMal type title{romaji english} coverImage{large} format status episodes seasonYear startDate{year} averageScore genres isAdult";
+const KA_Q="query($id:Int){Media(id:$id,type:ANIME){id idMal type title{romaji english native} coverImage{extraLarge large} bannerImage format status episodes duration season seasonYear startDate{year} averageScore popularity genres isAdult description(asHtml:false) studios(isMain:true){nodes{name}} trailer{id site} "
+ +"relations{edges{relationType(version:2) node{"+KA_CARD+"}}} recommendations(perPage:12,sort:RATING_DESC){nodes{mediaRecommendation{"+KA_CARD+"}}} "
+ +"characters(perPage:12,sort:[ROLE,RELEVANCE,FAVOURITES_DESC]){edges{role node{id name{full native} image{large}} jp:voiceActors(language:JAPANESE){id name{full native} image{large}} en:voiceActors(language:ENGLISH){id name{full} image{large}}}}}}";
+const KA_REL={SEQUEL:"Sequel",PREQUEL:"Prequel",SIDE_STORY:"Side story",SPIN_OFF:"Spin-off",ADAPTATION:"Adaptation",ALTERNATIVE:"Alternative",SUMMARY:"Summary",CHARACTER:"Character",SOURCE:"Source",PARENT:"Parent",COMPILATION:"Compilation",CONTAINS:"Contains",OTHER:"Other"};
+const KA_ROLE={MAIN:"MAIN",SUPPORTING:"SUPPORTING",BACKGROUND:"BACKGROUND"};
+const KA_BAR='<div class="wv-top"><button class="icon-btn" type="button" data-do="route-back" aria-label="Back" title="Back"><i data-lucide="arrow-left"></i></button><div class="wv-crumb"></div><button class="icon-btn" type="button" data-do="route-copy" aria-label="Copy link" title="Copy link"><i data-lucide="link"></i></button></div>';
+// An embedded trailer is a third-party page: remove it (silences audio) whenever the page is left or re-rendered.
+function kaTeardown(){
+ KA.tok++;
+ const box=$("kaTrailer");
+ if(box){box.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});box.innerHTML="";box.hidden=true;}
+}
+function kaImg(u,cls){u=cleanImg(u);return u?`<img${cls?` class="${cls}"`:""} src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:"";}
+function kaCastHTML(edges,fromTitle){
+ const out=(edges||[]).filter(ed=>ed&&ed.node).slice(0,12).map(ed=>{
+  const c=ed.node,n=c.name||{},jp=(ed.jp&&ed.jp[0])||(ed.voiceActors&&ed.voiceActors[0])||null,en=(ed.en&&ed.en[0])||null;
+  const role=KA_ROLE[ed.role]||"SUPPORTING";
+  const ckey="CHAR:"+c.id,cimg=(c.image&&c.image.large)||"";
+  exStore.set(ckey,Object.assign(exStore.get(ckey)||{},{key:ckey,kind:"CHAR",id:c.id,title:n.full||n.native||"Unknown",alt:n.native&&n.native!==n.full?n.native:"",from:String(fromTitle||""),image:/default\.jpg$/.test(cimg)?"":cimg,fav:0}));
+  const va=(a,tag)=>a?`<div class="ka-va"><span class="ka-va-img">${kaImg(a.image&&a.image.large)}</span><span class="ka-va-t"><small>${tag}</small><span class="ex-title">${esc((a.name&&(a.name.full||a.name.native))||"")}</span></span></div>`:"";
+  return `<article class="ka-cc" role="listitem"><div class="ka-cc-img">${kaImg(c.image&&c.image.large)}<button class="ka-cc-add" type="button" data-ka-char="${esc(ckey)}" aria-label="${esc(tx("Add to tierlist"))}" title="${esc(tx("Add to tierlist"))}"><i data-lucide="plus"></i></button></div>
+   <div class="ka-cc-body"><span class="tag ka-role">${role}</span><b class="ex-title">${esc(n.full||n.native||"")}</b>${va(jp,"JP")}${va(en,"EN")}</div></article>`;
+ });
+ return out.length?`<section class="ka-sec ka-cast" aria-label="Cast"><div class="ex-rail-head"><div><div class="eyebrow ic"><i data-lucide="users"></i>Cast</div></div></div><div class="ex-strip" role="list">${out.join("")}</div></section>`:"";
+}
+function kaStripHTML(icon,title,items,label){
+ if(!items.length)return "";
+ return `<section class="ka-sec" aria-label="${esc(title)}"><div class="ex-rail-head"><div><div class="eyebrow ic"><i data-lucide="${icon}"></i>${title}</div></div></div><div class="ex-strip" role="list">${items.map(it=>{
+  const h=exCardHTML(it);const l=label&&label(it);
+  return l?h.replace(/<\/article>\s*$/,`<small class="ka-rel">${esc(l)}</small></article>`):h;}).join("")}</div></section>`;
+}
+function kaRender(m){
+ const root=$("view-anime");
+ const it=exMediaItem(m),t=m.title||{};
+ const title=it.title,img=cleanImg((m.coverImage&&(m.coverImage.extraLarge||m.coverImage.large))||it.image);
+ const ban=isLite()?"":cleanImg(m.bannerImage);
+ const studios=((m.studios&&m.studios.nodes)||[]).map(n=>n&&n.name).filter(Boolean).slice(0,3);
+ const chips=[];
+ if(it.score)chips.push(`<span class="tag" style="--tc:var(--gold)"><i data-lucide="star"></i>${(it.score/10).toFixed(1)}</span>`);
+ if(EX_FMT[it.format])chips.push(`<span class="tag" style="--tc:var(--p4)">${EX_FMT[it.format]}</span>`);
+ const st=EX_STATUS[it.status];if(st)chips.push(`<span class="watch-status status-${st[0]}"><i data-lucide="${st[1]}"></i>${st[2]}</span>`);
+ if(m.episodes)chips.push(`<span class="tag">${m.episodes} ${m.episodes===1?"episode":"episodes"}</span>`);
+ if(m.duration)chips.push(`<span class="tag">${m.duration} min</span>`);
+ if(m.season&&KA_SEASONS[m.season])chips.push(`<span class="tag">${KA_SEASONS[m.season]}</span>`);
+ if(it.year)chips.push(`<span class="tag">${it.year}</span>`);
+ studios.forEach(n=>chips.push(`<span class="tag" title="Studio">${esc(n)}</span>`));
+ const genres=(m.genres||[]).length?`<div class="ex-pills">${m.genres.map(g=>`<span class="ex-pill">${esc(g)}</span>`).join("")}</div>`:"";
+ const alt=[t.romaji&&t.romaji!==title?t.romaji:"",t.native].filter(Boolean).map(esc).join(" · ");
+ const tr=m.trailer&&m.trailer.id&&/^[\w-]{3,40}$/.test(m.trailer.id)?m.trailer:null;
+ const trYT=tr&&String(tr.site).toLowerCase()==="youtube",trDM=tr&&String(tr.site).toLowerCase()==="dailymotion";
+ const trailerBtn=trYT?`<button class="btn" type="button" data-ka-trailer="${esc(tr.id)}" aria-expanded="false"><i data-lucide="play"></i><span>Trailer</span></button>`
+  :trDM?`<a class="btn" href="https://www.dailymotion.com/video/${esc(tr.id)}" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i><span>Trailer</span></a>`:"";
+ const opts=[["plan_to_watch","Plan to Watch"],["watching","Watching"],["completed","Completed"],["on_hold","On Hold"],["dropped","Dropped"]];
+ const rel=((m.relations&&m.relations.edges)||[]).filter(ed=>ed&&ed.node&&!ed.node.isAdult).map(ed=>{const x=exMediaItem(ed.node);if(x)x.__rel=KA_REL[ed.relationType]||"Other";return x;}).filter(Boolean).slice(0,14);
+ const recs=((m.recommendations&&m.recommendations.nodes)||[]).map(n=>n&&n.mediaRecommendation).filter(r=>r&&r.type==="ANIME"&&!r.isAdult).map(exMediaItem).filter(Boolean).slice(0,12);
+ const desc=exClean(m.description);
+ root.innerHTML=KA_BAR+`<article class="ka-hero" data-key="${esc(it.key)}">
+  ${ban?`<div class="ka-bg"><img src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer"></div>`:""}
+  <div class="ka-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">`:""}</div>
+  <div class="ka-body"><div class="eyebrow ic"><i data-lucide="tv"></i>Anime</div>
+   <h1 class="ka-title ex-title">${esc(title)}</h1>${alt?`<p class="ka-alt ex-title">${alt}</p>`:""}
+   <div class="chip-row">${chips.join("")}</div>${genres}
+   <div class="ka-actions">
+    <button class="btn primary ka-watch" type="button" data-watch-id="${esc(String(m.id))}"><i data-lucide="play"></i><span>Watch</span></button>
+    <select class="field" id="kaStatus" aria-label="Status">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>
+    <button class="btn ka-add" type="button" data-ka-add="${esc(it.key)}">${EX_ADD_BTN("Add to my list","In your list")}</button>
+    ${trailerBtn}
+   </div>
+  </div></article>
+  <section class="ka-sec" aria-label="Synopsis"><div class="ex-rail-head"><div><div class="eyebrow ic"><i data-lucide="book-open"></i>Synopsis</div></div></div>
+   <p class="ex-d-desc">${desc?esc(desc):esc(tx("No description available."))}</p>
+   <div class="ka-trailer" id="kaTrailer" hidden></div>
+   <a class="ex-d-link" href="https://anilist.co/anime/${esc(String(m.id))}" target="_blank" rel="noopener noreferrer">View on AniList <i data-lucide="arrow-up-right"></i></a></section>`
+  +kaCastHTML(m.characters&&m.characters.edges,title)
+  +kaStripHTML("link","Relations",rel,x=>x.__rel)
+  +kaStripHTML("sparkles","Recommendations",recs);
+ try{document.title=title+" · KIROKU";}catch(e){}
+ icons();exRefreshOwned();
+}
+const KA_SEASONS={WINTER:"Winter",SPRING:"Spring",SUMMER:"Summer",FALL:"Fall"};
+async function kaEnter(){
+ const id=KA.id,root=$("view-anime");
+ kaTeardown();
+ const tok=KA.tok;
+ if(!id||!root)return;
+ root.innerHTML=KA_BAR+`<div class="ex-grid" aria-hidden="true"><div class="ex-card ex-skel"><div class="ex-poster-s"></div><i></i><i></i></div></div>`;
+ icons();
+ try{
+  const d=await exGql(KA_Q,{id});
+  if(tok!==KA.tok||state.view!=="anime")return;
+  const m=d&&d.Media;
+  if(!m||m.isAdult){root.innerHTML=KA_BAR+`<div class="empty ex-empty"><strong>This title could not be found.</strong></div>`;icons();return;}
+  kaRender(m);
+ }catch(e){
+  if(tok!==KA.tok||state.view!=="anime")return;
+  root.innerHTML=KA_BAR+exErrHTML(e&&e.message).replace("data-ex-retry","data-ka-retry");icons();
+ }
+}
+function kaInit(){
+ document.addEventListener("click",e=>{
+  const k=e.target.closest("[data-watch-id],[data-ka-add],[data-ka-trailer],[data-ka-retry],[data-ka-char]");
+  if(!k)return;
+  if(k.dataset.kaChar){if(!state.user){showToast("Log in first.");return;}exOpen(k.dataset.kaChar);return;}
+  if(k.dataset.watchId){krOpen({type:"watch",id:Number(k.dataset.watchId)});return;}
+  if(k.hasAttribute("data-ka-retry")){exCache.clear();kaEnter();return;}
+  if(k.dataset.kaAdd){
+   const it=exStore.get(k.dataset.kaAdd);if(!it)return;
+   const sel=$("kaStatus");
+   exAddMedia(it,sel?sel.value:"plan_to_watch").then(()=>exRefreshOwned());
+   return;
+  }
+  if(k.dataset.kaTrailer){
+   const box=$("kaTrailer");if(!box)return;
+   if(!box.hidden){kaTeardownTrailer(k);return;}
+   const f=document.createElement("iframe");
+   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-presentation");
+   f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
+   f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+   f.allowFullscreen=true;f.title="Trailer";
+   f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(k.dataset.kaTrailer)+"?autoplay=1&rel=0";
+   box.innerHTML="";box.appendChild(f);box.hidden=false;k.setAttribute("aria-expanded","true");
+   k.querySelector("span").textContent=tx("Hide trailer");
+   box.scrollIntoView({block:"nearest",behavior:isLite()?"auto":"smooth"});
+  }
+ });
+}
+function kaTeardownTrailer(btn){
+ const box=$("kaTrailer");if(box){box.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});box.innerHTML="";box.hidden=true;}
+ if(btn){btn.setAttribute("aria-expanded","false");const sp=btn.querySelector("span");if(sp)sp.textContent=tx("Trailer");}
+}
+kaInit();
+
+/* ---------------- Routes: #/watch/:anilistId/:episode · #/anime/:anilistId ----------------
+   Built on the same pattern as member profiles (#u/name): pushState + the existing showView(). Main tabs keep no
+   URL; these two sub-pages do, so they can be shared, reloaded and left with the browser's Back button. */
+function krParse(h){
+ const m=/^#\/(watch|anime)\/(\d{1,9})(?:\/(\d{1,5}(?:\.\d{1,2})?))?\/?$/.exec(String(h||""));
+ if(!m||Number(m[2])<1)return null;
+ if(m[1]==="anime"&&m[3])return null;
+ return {type:m[1],id:Number(m[2]),ep:m[3]?Number(m[3]):0};
+}
+const krPath=r=>"#/"+r.type+"/"+r.id+(r.type==="watch"&&r.ep?"/"+r.ep:"");
+function krOpen(r,opts){
+ opts=opts||{};
+ if(!state.user){showToast("Log in to enter KIROKU.");return false;}
+ if(!r||!(r.id>0)||(r.type!=="watch"&&r.type!=="anime"))return false;
+ closeAllModals();
+ const path=krPath(r);
+ try{
+  if(opts.replace)history.replaceState({kr:1},"",path);
+  else if(!opts.noPush&&location.hash!==path)history.pushState({kr:1},"",path);
+ }catch(e){}
+ if(!state.lastMain)state.lastMain="home";
+ KR.cur={type:r.type,id:r.id,ep:r.ep||0};
+ if(r.type==="watch"){WP.id=r.id;WP.want=r.ep||0;}else KA.id=r.id;
+ showView(r.type);
+ return true;
+}
+function krBack(){
+ if(history.state&&history.state.kr){history.back();return;}
+ showView(state.lastMain||"home");
+}
+function krCopy(){
+ if(!KR.cur)return;
+ fallbackCopy(location.href.split("#")[0]+krPath(KR.cur),()=>showToast("Link copied."));
+}
+// Library cards only know a title: find the AniList id first, then go to the Watch page.
+async function krWatchTitle(title){
+ if(KR.resolving||!title)return;
+ KR.resolving=true;showToast(tx("Looking for players…"));
+ try{
+  let id=0;
+  try{const d=await exGql(WP_RESOLVE_Q,{s:title});id=d&&d.Media&&d.Media.id;}catch(e){}
+  if(id)krOpen({type:"watch",id});
+  else showToast(tx("Could not load players. Try again."));
+ }finally{KR.resolving=false;}
+}
+window.addEventListener("popstate",()=>{
+ if(!state.user)return;
+ const r=krParse(location.hash);
+ if(r){
+  const same=KR.cur&&KR.cur.type===r.type&&KR.cur.id===r.id&&state.view===r.type&&(r.type==="anime"||!r.ep||r.ep===KR.cur.ep);
+  if(!same)krOpen(r,{noPush:true});
+  return;
+ }
+ if(state.view==="watch"||state.view==="anime")showView(state.lastMain||"home");
+});
 
 /* ---------------- Boot ---------------- */
 // One-time hint when Lite mode was switched on automatically for this device.
@@ -4397,6 +4846,37 @@ bootAuth();
 moveNavIndicator();
 icons();
 window.addEventListener("load", icons);
+
+/* ---------- v4.6: smooth scroll-in for cards ---------- */
+(function(){
+ if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
+ const SEL=".ex-card:not(.ex-skel),.tier,.kx-char,.kx-watch-card,.ka-cc";
+ const off=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const io=new IntersectionObserver(es=>{
+  let n=0;
+  es.forEach(e=>{
+   if(!e.isIntersecting)return;
+   const el=e.target;io.unobserve(el);
+   el.style.transitionDelay=Math.min(n++,8)*45+"ms";
+   el.classList.add("in");
+   setTimeout(()=>{el.classList.remove("rv","in");el.style.transitionDelay="";},950);
+  });
+ },{rootMargin:"0px 0px -4% 0px",threshold:.04});
+ function mark(el){
+  if(el.__rv||off())return;
+  el.__rv=1;
+  const r=el.getBoundingClientRect();
+  if(!r.height||r.top<innerHeight*.98)return;     // already on screen (or hidden): leave it alone, no flash
+  el.classList.add("rv");io.observe(el);
+  setTimeout(()=>{if(el.classList.contains("rv")&&!el.classList.contains("in")){el.classList.add("in");setTimeout(()=>el.classList.remove("rv","in"),700);io.unobserve(el);}},6000);
+ }
+ function scan(n){
+  if(n.nodeType!==1)return;
+  if(n.matches&&n.matches(SEL))mark(n);
+  if(n.querySelectorAll)n.querySelectorAll(SEL).forEach(mark);
+ }
+ new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(scan));}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 
 
