@@ -4177,7 +4177,7 @@ function exInit(){
    RU · Kodik is intentionally OFF: the tab is shown but permanently disabled
    ("under maintenance"). It never calls the backend and there is no fake/broken
    playback attempt — Russian streaming returns in a later update. */
-const WP={tok:0,hls:null,hlsP:null,item:null,providers:null,provider:"",audio:"sub",eps:null,ep:-1};
+const WP={tok:0,hls:null,hlsP:null,item:null,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:""};
 const WP_HLS_SRC="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
 const WP_RESOLVE_Q="query($id:Int,$s:String){Media(id:$id,search:$s,type:ANIME){id idMal title{romaji english}}}";
 function wpLoadHls(){
@@ -4193,13 +4193,14 @@ function wpTeardown(){
  const st=$("wpStage");
  if(st){
   st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}v.removeAttribute("src");try{v.load();}catch(e){}});
+  st.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});
   st.innerHTML="";
  }
  const eps=$("wpEps");if(eps)eps.innerHTML="";
  const provs=$("wpProviders");if(provs)provs.innerHTML="";
  const s=$("wpStatus");if(s)s.textContent="";
  $("wpEpsWrap").hidden=true;$("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
- WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;
+ WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;WP.embed="";
 }
 function wpMsg(html){const st=$("wpStage");if(st){st.innerHTML=`<div class="wp-msg">${html}</div>`;icons();}}
 function wpLoading(text){wpMsg(`<div class="wp-spin"></div><span>${esc(tx(text))}</span>`);}
@@ -4300,7 +4301,12 @@ async function wpPick(i){
   const streams=(!error&&data&&Array.isArray(data.streams)?data.streams:[]);
   if(!streams.length)throw new Error("nostreams");
   const supported=streams.filter(s=>s&&s.url&&(s.format==="hls"||s.format==="mp4"));
-  if(!supported.length){status.textContent=tx("This provider's format isn't supported yet.");return;}
+  const embed=streams.find(s=>s&&s.url&&s.format==="embed");
+  WP.embed=embed?embed.url:"";
+  if(!supported.length){
+   if(WP.embed){wpShowEmbed(WP.embed,status);return;}
+   status.textContent=tx("This provider's format isn't supported yet.");return;
+  }
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
   const sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
   await wpTryStreams(sorted,0,tok,status);
@@ -4310,10 +4316,28 @@ async function wpPick(i){
 }
 // Tries each candidate stream in priority order; a fatal HLS error or a native <video> error
 // falls through to the next one instead of giving up on the whole episode.
+// Shows a provider's own player page. Sandboxed on purpose: no allow-top-navigation and no
+// allow-popups, so nothing inside can redirect KIROKU to another site or open pop-up ads.
+function wpShowEmbed(url,status){
+ if(!/^https:\/\//i.test(url)){status.textContent=tx("Could not play this episode.");return;}
+ if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
+ const st=$("wpStage");
+ st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}v.removeAttribute("src");});
+ const f=document.createElement("iframe");
+ f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
+ f.setAttribute("allow","autoplay; fullscreen; picture-in-picture; encrypted-media");
+ f.setAttribute("referrerpolicy","origin");
+ f.allowFullscreen=true;f.title="Player";f.src=url;
+ st.innerHTML="";st.appendChild(f);
+ status.textContent="";
+}
 async function wpTryStreams(list,idx,tok,status){
  if(tok!==WP.tok)return;
  const s=list[idx];
- if(!s){status.textContent=tx("Could not play this episode.");return;}
+ if(!s){ // every direct stream failed — fall back to the provider's own player page, if it has one
+  if(WP.embed){wpShowEmbed(WP.embed,status);return;}
+  status.textContent=tx("Could not play this episode.");return;
+ }
  const v=$("wpVideo");if(!v)return;
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  v.removeAttribute("src");try{v.load();}catch(_){}
