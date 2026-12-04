@@ -1,0 +1,29 @@
+KIROKU v4.10 — changes from v4.9
+(animations, transitions, reduced-motion rules and the backend are unchanged)
+
+DATA
+- New accounts and guest accounts start with NO example character boards
+  (the "Best villains" / "Best heroes" sample characters are gone).
+- Character form placeholders no longer show a real character name.
+- Existing data in Supabase is not touched.
+
+PHONE LAYOUT
+- Floating "+" button now only on Explore (it covered the Home buttons).
+- Guest banner is one compact row on phones.
+- Explore type switch (Anime / Manga / Characters) no longer breaks words.
+- Community section is a single column on phones (was squeezed into vertical text).
+- Backup / restore buttons keep their width.
+- Appearance theme picker stacks into full-width rows on phones.
+- Community member chips no longer overhang their box.
+
+DESKTOP / GENERAL
+- Members block is hidden for guests (it showed an empty heading).
+- Empty character-board state is a readable panel with an "Add character" action.
+- Non-critical images load lazily.
+
+FIXES (round 2)
+- Sample characters that v4.9 saved into existing guest / local data (Sukuna, Makima, etc.)
+  are removed on load, so they no longer appear after a guest logs in.
+  Topics are kept, and characters the user added are kept.
+- Removed the "AMOLED is active." status line under the theme picker.
+- Added space between the Achievements panel and Watch history.

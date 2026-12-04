@@ -1,5 +1,6 @@
 # Minimal config so `supabase functions deploy` needs no extra flags.
 # The project uses sb_publishable_ keys, which are not JWTs, so JWT verification must be off.
+
 [functions.get-players]
 verify_jwt = false
 

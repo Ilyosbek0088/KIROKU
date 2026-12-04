@@ -1,0 +1,104 @@
+KIROKU v4.11 — deployment / upgrade notes
+(Aksor as the third streaming source: AK · Aksor)
+
+1. WHAT MUST BE DEPLOYED
+   - supabase/functions/get-players/index.ts   (changed: Aksor catalogue + streams)
+   - supabase/functions/stream-proxy/index.ts   (changed: DASH/.mpd rewriting + directory signatures)
+   - index.html                                (changed: third tab, voice UI, Shaka player)
+   No build step, no npm packages, no new SQL migration, no table/RLS/auth changes.
+
+2. SECRETS / ENV VARS
+   Required (same value for BOTH functions — Supabase secrets are project-wide):
+     PROXY_SECRET        HMAC key used by get-players and stream-proxy.
+                         If it was already set for v4.8, keep it; otherwise create one:
+                           openssl rand -hex 32
+                         Without it, AK still has the sandboxed Aksor iframe fallback, but DASH
+                         playback through KIROKU (and therefore the quality picker) will not work.
+
+   Existing, unchanged (optional):
+     ANIVEXA_API_URL     default: the Anivexa Railway URL already used by v4.10
+     ANILIBERTY_API_URL  default: https://aniliberty.top/api/v1 (anilibria.top mirror is automatic)
+
+   New, optional:
+     YANI_API_URL        default: https://api.yani.tv
+     YANI_APPLICATION    default: o0nap18m_7a0od86 (the public Yani app header)
+                         Change it if Yani starts returning 401/403.
+     AKSOR_API_URL       default: https://player.aksor.tv/api
+     AKSOR_MEDIA_HOSTS   extra comma-separated CDN host suffixes allowed for Aksor .mpd URLs.
+                         tut-video.net, aksor.tv and yani.tv are always allowed.
+
+   SUPABASE_URL is provided automatically by the Supabase runtime and is used to build the
+   stream-proxy URL; do not set it by hand in production.
+
+3. COMMANDS
+   From the project root (the folder containing supabase/config.toml):
+
+     supabase login
+     supabase link --project-ref <PROJECT_REF>
+
+     # only if PROXY_SECRET is not set yet, or you deliberately rotate it:
+     supabase secrets set PROXY_SECRET=$(openssl rand -hex 32)
+
+     supabase functions deploy get-players
+     supabase functions deploy stream-proxy
+
+     # verify both functions still have JWT verification off:
+     #   supabase/config.toml contains verify_jwt = false for both.
+     #   Dashboard: Edge Functions -> function -> Settings -> Verify JWT = off.
+
+   Deploy index.html the same way as v4.10 (GitHub/Vercel/static host). Then hard-refresh the
+   page (Ctrl/Cmd+Shift+R) so the old index.html is not served from cache.
+
+   If you use the Supabase Dashboard editor instead of the CLI, paste the contents of each
+   function file and keep "Verify JWT" disabled for both.
+
+4. NO SQL / NO DATA MIGRATION
+   v4.11 does not add tables, columns, policies or RPCs. Do not re-run KIROKU-ALL-IN-ONE.sql for
+   this update. Existing accounts, lists, boards, trophies and RLS policies are untouched.
+
+5. QUICK SMOKE CHECKS AFTER DEPLOY
+   Replace <PROJECT_REF> and, if your project requires it, add the publishable/anon key header.
+
+   a) Aksor catalogue lookup (Jujutsu Kaisen, AniList 113415, MAL 40748):
+      curl -sS -X POST "https://<PROJECT_REF>.supabase.co/functions/v1/get-players" \
+        -H "Content-Type: application/json" \
+        -d '{"anilistId":113415,"lang":"ak","malId":40748}'
+      Expected: {"ak":{"catalogue":{...},"voices":[{"name":"...","episodes":[...]}]}}
+      or {"ak":null,"reason":"..."} when Yani has no Aksor entry.
+
+   b) Stream lookup (use any "ak:<32-hex>" id from the response above):
+      curl -sS -X POST "https://<PROJECT_REF>.supabase.co/functions/v1/get-players" \
+        -H "Content-Type: application/json" \
+        -d '{"episodeId":"ak:<32-hex-id>"}'
+      Expected: one "format":"dash" entry per available quality, plus one "format":"embed"
+      fallback. The dash URL starts with .../functions/v1/stream-proxy?...&s=...
+
+   c) Proxy sanity: request the returned dash URL. It must answer 200 with
+      Content-Type: application/dash+xml and rewritten SegmentTemplate URLs (still containing
+      $RepresentationID$ / $Number%05d$). A request to a different directory with the same
+      directory signature must answer 403.
+
+   d) In the browser: open a title -> Watch -> AK · Aksor. The tab is enabled only when Yani
+      returns Aksor voices. Pick a voice (if several), an episode, and a quality. Confirm the
+      old RU/EN tabs still play, and switching tabs/episodes stops the previous audio.
+
+6. ROLLBACK
+   Deploy the v4.10 copies of get-players/index.ts, stream-proxy/index.ts and index.html.
+   PROXY_SECRET can stay the same. No database rollback is needed.
+
+7. KNOWN LIMITS
+   - Yani (api.yani.tv) is an unofficial public catalogue and can rate-limit, change its
+     X-Application header, or change its response shape. If AK suddenly stops finding titles,
+     check YANI_APPLICATION first.
+   - Aksor's media CDN only allows the player.aksor.tv Origin/Referer. That is why .mpd and
+     segments must go through stream-proxy; without PROXY_SECRET the app falls back to the
+     Aksor iframe.
+   - Quality availability is per episode; many Aksor episodes only have 1080p.
+   - Shaka needs Media Source Extensions. Chrome/Firefox/Edge are fine; iOS Safari uses the
+     sandboxed Aksor iframe instead of native DASH.
+   - Aksor subtitles are not offered as separate tracks; only the dubbed videos listed by Yani
+     are used.
+   - Title-only matching (no malId anywhere) is best-effort because Yani titles are mostly
+     Russian; cards that have an AniList id use the exact MAL id path and are reliable.
+   - Shaka Player is loaded from jsDelivr at runtime (version 4.16.6, pinned). If a deployment
+     must work fully offline, self-host that file and change WP_SHAKA_SRC in index.html.

@@ -610,6 +610,40 @@ body.auth-checking .login-gate{opacity:0;pointer-events:none;animation:gateRevea
  .gate-card{padding:24px 20px}
  .gate-brand small{display:none}
 }
+.gate-top{justify-content:space-between;align-items:center;gap:8px}
+.gate-close{width:40px;height:40px}
+
+/* ---- Guest mode ---- */
+.guest-banner{display:none;position:sticky;top:var(--appbar);z-index:35;align-items:center;gap:14px;max-width:none;margin:0;padding:12px max(20px,calc((100vw - 1120px)/2 + 20px));background:color-mix(in srgb,var(--md-primary-container) 52%,var(--md-surface-container));border-bottom:1px solid var(--md-outline-variant);color:var(--md-on-surface)}
+body.guest-mode .guest-banner{display:flex}
+body.guest-banner-off .guest-banner{display:none!important}
+.guest-banner-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--shape-full);background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.guest-banner-ic .i{width:20px;height:20px}
+.guest-banner-copy{display:grid;gap:2px;min-width:0;flex:1}
+.guest-banner-copy strong{font:var(--type-title-s);letter-spacing:-.01em}
+.guest-banner-copy span{font:var(--type-body-s);color:var(--md-on-surface-variant)}
+.guest-banner .btn{flex:none}
+.guest-banner-x{flex:none;width:40px;height:40px}
+.guest-callout{display:none;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0 8px;padding:18px 20px;border-radius:var(--shape-xl);background:linear-gradient(135deg,color-mix(in srgb,var(--md-primary-container) 48%,var(--md-surface-container-low)),var(--md-surface-container-low));box-shadow:inset 0 0 0 1px var(--md-outline-variant)}
+body.guest-mode .guest-callout{display:flex}
+.guest-callout-ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:var(--shape-full);background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.guest-callout-ic .i{width:22px;height:22px}
+.guest-callout-copy{display:grid;gap:3px;min-width:0;flex:1 1 260px}
+.guest-callout-copy strong{font:var(--type-title-m);letter-spacing:-.01em}
+.guest-callout-copy span{color:var(--md-on-surface-variant);font:var(--type-body-s)}
+.guest-callout-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.guest-only{display:none!important}
+body.guest-mode .guest-only{display:inline-flex!important}
+body.guest-mode #faBar,body.guest-mode .friend-toolbar,body.guest-mode #kxFriendMeta,body.guest-mode #pfForm [data-do="logout"],body.guest-mode #pfForm [data-do="view-self"],body.guest-mode .kx-sharing{display:none!important}
+@media(max-width:700px){
+ .guest-banner{padding:10px 14px;gap:10px;top:var(--appbar)}
+ .guest-banner-ic{display:none}
+ .guest-banner-copy span{font-size:12px}
+ .guest-banner .btn{padding:0 12px}
+ .guest-callout{padding:16px}
+ .guest-callout-actions{width:100%}
+ .guest-callout-actions .btn{flex:1 1 auto}
+}
 
 /* ---- Footer ---- */
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding:24px 0;border-top:1px solid var(--md-outline-variant);color:var(--md-on-surface-variant);font:var(--type-body-s)}
@@ -769,6 +803,10 @@ html[data-theme="light"] .n-ink{filter:invert(1)}
 
 /* ---- Group activity ---- */
 .kx-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#kxHistoryList .kx-watch-card{position:relative;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit;width:100%}
+#kxHistoryList .kx-watch-card:hover{background:var(--md-surface-container-high)}
+.kx-hist-x{position:absolute;top:6px;right:6px;width:28px;height:28px;opacity:.75}
+.kx-hist-x:hover{opacity:1}
 .kx-watch-card{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border-radius:var(--shape-l);background:var(--md-surface-container)}
 .kx-watch-poster{width:44px;height:60px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--md-surface-container-highest);border-radius:var(--shape-s);font:700 16px var(--font)}
 .kx-watch-poster img{width:100%;height:100%;object-fit:cover}
@@ -1173,6 +1211,10 @@ html[data-theme="light"] .n-ink{filter:invert(1)}
 .wv-now small{color:var(--md-on-surface-variant);font:var(--type-body-s)}
 .wv-ctrl{display:grid;gap:4px;margin-top:14px}
 .wp-tabs{margin-bottom:12px}
+/* v4.11: three language tabs (RU/EN/AK). Let the labels wrap to two lines on narrow phones
+   instead of overflowing the segmented control; desktop keeps the same look as before. */
+.wp-tabs.three .seg-btn{white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.15;padding:8px 6px;min-width:0}
+@media(max-width:600px){.wp-tabs.three .seg-btn{font-size:12px;padding:8px 3px;gap:4px}}
 .wp-audio{margin:6px 0 0;max-width:240px}
 #wpProvWrap{margin-top:8px}
 .wp-eps-label{margin:14px 0 8px;color:var(--md-on-surface-variant);font:var(--type-label-m);letter-spacing:.04em;text-transform:uppercase}
@@ -1458,6 +1500,60 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
  .ex-poster.is-loading:after,.ex-spot-cover.is-loading:after,.img-loading:after{animation:none;transform:none;opacity:.6}
 }
 
+
+/* ==========================================================================
+   v4.10 LAYOUT CLEAN-UP — overlaps, overflow and phone spacing.
+   Only layout and sizing are changed here. Animations, transitions and the
+   reduced-motion rules above are untouched.
+   ========================================================================== */
+
+/* Segmented controls: labels never break mid-word */
+.seg-btn{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+
+/* Guest banner: a single compact row on phones instead of a multi-line block */
+@media(max-width:860px){
+ .guest-banner{padding:8px 12px;gap:10px;min-height:0}
+ .guest-banner-copy strong{display:block;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .guest-banner-copy span{display:none}
+ .guest-banner .btn{min-height:36px;padding:0 14px}
+}
+
+/* Explore type switch (Anime / Manga / Characters) fits 360–430px phones */
+@media(max-width:860px){
+ .ex-types .seg-btn{padding:8px 4px;gap:6px;font-size:14px;min-width:0}
+ .ex-types .seg-btn .i{width:16px;height:16px}
+}
+
+/* Community boards: the later desktop 1.4fr/.6fr grid must not win on phones */
+@media(max-width:860px){
+ .kx-community-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .kx-community-bar{gap:8px}
+ .kx-community-bar .fa-people{margin:0;padding-inline:2px;scroll-padding-inline:2px}
+ .kx-community-bar .icon-btn{width:44px;height:44px;min-width:44px}
+}
+
+/* Backup / restore rows: buttons keep their width, the description wraps */
+@media(max-width:860px){
+ .share-row,.lite-row{flex-wrap:wrap;gap:12px}
+ .share-row>.lite-copy,.lite-row>.lite-copy{flex:1 1 200px}
+ .share-row>.btn,.lite-row>.btn{flex:none;white-space:nowrap}
+}
+
+/* Appearance picker: one theme per full-width row on phones (no broken labels) */
+@media(max-width:860px){
+ .theme-studio .seg.three{grid-template-columns:minmax(0,1fr);border-radius:var(--shape-l)}
+ .theme-studio .seg.three .seg-btn{justify-content:flex-start;text-align:left;white-space:normal;border-left:0;border-top:1px solid var(--md-outline);min-height:52px;padding:10px 16px}
+ .theme-studio .seg.three .seg-btn:first-child{border-top:0}
+}
+
+
+/* Character boards: the empty state is a real, readable panel instead of a blank box */
+.kx-empty{padding:40px 24px;text-align:center;color:var(--md-on-surface-variant,#b9b0a8);background:var(--md-surface-container,#1d1b1b);font-size:15px;line-height:1.5;border-radius:var(--shape-l);max-width:44ch;margin:auto}
+#kxTierBoard:has(>.kx-empty){display:flex;align-items:center;justify-content:center;min-height:200px;background:transparent}
+
+/* Space between the Achievements panel and Watch history */
+#kxHistoryPanel{margin-top:24px}
+
 </style>
 </head>
 <body class="locked auth-checking" aria-busy="true">
@@ -1551,11 +1647,11 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
 <!-- LOGIN GATE -->
 <div class="login-gate" id="loginGate">
  <div class="gate-card">
-  <div class="gate-top"><div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang-pick="en" aria-pressed="true">EN</button><button type="button" data-lang-pick="ru" aria-pressed="false">RU</button><button type="button" data-lang-pick="uz" aria-pressed="false">UZ</button></div></div>
+  <div class="gate-top"><div class="lang-seg" role="group" aria-label="Language"><button type="button" data-lang-pick="en" aria-pressed="true">EN</button><button type="button" data-lang-pick="ru" aria-pressed="false">RU</button><button type="button" data-lang-pick="uz" aria-pressed="false">UZ</button></div><button class="icon-btn gate-close" type="button" data-do="close-gate" aria-label="Continue as guest" title="Continue as guest"><i data-lucide="x"></i></button></div>
   <div class="gate-brand"><span class="brand-mark" aria-hidden="true"><i class="logo-mask"></i></span><span>KIROKU<span class="brand-dot">.</span></span><small>YOUR ANIME ARCHIVE</small></div>
-  <div class="eyebrow ic"><i data-lucide="shield-check"></i>Members only</div>
+  <div class="eyebrow ic"><i data-lucide="shield-check"></i>Members &amp; guests</div>
   <h1>Welcome <span class="gradient">back.</span></h1>
-  <p class="gate-copy" id="gateCopy">Sign in with your email to enter your archive. Everything is synced securely across your devices.</p>
+  <p class="gate-copy" id="gateCopy">Sign in with your email to sync your archive across devices — or continue as a guest and keep everything in this browser.</p>
   <div class="auth-switch" role="tablist" aria-label="Sign-in method">
    <button class="auth-tab" id="tabPassword" type="button" role="tab" aria-selected="true" aria-controls="loginForm"><i data-lucide="key-round"></i>Password</button>
    <button class="auth-tab" id="tabMagic" type="button" role="tab" aria-selected="false" aria-controls="magicPane"><i data-lucide="mail"></i>Magic link</button>
@@ -1581,7 +1677,7 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
    </div>
   </div>
   <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
-  <div class="gate-register"><button class="text-link" type="button" id="openReset">Forgot password?</button></div>
+  <div class="gate-register"><button class="text-link" type="button" id="openReset">Forgot password?</button><span>·</span><button class="text-link" type="button" data-do="close-gate">Continue as guest</button></div>
   <p class="form-help gate-help">Accounts are created by the owner. Sign in with email + password or a one-time email link.</p>
   <div class="gate-foot">KEEP YOUR PEAKLIST CLOSE</div>
  </div>
@@ -1644,6 +1740,14 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
  </div>
 </nav></div>
 
+<!-- GUEST NOTICE: shown only while browsing without an account. -->
+<div class="guest-banner" id="guestBanner" role="status" aria-live="polite">
+ <span class="guest-banner-ic" aria-hidden="true"><i data-lucide="save"></i></span>
+ <div class="guest-banner-copy"><strong>Guest mode — saved in this browser</strong><span>Build lists, character boards and trophies freely. Log in to sync across devices, or export a backup any time.</span></div>
+ <button class="btn primary small" type="button" data-do="login"><i data-lucide="log-in"></i> Log in</button>
+ <button class="icon-btn guest-banner-x" type="button" id="guestBannerClose" aria-label="Dismiss guest notice" title="Dismiss"><i data-lucide="x"></i></button>
+</div>
+
 <!-- PHONE NAVIGATION: bottom tab bar + floating add button (hidden on desktop) -->
 <nav class="tabbar" id="tabbar" aria-label="Main">
  <span class="tab-ind" aria-hidden="true"><i></i></span>
@@ -1678,6 +1782,11 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
   <div class="stat" style="--tc:var(--p6)"><i class="stat-ic" data-lucide="heart"></i><strong id="favoriteCount">0</strong><span>Favourites</span></div>
   <div class="stat" style="--tc:var(--p2)"><i class="stat-ic" data-lucide="sparkles"></i><strong>∞</strong><span>Your ranking potential</span></div>
  </div>
+ <div class="guest-callout" id="guestHomeCallout">
+  <span class="guest-callout-ic" aria-hidden="true"><i data-lucide="save"></i></span>
+  <div class="guest-callout-copy"><strong>You're in guest mode</strong><span>Everything you add is stored on this device only. Sign in to sync your archive and browse the community — or keep a backup with Export.</span></div>
+  <div class="guest-callout-actions"><button class="btn primary small" type="button" data-do="login"><i data-lucide="log-in"></i> Log in</button><button class="btn small" type="button" data-go="builder"><i data-lucide="layers"></i> My rankings</button></div>
+ </div>
  <div class="members" id="membersBlock"><div class="members-head"><div class="eyebrow ic"><i data-lucide="users"></i>Members</div><span class="members-hint">Tap anyone to open their profile.</span></div><div class="members-strip" id="membersStrip" role="list"></div></div>
  <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="crown"></i>Showcase</div><h2>KIROKU showcase</h2><p id="showcaseNote">This tier list belongs to the developer, Ilya — only he can edit it. Like a gem? Add it to your own list.</p></div><button class="btn small" data-do="export"><i data-lucide="download"></i> Export peaklist</button></div>
  <div class="toolbar">
@@ -1685,8 +1794,8 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
   <select class="field select" id="sortSelect"><option value="rank">Rank order</option><option value="az">A – Z</option><option value="favorites">Favourites first</option></select>
  </div>
  <div class="tier-list" id="tierList"></div>
- <div class="section-title" style="margin-top:42px"><div><div class="eyebrow ic"><i data-lucide="users"></i>Community</div><h2>Friends’ archives</h2><p>Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.</p></div></div>
- <div class="kx-panel kx-group-watch"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="activity"></i>GROUP ACTIVITY</div><h3>Currently watching</h3><p>See what members have marked as watching, synced across devices.</p></div><span class="kx-live-dot">SYNCED</span></div><div id="kxGroupWatching" class="kx-watch-grid"><div class="empty">Loading group activity…</div></div></div>
+ <div class="section-title" style="margin-top:42px"><div><div class="eyebrow ic"><i data-lucide="users"></i>Community</div><h2>Friends’ archives</h2><p id="friendsArchiveIntro">Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.</p></div></div>
+ <div class="kx-panel kx-group-watch"><div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="activity"></i>GROUP ACTIVITY</div><h3>Currently watching</h3><p id="kxGroupWatchCopy">See what members have marked as watching, synced across devices.</p></div><span class="kx-live-dot" id="kxGroupWatchBadge">SYNCED</span></div><div id="kxGroupWatching" class="kx-watch-grid"><div class="empty">Loading group activity…</div></div></div>
  <div class="fa" id="faBar"><div class="fa-people" id="faPeople" role="radiogroup" aria-label="Choose a friend"></div><div class="fa-chips" id="faChips" role="group" aria-label="Filter friend list"></div></div>
  <div class="toolbar friend-toolbar fa-legacy" hidden aria-hidden="true"><select class="field select" id="friendSelect" aria-label="Choose a friend"><option value="">Loading friends…</option></select><select class="field select" id="friendStatusFilter" aria-label="Filter friend list"><option value="all">All statuses</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="plan_to_watch">Plan to watch</option><option value="on_hold">On hold</option><option value="dropped">Dropped</option></select><label class="kx-fav-filter" for="friendFavoritesOnly"><input type="checkbox" id="friendFavoritesOnly"><span class="kx-fav-box" aria-hidden="true"></span><span>♥ Favourites only</span></label></div>
  <div id="kxFriendMeta" class="kx-friend-meta"></div>
@@ -1727,7 +1836,7 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
 
 <!-- FEATURES -->
 <section id="view-features" class="view hidden">
- <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="flask-conical"></i>KIROKU LAB</div><h2>Tools, boards &amp; trophies</h2><p>Duels, random picks, character tierlists, achievements and community boards — all saved to your account.</p></div></div>
+ <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="flask-conical"></i>KIROKU LAB</div><h2>Tools, boards &amp; trophies</h2><p id="featuresIntro">Duels, random picks, character tierlists, achievements and community boards — all saved to your account.</p></div></div>
  <div class="kx-tool-grid">
   <button class="kx-tool" type="button" data-kx-action="duel"><span class="kx-tool-icon"><i data-lucide="swords"></i></span><span><b>Anime Duel</b><small>Choose the better anime and build an Elo ranking.</small></span><i data-lucide="arrow-up-right"></i></button>
   <button class="kx-tool" type="button" data-kx-action="roll"><span class="kx-tool-icon"><i data-lucide="dice-5"></i></span><span><b>Random Roll</b><small>Let fate choose what you watch next.</small></span><i data-lucide="arrow-up-right"></i></button>
@@ -1743,14 +1852,14 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
    <div class="kx-board-foot"><button class="btn primary" type="button" data-kx-action="add-char"><i data-lucide="plus"></i> Add character</button><span>Tap a character to move, edit or delete · Drag to move</span></div>
   </section>
   <section class="kx-panel">
-   <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="trophy"></i>YOUR PROGRESS</div><h3>Stats & trophies</h3><p>Achievements are private to your account and sync across devices.</p></div><span class="kx-trophy-mark">✦</span></div>
+   <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="trophy"></i>YOUR PROGRESS</div><h3>Stats & trophies</h3><p id="kxLabStatsCopy">Achievements are private to your account and sync across devices.</p></div><span class="kx-trophy-mark">✦</span></div>
    <div id="kxStats" class="kx-stats-grid"></div>
    <div class="kx-trophy-head"><h4>Achievements</h4><span id="kxTrophyCount">0 / 9 unlocked</span></div>
    <div id="kxTrophies" class="kx-trophies"></div>
   </section>
  </div>
  <section class="kx-panel kx-community" id="kxCommunity">
-  <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="globe"></i>THE GROUP</div><h3>Community boards & trophies</h3><p>Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.</p></div><span class="kx-community-mark">✦</span></div>
+  <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="globe"></i>THE GROUP</div><h3>Community boards & trophies</h3><p id="kxCommunityIntro">Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.</p></div><span class="kx-community-mark">✦</span></div>
   <div class="kx-community-bar"><div class="fa-people" id="communityPeople" role="radiogroup" aria-label="Choose a member"></div><select id="communitySelect" hidden aria-hidden="true" tabindex="-1"><option value="">Loading members…</option></select><button class="icon-btn" type="button" id="communityRefresh" aria-label="Refresh" title="Refresh"><i data-lucide="refresh-cw"></i></button></div>
   <div id="communityMeta" class="kx-friend-meta"></div>
   <div class="kx-community-grid"><div><h4 class="kx-mini-title">Character tierlist</h4><div class="kx-topics" id="communityTopics" role="tablist" aria-label="Topics"></div><div id="communityBoard" class="kx-tier-board kx-public-board"><div class="empty">Pick a member to see their board.</div></div></div><div><h4 class="kx-mini-title">Achievements</h4><div id="communityTrophies" class="kx-trophies"><div class="empty">Pick a member to see their trophies.</div></div></div></div>
@@ -1760,6 +1869,11 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
 <!-- PROFILE -->
 <section id="view-profile" class="view hidden">
  <div class="section-title"><div><div class="eyebrow ic"><i data-lucide="user-round"></i>Account</div><h2>My profile</h2><p>Your name, photo and settings.</p></div></div>
+ <div class="guest-callout" id="guestProfileCallout">
+  <span class="guest-callout-ic" aria-hidden="true"><i data-lucide="save"></i></span>
+  <div class="guest-callout-copy"><strong>Local guest archive</strong><span>Your gems, character boards and trophies live in this browser only. Log in to sync them across devices, or export a backup before clearing browser data.</span></div>
+  <div class="guest-callout-actions"><button class="btn primary small" type="button" data-do="login"><i data-lucide="log-in"></i> Log in</button><button class="btn small" type="button" data-do="export"><i data-lucide="download"></i> Export</button></div>
+ </div>
  <div class="pf-card">
   <div class="pf-avatar-wrap"><div class="pf-avatar" id="pfAvatar"></div><button class="icon-btn pf-cam" id="pfPick" type="button" aria-label="Change photo"><i data-lucide="camera"></i></button><input type="file" id="pfFile" accept="image/*" class="hidden"></div>
   <form id="pfForm" class="pf-form">
@@ -1771,11 +1885,24 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
  </div>
  <div class="pf-stats" id="pfStats"></div>
  <div class="pf-bar" id="pfBar"></div><div class="pf-legend" id="pfLegend"></div>
+ <section class="kx-panel" id="backupPanel">
+  <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="save"></i>BACKUP</div><h3>Your archive, safe</h3><p id="backupHint">Export a full backup of your list, character boards and achievements any time.</p></div><span class="kx-live-dot" id="backupMode">LOCAL ONLY</span></div>
+  <div class="kx-share-list">
+   <div class="share-row"><div class="lite-copy"><strong><i data-lucide="download"></i> Export a full backup</strong><span>One JSON file with your anime list, character boards and trophies.</span></div><button class="btn small" type="button" data-do="export"><i data-lucide="download"></i> Export</button></div>
+   <div class="share-row"><div class="lite-copy"><strong><i data-lucide="upload"></i> Restore a backup</strong><span>Import a KIROKU JSON backup on this device or account.</span></div><button class="btn small" type="button" data-do="import-json"><i data-lucide="upload"></i> Import</button></div>
+  </div>
+  <p class="theme-status" id="backupLast">No backup exported yet.</p>
+  <div class="pf-actions" style="margin-top:10px"><button class="btn ghost small guest-only" type="button" data-do="clear-guest"><i data-lucide="trash-2"></i> Clear local guest data</button></div>
+ </section>
  <section class="kx-panel pf-ach" id="pfAchievements">
   <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="trophy"></i>Achievements</div><h3>Your achievements</h3><p>Unlock them by using KIROKU. Other members see them on your public profile if you share achievements.</p></div><span class="pf-ach-count" id="pfAchCount">0 / 0</span></div>
   <div class="pf-ach-bar" aria-hidden="true"><span id="pfAchFill"></span></div>
   <p class="pf-ach-note" id="pfAchNote"></p>
   <div class="kx-trophies wide" id="pfAchGrid"></div>
+ </section>
+ <section class="kx-panel" id="kxHistoryPanel">
+  <div class="kx-panel-head"><div><div class="eyebrow ic"><i data-lucide="history"></i>ON THIS DEVICE ONLY</div><h3>Watch history</h3><p>Episodes you've opened recently. Kept locally in this browser, never synced to the cloud.</p></div><button class="btn ghost" type="button" id="kxHistClear"><i data-lucide="trash-2"></i> Clear</button></div>
+  <div id="kxHistoryList" class="kx-watch-grid"></div>
  </section>
  <div class="theme-studio" id="themeStudio">
   <div class="theme-studio-head"><div><div class="eyebrow ic"><i data-lucide="palette"></i>Personalize KIROKU</div><h3>Appearance</h3><p>Three themes: AMOLED black, Material Dark and Material Light. Your choice is saved on this browser, per account.</p></div></div>
@@ -1784,7 +1911,6 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
    <button class="seg-btn" type="button" data-theme-pick="dark" aria-pressed="false"><i data-lucide="moon"></i>Material Dark · Charcoal</button>
    <button class="seg-btn" type="button" data-theme-pick="light" aria-pressed="false"><i data-lucide="sun"></i>Material Light · Paper</button>
   </div>
-  <p class="theme-status" id="themeStatus" aria-live="polite">AMOLED is active.</p>
   <div class="sub-label"><i data-lucide="palette"></i>Accent colour</div>
   <div class="swatches" id="swatches" role="group" aria-label="Accent colour"><button class="swatch" type="button" data-accent-pick="vermilion" aria-pressed="true" aria-label="Vermilion" title="Vermilion"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="sakura" aria-pressed="false" aria-label="Sakura" title="Sakura"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="amber" aria-pressed="false" aria-label="Amber" title="Amber"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="matcha" aria-pressed="false" aria-label="Matcha" title="Matcha"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="lime" aria-pressed="false" aria-label="Lime" title="Lime"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="blue" aria-pressed="false" aria-label="Blue" title="Blue"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="violet" aria-pressed="false" aria-label="Violet" title="Violet"><i data-lucide="check"></i></button><button class="swatch" type="button" data-accent-pick="pink" aria-pressed="false" aria-label="Pink" title="Pink"><i data-lucide="check"></i></button></div>
   <div class="sub-label"><i data-lucide="languages"></i>Language</div>
@@ -1822,11 +1948,12 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
     <button class="btn small" type="button" id="wpNext" data-wp-step="1" aria-label="Next episode"><i data-lucide="arrow-right"></i></button>
    </div>
    <div class="wv-ctrl">
-    <div class="seg wp-tabs" role="tablist" aria-label="Language">
+    <div class="seg wp-tabs three" role="tablist" aria-label="Language">
      <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true">RU · AniLiberty</button>
      <button class="seg-btn" type="button" role="tab" data-wp-tab="en" aria-pressed="false" aria-disabled="true">EN · Anivexa</button>
+     <button class="seg-btn" type="button" role="tab" data-wp-tab="ak" aria-pressed="false" aria-disabled="true">AK · Aksor</button>
     </div>
-    <div id="wpProvWrap" hidden><div class="wp-eps-label">Provider</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Provider"></div></div>
+    <div id="wpProvWrap" hidden><div class="wp-eps-label" id="wpProvLabel">Provider</div><div class="wp-eps-label" id="wpVoiceLabel" hidden>Voice</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Provider"></div></div>
     <div id="wpAudioWrap" hidden><div class="seg wp-audio" id="wpAudio" role="tablist" aria-label="Audio">
      <button class="seg-btn" type="button" role="tab" data-wp-audio="sub" aria-pressed="false">SUB</button>
      <button class="seg-btn" type="button" role="tab" data-wp-audio="dub" aria-pressed="false">DUB</button>
@@ -1835,6 +1962,7 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
    </div>
    <p class="wp-note" id="wpStatus" aria-live="polite"></p>
    <p class="wp-note" id="wpCredit" hidden><span>Russian voice-over and video:</span> <a href="https://aniliberty.top" target="_blank" rel="noopener">AniLibria</a></p>
+   <p class="wp-note" id="wpCreditAk" hidden><span>Aksor voice-over and video:</span> <a href="https://aksor.tv" target="_blank" rel="noopener">Aksor</a></p>
    <p class="wp-note">Streams come from third-party providers. Availability may vary.</p>
   </div>
   <aside class="wv-side">
@@ -1850,11 +1978,11 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
 
 <div class="modal-backdrop" id="kxTopicModal"><div class="modal">
  <div class="modal-head"><h2 id="kxTopicModalTitle">New topic</h2><button class="close" data-close="kxTopicModal" aria-label="Close"><i data-lucide="x"></i></button></div>
- <form class="form-grid" id="kxTopicForm"><label class="form-label">Topic name<input class="field" id="kxTopicInput" maxlength="40" required placeholder="Best villains"></label><div class="kx-suggestions" id="kxTopicSuggestions"><button type="button" data-kx-suggestion="Best heroes">Best heroes</button><button type="button" data-kx-suggestion="Best villains">Best villains</button><button type="button" data-kx-suggestion="Strongest">Strongest</button><button type="button" data-kx-suggestion="Favourite characters">Favourite characters</button></div><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxTopicModal">Cancel</button><button class="btn primary" type="submit">Save topic</button></div><button class="btn ghost kx-delete-topic" type="button" id="kxDeleteTopic">Delete topic</button></form>
+ <form class="form-grid" id="kxTopicForm"><label class="form-label">Topic name<input class="field" id="kxTopicInput" maxlength="40" required placeholder="Topic name"></label><div class="kx-suggestions" id="kxTopicSuggestions"><button type="button" data-kx-suggestion="Best heroes">Best heroes</button><button type="button" data-kx-suggestion="Best villains">Best villains</button><button type="button" data-kx-suggestion="Strongest">Strongest</button><button type="button" data-kx-suggestion="Favourite characters">Favourite characters</button></div><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxTopicModal">Cancel</button><button class="btn primary" type="submit">Save topic</button></div><button class="btn ghost kx-delete-topic" type="button" id="kxDeleteTopic">Delete topic</button></form>
 </div></div>
 <div class="modal-backdrop" id="kxCharModal"><div class="modal">
  <div class="modal-head"><h2 id="kxCharModalTitle">Add character</h2><button class="close" data-close="kxCharModal" aria-label="Close"><i data-lucide="x"></i></button></div>
- <form class="form-grid" id="kxCharForm"><label class="form-label">Character name<input class="field" id="kxCharName" required maxlength="60" placeholder="Ryomen Sukuna"></label><label class="form-label">Anime / source<input class="field" id="kxCharFrom" maxlength="60" placeholder="Jujutsu Kaisen"></label><label class="form-label">Tier<select class="field" id="kxCharTier"><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="">Unranked</option></select></label><label class="form-label">Portrait URL<input class="field" id="kxCharImage" placeholder="https://..."></label><label class="form-label">Or upload portrait<input class="field" id="kxCharFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="upload-warn">⚠ Uploading from a phone gallery can fail — not recommended. Use the portrait URL above instead.</span></label><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxCharModal">Cancel</button><button class="btn primary" type="submit">Save character</button></div><button class="btn ghost kx-delete-topic" type="button" id="kxDeleteChar">Delete character</button></form>
+ <form class="form-grid" id="kxCharForm"><label class="form-label">Character name<input class="field" id="kxCharName" required maxlength="60" placeholder="Character name"></label><label class="form-label">Anime / source<input class="field" id="kxCharFrom" maxlength="60" placeholder="Jujutsu Kaisen"></label><label class="form-label">Tier<select class="field" id="kxCharTier"><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="">Unranked</option></select></label><label class="form-label">Portrait URL<input class="field" id="kxCharImage" placeholder="https://..."></label><label class="form-label">Or upload portrait<input class="field" id="kxCharFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="upload-warn">⚠ Uploading from a phone gallery can fail — not recommended. Use the portrait URL above instead.</span></label><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxCharModal">Cancel</button><button class="btn primary" type="submit">Save character</button></div><button class="btn ghost kx-delete-topic" type="button" id="kxDeleteChar">Delete character</button></form>
 </div></div>
 <div class="modal-backdrop" id="kxMoveModal"><div class="modal kx-move-modal">
  <div class="modal-head"><div><h2 id="kxMoveName">Character</h2><p id="kxMoveFrom" class="kx-move-from"></p></div><button class="close" data-close="kxMoveModal" aria-label="Close"><i data-lucide="x"></i></button></div>
@@ -1877,7 +2005,7 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
   <button class="btn primary" type="button" id="recapGenerate"><i data-lucide="image"></i> Generate image</button>
  </div>
 </div></div>
-<div class="modal-backdrop" id="kxImageModal"><div class="modal"><div class="modal-head"><h2>Your KIROKU image</h2><button class="close" data-close="kxImageModal" aria-label="Close"><i data-lucide="x"></i></button></div><img id="kxPreviewImage" class="kx-preview-image" alt="KIROKU export preview"><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxImageModal">Close</button><button class="btn" type="button" id="kxShareImage"><i data-lucide="share-2"></i> Share</button><button class="btn primary" type="button" id="kxDownloadImage"><i data-lucide="download"></i> Save image</button></div></div></div>
+<div class="modal-backdrop" id="kxImageModal"><div class="modal"><div class="modal-head"><h2>Your KIROKU image</h2><button class="close" data-close="kxImageModal" aria-label="Close"><i data-lucide="x"></i></button></div><img id="kxPreviewImage" class="kx-preview-image" alt="KIROKU export preview" loading="lazy" decoding="async"><div class="kx-modal-actions"><button class="btn ghost" type="button" data-close="kxImageModal">Close</button><button class="btn" type="button" id="kxShareImage"><i data-lucide="share-2"></i> Share</button><button class="btn primary" type="button" id="kxDownloadImage"><i data-lucide="download"></i> Save image</button></div></div></div>
 
 <div class="modal-backdrop" id="exModal" role="dialog" aria-modal="true" aria-labelledby="exModalTitle"><div class="modal ex-modal">
  <div class="modal-head"><div><div class="eyebrow" id="exModalKind">Anime</div><h2 id="exModalTitle">Title</h2></div><button class="close" data-close="exModal" aria-label="Close"><i data-lucide="x"></i></button></div>
@@ -1980,6 +2108,7 @@ ENTRIES=ENTRIES.concat([
  ["Your boards are still loading. Try again in a moment.","Ваши доски ещё загружаются. Повторите через мгновение.","Taxtalaringiz hali yuklanmoqda. Birozdan soʻng urinib koʻring."]]);
 ENTRIES=ENTRIES.concat([["Watch","Смотреть","Koʻrish"],["Looking for players…","Ищем плееры…","Pleyerlar qidirilmoqda…"],["Loading stream…","Загружаем поток…","Oqim yuklanmoqda…"],["No players found for this title.","Для этого тайтла плееры не найдены.","Bu nom uchun pleyer topilmadi."],["Could not load players. Try again.","Не удалось загрузить плееры. Попробуйте снова.","Pleyerlarni yuklab boʻlmadi. Qayta urinib koʻring."],["Could not play this episode.","Не удалось воспроизвести серию.","Bu qismni ijro etib boʻlmadi."],["Retry","Повторить","Qayta urinish"],["Episodes","Серии","Qismlar"],["Episode","Серия","Qism"],["Not available for this title","Недоступно для этого тайтла","Bu nom uchun mavjud emas"],["Streams come from third-party providers. Availability may vary.","Потоки предоставляют сторонние сервисы. Доступность может меняться.","Oqimlar uchinchi tomon xizmatlaridan olinadi. Mavjudlik oʻzgarishi mumkin."],["RU · Maintenance","RU · На обслуживании","RU · Texnik ishlar"],["EN · Anivexa","EN · Anivexa","EN · Anivexa"],["Russian streaming is under maintenance. Check back soon.","Русская озвучка временно на обслуживании. Загляните позже.","Ruscha translyatsiya vaqtincha texnik ishlar tufayli ishlamayapti. Keyinroq qayta urinib koʻring."],["Provider","Провайдер","Provayder"],["This provider's format isn't supported yet.","Формат этого провайдера пока не поддерживается.","Bu provayder formati hali qoʻllab-quvvatlanmaydi."],["No English streams found for this title.","Английские потоки для этого тайтла не найдены.","Bu nom uchun inglizcha oqim topilmadi."],["Quality","Качество","Sifat"],["Auto","Авто","Avto"]]);
 ENTRIES=ENTRIES.concat([["RU · AniLiberty","RU · AniLiberty","RU · AniLiberty"],["No streams found for this title.","Для этого тайтла потоки не найдены.","Bu nom uchun oqimlar topilmadi."],["No Russian streams found for this title.","Русские потоки для этого тайтла не найдены.","Bu nom uchun ruscha oqim topilmadi."],["Russian voice-over and video:","Русская озвучка и видео:","Ruscha ovoz va video:"]]);
+ENTRIES=ENTRIES.concat([["AK · Aksor","AK · Aksor","AK · Aksor"],["Voice","Озвучка","Ovoz"],["No Aksor streams found for this title.","Потоки Aksor для этого тайтла не найдены.","Bu nom uchun Aksor oqimlari topilmadi."],["Aksor voice-over and video:","Озвучка и видео Aksor:","Aksor ovozi va videosi:"]]);
 ENTRIES=ENTRIES.concat([["Today","Сегодня","Bugun"],["Birthdays today","Именинники сегодня","Bugungi tugʻilgan kunlar"]]);
 ENTRIES=ENTRIES.concat([["Topics","Темы","Mavzular"],["Refresh","Обновить","Yangilash"],["Choose a member","Выберите участника","Aʼzoni tanlang"],["No shared boards yet","Пока нет открытых досок","Hozircha ochiq taxtalar yoʻq"],["Preparing your archive","Готовим ваш архив","Arxivingiz tayyorlanmoqda"]]);
 ENTRIES=ENTRIES.concat([["Previous episode","Предыдущая серия","Oldingi qism"],["Next episode","Следующая серия","Keyingi qism"],["Title page","Страница тайтла","Nom sahifasi"],["Link copied.","Ссылка скопирована.","Havola nusxalandi."]]);
@@ -2187,10 +2316,44 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, 
 const SHARE_KEYS = ["share_anime","share_tiers","share_trophies"];
 const DEFAULT_SHARING = {share_anime:true, share_tiers:true, share_trophies:true};
 const state = {user:null, anime:[], search:"", sort:"rank", view:"home", friendLists:[], community:[], pendingSave:Promise.resolve(), savingCount:0, realtime:null};
+const GUEST_USER = {id:"local-guest", username:"guest", display_name:"Guest", role:"guest", avatar_url:"", bio:"", icon:"user-round", suffix:"", sharing:{...DEFAULT_SHARING}, guest:true};
+const isGuest = () => !!(state.user && state.user.guest);
+const GUEST_LIST_KEY = "kiroku_list_guest";
+const GUEST_EXTRA_KEY = "kiroku_extra_guest";
+const GUEST_PROFILE_KEY = "kiroku_guest_profile";
+const GUEST_STATUSES = ["watching","completed","plan_to_watch","dropped","on_hold"];
+function guestUser(){
+ const saved=getJSON(GUEST_PROFILE_KEY,null);
+ const p=saved&&typeof saved==="object"?saved:{};
+ return Object.assign({},GUEST_USER,{
+  display_name:String(p.display_name||GUEST_USER.display_name).slice(0,30),
+  bio:String(p.bio||"").slice(0,160),
+  avatar_url:cleanImg(p.avatar_url)
+ });
+}
+function guestList(){
+ const saved=getJSON(GUEST_LIST_KEY,null);
+ if(!Array.isArray(saved))return [];
+ return saved.slice(0,300).map((it,i)=>({
+  ...it,
+  id:cleanId(it&&it.id,"guest-"+i),
+  title:String((it&&it.title)||"Untitled").slice(0,80),
+  search:String((it&&it.search)||(it&&it.title)||"").slice(0,120),
+  note:String((it&&it.note)||"").slice(0,220),
+  tag:String((it&&it.tag)||"PERSONAL PICK").slice(0,35),
+  image:cleanImg(it&&it.image),
+  favorite:!!(it&&it.favorite),
+  status:GUEST_STATUSES.includes(it&&it.status)?it.status:"plan_to_watch",
+  eps:it&&it.eps?Number(it.eps):null
+ }));
+}
+function saveGuestListNow(){
+ try{return rawSet(GUEST_LIST_KEY,JSON.stringify(state.anime.map(a=>({...a}))));}catch(e){return false;}
+}
 const profileDecoration = username => SEEDS.find(x => x.username.toLowerCase() === String(username||"").toLowerCase()) || {};
 const uuid = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
 function mapDbAnime(row){
- return {id:row.id, title:row.title, search:row.search_title||row.title, note:row.note||"", tag:row.tag||"", image:row.image_url||"", favorite:!!row.favorite, status:row.status||"plan_to_watch", catalog:row.catalog_id||null};
+ return {id:row.id, title:row.title, search:row.search_title||row.title, note:row.note||"", tag:row.tag||"", image:row.image_url||"", favorite:!!row.favorite, status:row.status||"plan_to_watch", catalog:row.catalog_id||null, eps:row.eps||null};
 }
 function profileToUser(profile){
  const deco=profileDecoration(profile.username);
@@ -2222,7 +2385,8 @@ async function fetchProfile(userId, authUser){
 }
 async function loadOwnList(){
  if(!state.user) return;
- const {data,error}=await db.from("user_anime").select("id,user_id,catalog_id,title,search_title,note,tag,image_url,favorite,status,rank").eq("user_id",state.user.id).order("rank",{ascending:true}).order("created_at",{ascending:true});
+ if(state.user.guest){state.anime=guestList();state.synced=new Map();return;}
+ const {data,error}=await db.from("user_anime").select("id,user_id,catalog_id,title,search_title,note,tag,image_url,favorite,status,rank,eps").eq("user_id",state.user.id).order("rank",{ascending:true}).order("created_at",{ascending:true});
  if(error) throw error;
  state.anime=(data||[]).map(mapDbAnime);
  state.synced=new Map(state.anime.map((it,i)=>[it.id,rowSig(rowOf(it,i,state.user.id))]));
@@ -2232,22 +2396,34 @@ async function loadOwnList(){
   if(Array.isArray(localSaved)){
    state.anime=localSaved.map(a=>({...a,status:a.status||"plan_to_watch"}));
    if(state.anime.length)await saveList();
-  }else if(state.user.role==="admin"){
-   state.anime=cloneStarter().map(a=>({...a,status:"plan_to_watch"}));
-   await saveList();
+  }else{
+   // A guest archive built on this browser follows the owner into their account (only when the account is empty).
+   const guestSaved=guestList();
+   if(guestSaved.length){
+    state.anime=guestSaved.slice(0,300);
+    if(await saveList())showToast("Guest archive imported into your account.");
+   }else if(state.user.role==="admin"){
+    state.anime=cloneStarter().map(a=>({...a,status:"plan_to_watch"}));
+    await saveList();
+   }
   }
  }
 }
 const isUuid=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(id||""));
 function rowOf(item,index,owner){
  const catalog=item.catalog||(/^a\d+$/.test(String(item.id||""))?String(item.id):null);
- return {id:item.id,user_id:owner,catalog_id:catalog,title:String(item.title||"Untitled"),search_title:String(item.search||item.title||""),note:String(item.note||""),tag:String(item.tag||""),image_url:String(item.image||""),favorite:!!item.favorite,status:item.status||"plan_to_watch",rank:index};
+ return {id:item.id,user_id:owner,catalog_id:catalog,title:String(item.title||"Untitled"),search_title:String(item.search||item.title||""),note:String(item.note||""),tag:String(item.tag||""),image_url:String(item.image||""),favorite:!!item.favorite,status:item.status||"plan_to_watch",rank:index,eps:item.eps?Number(item.eps):null};
 }
-const rowSig=r=>JSON.stringify([r.catalog_id,r.title,r.search_title,r.note,r.tag,r.image_url,r.favorite,r.status,r.rank]);
+const rowSig=r=>JSON.stringify([r.catalog_id,r.title,r.search_title,r.note,r.tag,r.image_url,r.favorite,r.status,r.rank,r.eps]);
 // Only rows that actually changed are sent (a reorder used to re-upload every poster of the whole list,
 // and every row fired a realtime event at every other member).
 function saveList(){
  if(!state.user) return Promise.resolve(true);
+ if(state.user.guest){
+  const ok=saveGuestListNow();
+  if(!ok)showToast("Could not save in this browser. Storage may be full — export a backup.");
+  return Promise.resolve(ok);
+ }
  const owner=state.user.id;
  const rows=state.anime.map((item,index)=>{if(!isUuid(item.id)) item.id=uuid();return rowOf(item,index,owner);});
  const persist=async()=>{
@@ -2279,7 +2455,7 @@ async function fetchPublicLab(ids){
 }
 let friendBusy=false,friendAgain=false,friendTimer=0;
 async function refreshFriendLists(force){
- if(!state.user) return;
+ if(!state.user||state.user.guest) return;
  if(friendBusy){friendAgain=true;return;}
  friendBusy=true;
  try{
@@ -2309,7 +2485,7 @@ function scheduleFriendRefresh(ms){
  clearTimeout(friendTimer);
  friendTimer=setTimeout(()=>{if(document.hidden){state.staleSocial=true;return;}refreshFriendLists();},ms==null?800:ms);
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.staleSocial&&state.user){state.staleSocial=false;scheduleFriendRefresh(100);}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.staleSocial&&state.user&&!state.user.guest){state.staleSocial=false;scheduleFriendRefresh(100);}});
 // A member's full list is fetched only when someone actually opens it.
 const animeLoading=new Map();
 function ensureAnime(f){
@@ -2379,6 +2555,11 @@ function fillCommunityPeople(people,cur){
 }
 function renderCommunityPicker(previous){
  const select=$("communitySelect");if(!select)return;
+ if(isGuest()){
+  select.innerHTML='<option value="">Sign in to browse community</option>';
+  const el=$("communityPeople");if(el)el.innerHTML='<span class="fa-none">Sign in to browse community boards.</span>';
+  renderCommunityBoard();return;
+ }
  const people=communityPeople();
  select.innerHTML=people.length?people.map(f=>`<option value="${esc(f.user.id)}">${esc(f.user.display_name||f.user.username)}</option>`).join(""):`<option value="">No shared boards yet</option>`;
  const keep=previous||select.value;
@@ -2399,6 +2580,13 @@ function achCardHTML(t,i,ts,withProg){
 function renderCommunityBoard(){
  const meta=$("communityMeta"),board=$("communityBoard"),trophies=$("communityTrophies");
  if(!board||!trophies)return;
+ if(isGuest()){
+  if(meta)meta.innerHTML="";
+  const tabs=$("communityTopics");if(tabs)tabs.innerHTML="";
+  board.innerHTML='<div class="empty">Sign in to browse character boards shared by the group.</div>';
+  trophies.innerHTML='<div class="empty">Sign in to see community achievements.</div>';
+  return;
+ }
  const select=$("communitySelect"),person=state.friendLists.find(f=>f.user.id===(select&&select.value)&&(f.user.sharing.share_tiers||f.user.sharing.share_trophies));
  if(!person){if(meta)meta.innerHTML="";board.innerHTML='<div class="empty">Choose a member to browse their shared boards.</div>';trophies.innerHTML='<div class="empty">Achievements appear here.</div>';return;}
  const name=person.user.display_name||person.user.username;
@@ -2420,6 +2608,13 @@ function renderCommunityBoard(){
 function renderFriendArchive(){
  const select=$("friendSelect"), target=$("friendArchiveList"), meta=$("kxFriendMeta");
  if(!target)return;
+ if(isGuest()){
+  if(meta)meta.innerHTML="";
+  target.dataset.sig="";
+  target.innerHTML='<div class="empty"><strong>Community is for signed-in members.</strong><br>Log in to browse friends’ archives and group activity. Your guest archive stays on this device.</div>';
+  renderGroupWatching();
+  return;
+ }
  const chosen=state.friendLists.find(f=>f.user.id===(select&&select.value)&&f.user.sharing.share_anime);
  syncFaPeople();renderFaChips(chosen);
  if(!chosen){if(meta)meta.innerHTML="";target.innerHTML='<div class="empty">No friends’ lists to show yet. They will appear here after they join KIROKU.</div>';target.dataset.sig="";renderGroupWatching();return;}
@@ -2449,6 +2644,11 @@ function renderFriendArchive(){
 function fillCovers(container,items){items.forEach(item=>{if(cleanImg(item.image))return;const poster=container.querySelector(`.poster[data-id="${CSS.escape(item.id)}"]`);if(poster)attachPoster(poster,item);});}
 function renderGroupWatching(){
  const target=$("kxGroupWatching");if(!target)return;
+ if(isGuest()){
+  const items=state.anime.filter(a=>a.status==="watching").slice(0,6);
+  target.innerHTML=items.length?items.map(a=>`<div class="kx-watch-card"><div class="kx-watch-poster">${cleanImg(a.image)?`<img class="cover" src="${esc(a.image)}" alt="" loading="lazy" decoding="async">`:`<span>${esc(Array.from(a.title)[0]||"?")}</span>`}</div><div class="kx-watch-copy"><b>${esc(a.title)}</b><small>You · saved on this device</small></div><span class="kx-live-dot" aria-label="Watching">●</span></div>`).join(""):'<div class="kx-watch-empty">Mark an anime as “Watching” to see it here. In guest mode this activity stays on your device.</div>';
+  return;
+ }
  const byId=new Map(state.friendLists.map(f=>[f.user.id,f.user]));
  const entries=[];
  if(state.user)state.anime.filter(a=>a.status==="watching").forEach(a=>entries.push({u:state.user,you:true,item:a}));
@@ -2462,6 +2662,13 @@ function personFor(id){
 }
 function renderMembers(){
  const el=$("membersStrip");if(!el)return;
+ const block=$("membersBlock");
+ if(isGuest()){
+  // Guests have no member list: hide the whole block instead of showing an empty heading (the guest callout already explains sign-in).
+  if(block)block.style.display="none";
+  el.innerHTML="";return;
+ }
+ if(block)block.style.display="";
  const chip=(u,me)=>{const name=u.display_name||u.username;return `<button class="member-chip${me?" me":""}" type="button" role="listitem" data-member="${esc(u.id)}" aria-label="${esc(name)}"><span class="member-av">${avatarInner(u)}</span><b>${esc(me?"You":name)}${devBadge(u)}</b><small>@${esc(u.username)}</small></button>`;};
  const sorted=state.friendLists.slice().sort((a,b)=>String(a.user.display_name||a.user.username).localeCompare(String(b.user.display_name||b.user.username)));
  el.innerHTML=(state.user?chip(state.user,true):"")+sorted.map(f=>chip(f.user,false)).join("");
@@ -2472,7 +2679,7 @@ function memberLab(p){
  return kxNorm(lab&&lab.tiers?lab:{tiers:{active:"",topics:[]},trophies:(lab&&lab.trophies)||{}});
 }
 function openMember(id,opts){
- if(!state.user)return;
+ if(!state.user||state.user.guest)return;
  const p=personFor(id);if(!p){showToast("That member could not be found.");return;}
  state.memberId=id;state.mpStatus="all";state.mpTopic="";
  if(!p.self&&typeof kxBump==="function"&&kxDataReady)kxBump("visits");
@@ -2484,7 +2691,7 @@ function memberBack(){
  showView(state.lastMain||"home");
 }
 function openFromHash(){
- const m=/^#u\/(.+)$/.exec(location.hash||"");if(!m||!state.user)return false;
+ const m=/^#u\/(.+)$/.exec(location.hash||"");if(!m||!state.user||state.user.guest)return false;
  let uname="";try{uname=decodeURIComponent(m[1]).toLowerCase();}catch(e){return false;}
  const p=state.user.username.toLowerCase()===uname?personFor(state.user.id):state.friendLists.find(f=>f.user.username.toLowerCase()===uname);
  if(!p)return false;
@@ -2555,6 +2762,7 @@ function renderMember(){
  icons();
 }
 async function startRealtime(){
+ if(!state.user||state.user.guest) return;
  if(state.realtime) await db.removeChannel(state.realtime);
  const id=state.user.id;let ownTimer=0;
  const reloadOwn=()=>{clearTimeout(ownTimer);ownTimer=setTimeout(async()=>{if(!state.user||state.savingCount>0)return;try{await loadOwnList();renderAll();}catch(e){console.warn(e);}},600);};
@@ -2574,16 +2782,76 @@ async function startRealtime(){
   .subscribe();
 }
 let welcomeShownFor="";
-function handleSignedOut(message){
- state.user=null;state.anime=[];state.friendLists=[];state.community=[];
+// Guests are first-class users of the archive: no account required, everything local to this browser.
+function enterGuestMode(message){
+ state.user=guestUser();
+ state.anime=guestList();
+ state.synced=new Map();
+ state.friendLists=[];state.community=[];state.watching=[];
  welcomeShownFor="";
  if(state.realtime){db.removeChannel(state.realtime);state.realtime=null;}
  if(typeof kxResetExtraData==="function")kxResetExtraData();
- document.body.classList.add("locked");
- const gate=$("loginGate");if(gate)gate.style.display="grid";
- resetLoginGate();
- closeAllModals();showView("home",true);updateUserButton();loadTheme();syncSharingUI();
+ document.body.classList.remove("locked","auth-checking","gate-open");
+ document.body.classList.add("guest-mode");
+ try{
+  if(sessionStorage.getItem("kiroku_guest_banner_hidden")==="1")document.body.classList.add("guest-banner-off");
+  else document.body.classList.remove("guest-banner-off");
+ }catch(e){document.body.classList.remove("guest-banner-off");}
+ const gate=$("loginGate");if(gate)gate.style.display="none";
+ closeAllModals();
+ const bootRoute=(typeof krParse==="function")?krParse(location.hash):null;
+ loadTheme();updateUserButton();syncGuestCopy();syncSharingUI();
+ renderAll();
+ if(typeof renderCommunityPicker==="function")renderCommunityPicker();
+ if(typeof kxLoadExtraData==="function")kxLoadExtraData();
+ showView("home",true);
+ if(bootRoute){state.lastMain="home";krOpen(bootRoute,{replace:true});}
+ renderBackupPanel();
+ icons();
  if(message)showToast(message);
+}
+function handleSignedOut(message){enterGuestMode(message);}
+function openLoginGate(){
+ const gate=$("loginGate");if(!gate)return;
+ resetLoginGate();
+ document.body.classList.add("gate-open");
+ gate.style.display="grid";
+ setTimeout(()=>{const e=$("gateEmail");if(e&&!e.value)e.focus();},80);
+}
+function closeLoginGate(){
+ const gate=$("loginGate");if(gate)gate.style.display="none";
+ document.body.classList.remove("gate-open");
+ if(!state.user)enterGuestMode();
+}
+function syncGuestCopy(){
+ const guest=isGuest();
+ const set=(id,val)=>{const el=$(id);if(el)el.textContent=val;};
+ set("friendsArchiveIntro",guest?"Sign in to browse the group’s rankings. Guests can still build a private local archive.":"Browse everyone’s rankings. You can add a friend’s gem to your own list, but only its owner can edit it.");
+ set("kxGroupWatchCopy",guest?"Your “Watching” titles, saved on this device only.":"See what members have marked as watching, synced across devices.");
+ const badge=$("kxGroupWatchBadge");if(badge)badge.textContent=guest?"LOCAL":"SYNCED";
+ set("featuresIntro",guest?"Duels, random picks, character tierlists and achievements — saved in this browser only.":"Duels, random picks, character tierlists, achievements and community boards — all saved to your account.");
+ set("kxLabStatsCopy",guest?"Achievements are saved in this browser only. Sign in to sync them across devices.":"Achievements are private to your account and sync across devices.");
+ set("kxCommunityIntro",guest?"Sign in to browse boards and achievements shared by the group. Guest boards stay on this device.":"Browse tier lists and achievements shared by other members. Read-only — only the owner can edit them.");
+ renderBackupPanel();
+}
+function renderBackupPanel(){
+ const guest=isGuest();
+ const hint=$("backupHint"),mode=$("backupMode"),last=$("backupLast");
+ if(hint)hint.textContent=guest?"Export a full backup of your guest list, character boards and achievements. Keep it safe before clearing browser data.":"Export a full backup of your list, character boards and achievements any time.";
+ if(mode)mode.textContent=guest?"LOCAL ONLY":"SYNCED";
+ if(last){
+  let ts=0;
+  try{ts=Number(localStorage.getItem("kiroku_backup_stamp_"+((state.user&&state.user.username)||"guest").toLowerCase()))||0;}catch(e){}
+  last.textContent=ts?"Last backup: "+new Date(ts).toLocaleString():"No backup exported yet.";
+ }
+}
+async function clearGuestData(){
+ if(!isGuest())return;
+ if(!(await kxConfirm(tx("Delete all guest data stored in this browser? Export a backup first if you want to keep it."),tx("Delete"))))return;
+ [GUEST_LIST_KEY,GUEST_EXTRA_KEY,GUEST_PROFILE_KEY].forEach(k=>rawDel(k));
+ ["kiroku_watch_history_guest","kiroku_theme_guest","kiroku_accent_guest","kiroku_lite_guest","kiroku_char_poster_cache","kiroku_backup_stamp_guest"].forEach(k=>rawDel(k));
+ if(typeof kxResetExtraData==="function")kxResetExtraData();
+ enterGuestMode("Guest data cleared.");
 }
 // Every auth transition goes through one serial queue. This prevents a manual
 // sign-in and an onAuthStateChange callback from loading the same account twice,
@@ -2613,9 +2881,9 @@ async function loadAccount(session, welcome){
   const profile=await fetchProfile(session.user.id, session.user);
   state.user=profileToUser(profile);
   await loadOwnList();
-  document.body.classList.remove("locked");$("loginGate").style.display="none";
+  document.body.classList.remove("locked","guest-mode","guest-banner-off","gate-open");$("loginGate").style.display="none";
   const bootRoute=krParse(location.hash); // read BEFORE showView() strips route hashes
-  loadTheme();updateUserButton();renderAll();
+  loadTheme();updateUserButton();syncGuestCopy();renderAll();
   if(bootRoute){state.lastMain="home";krOpen(bootRoute,{replace:true});}else showView("home");
   await Promise.allSettled([refreshFriendLists(),startRealtime()]);
   if(typeof kxLoadExtraData==="function")await kxLoadExtraData();
@@ -2629,7 +2897,7 @@ async function loadAccount(session, welcome){
 }
 function updateUserButton(){
  const btn=$("userButton"),out=$("logoutButton"),u=state.user;
- if(u){
+ if(u&&!u.guest){
   btn.innerHTML=`<span class="nav-avatar">${avatarInner(u)}</span><span class="login-label">${esc(u.display_name||u.username)}</span>${devBadge(u)}`;
   out.style.display="inline-flex";
  }else{btn.innerHTML='<i data-lucide="user-round"></i><span class="login-label">Log in</span>';out.style.display="none";}
@@ -2658,7 +2926,7 @@ db.auth.onAuthStateChange((event,session)=>{
   return;
  }
  if(event==="SIGNED_OUT"){
-  enqueueAuth(async()=>{if(state.user)handleSignedOut("Your session ended.");});
+  enqueueAuth(async()=>{if(state.user&&!state.user.guest)handleSignedOut("Your session ended.");});
  }
 });
 
@@ -3122,7 +3390,7 @@ function showView(name, force){
  state.tabView = sub ? (state.lastMain || "home") : name;
  document.querySelectorAll(".nav-link,.tab").forEach(l => l.classList.toggle("active", l.dataset.view === state.tabView));
  document.body.classList.toggle("rankings-view", name === "builder");
- $("fab").classList.toggle("hidden", name !== "home");
+ $("fab").classList.toggle("hidden", name !== "explore");
  moveNavIndicator(); moveTabIndicator();
  const token = ++viewToken, goingRight = VIEW_ORDER.indexOf(name) >= VIEW_ORDER.indexOf(prev);
  const sameView = !current || current === target;
@@ -3235,6 +3503,7 @@ function syncSharingUI(){
  }
 }
 async function toggleSharing(key){
+ if(isGuest()){showToast("Log in to share with the community.");return;}
  if(!state.user||!SHARE_KEYS.includes(key)){showToast("Log in first.");return;}
  const button=$(SHARE_BUTTONS[key]);if(button)button.disabled=true;
  const next=!(state.user.sharing[key]!==false);
@@ -3280,7 +3549,7 @@ function setAuthMode(mode){
  $("magicPane").classList.toggle("hidden",!magic);
  $("gateCopy").textContent=magic
   ? "No password needed. We'll email you a secure login link and a one-time code."
-  : "Sign in with your email to enter your archive. Everything is synced securely across your devices.";
+  : "Sign in with your email to sync your archive across devices — or continue as a guest and keep everything in this browser.";
  const pane = magic ? $("magicPane") : $("loginForm");
  pane.classList.remove("pane-in"); void pane.offsetWidth; pane.classList.add("pane-in");
  setGateStatus("");
@@ -3504,14 +3773,14 @@ async function bootAuth(){
   // If INITIAL_SESSION already restored the account while getSession() was
   // timing out, do not clear it just because the direct call returned null.
   if(session||!state.user)await syncSession(session,authWasRedirect);
-  if(state.user){
+  if(state.user&&!state.user.guest){
    if(authRedirectNotice)showToast(authRedirectNotice);
    else if(authWasRedirect)showToast("Signed in as "+state.user.username+".");
    liteNotice();
-  }else if(authRedirectNotice){
-   setGateStatus(authRedirectNotice,"error");
   }else if(authWasRedirect){
-   setGateStatus("That login link could not be used. Request a new one.","error");
+   openLoginGate();setGateStatus(authRedirectNotice||"That login link could not be used. Request a new one.","error");
+  }else if(authRedirectNotice){
+   showToast(authRedirectNotice);
   }
  }finally{
   document.body.classList.remove("auth-checking");
@@ -3595,6 +3864,9 @@ document.addEventListener("click", e => {
   case "copy-text": copyText(); break;
   case "import-json": $("jsonImport").click(); break;
   case "logout": logout(); break;
+  case "login": openLoginGate(); break;
+  case "close-gate": closeLoginGate(); break;
+  case "clear-guest": clearGuestData(); break;
   case "lite": setLite(!isLite()); break;
   case "share-anime": toggleSharing("share_anime"); break;
   case "share-tiers": toggleSharing("share_tiers"); break;
@@ -3603,7 +3875,11 @@ document.addEventListener("click", e => {
   case "easter": showToast("✦ NAOYA ZENIN // Projection Sorcery. Hidden gem found."); break;
  }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllModals(); });
+document.addEventListener("keydown", e => {
+ if(e.key!=="Escape") return;
+ if(document.querySelector(".modal-backdrop.open")){ closeAllModals(); return; }
+ if(document.body.classList.contains("gate-open")) closeLoginGate();
+});
 
 $("loginForm").addEventListener("submit", loginSubmit);
 $("openReset").addEventListener("click", openReset);
@@ -3633,6 +3909,10 @@ $("communityTopics").addEventListener("click", e => {
 $("communityRefresh").addEventListener("click", async () => { await refreshFriendLists(true); showToast("Community boards refreshed."); });
 $("cardForm").addEventListener("submit", saveCard);
 $("jsonImport").addEventListener("change", importList);
+$("guestBannerClose")?.addEventListener("click", () => {
+ document.body.classList.add("guest-banner-off");
+ try{sessionStorage.setItem("kiroku_guest_banner_hidden","1");}catch(e){}
+});
 
 /* ---------------- Profile ---------------- */
 function devBadge(u){return u&&u.role==="admin"?'<span class="dev-badge" title="Developer">DEV</span>':"";}
@@ -3643,6 +3923,47 @@ function avatarInner(u){
  const nm=String((u&&(u.display_name||u.username))||"?");
  return `<span class="av-ini" style="--h:${avHue(u&&u.username||nm)}">${esc((Array.from(nm)[0]||"?").toUpperCase())}</span>`;
 }
+const KX_HIST_MAX=60;
+function kxHistKey(){return "kiroku_watch_history_"+(state.user?state.user.username.toLowerCase():"guest");}
+function kxHistGet(){const v=getJSON(kxHistKey(),[]);return Array.isArray(v)?v:[];}
+function kxHistSet(list){rawSet(kxHistKey(),JSON.stringify(list.slice(0,KX_HIST_MAX)));}
+// One row per anime: a new episode on the same title updates it in place and bumps it to the top,
+// instead of piling up a row per episode (keeps the list short and genuinely useful, unlike a raw click log).
+function kxHistAdd(aid,title,image,ep,epTitle){
+ aid=Number(aid);
+ if(!aid||!title)return;
+ let list=kxHistGet().filter(h=>Number(h.aid)!==aid);
+ list.unshift({aid,title,image:image||"",ep:ep||0,epTitle:epTitle||"",ts:Date.now()});
+ kxHistSet(list);
+ if(state.view==="profile")kxRenderHistory();
+}
+function kxHistRemove(aid){aid=Number(aid);kxHistSet(kxHistGet().filter(h=>Number(h.aid)!==aid));kxRenderHistory();}
+function kxHistClearAll(){kxHistSet([]);kxRenderHistory();}
+function kxHistAgo(ts){
+ const s=Math.max(1,Math.round((Date.now()-ts)/1000));
+ if(s<60)return tx("Just now");
+ const m=Math.round(s/60);if(m<60)return m+tx("m ago");
+ const h=Math.round(m/60);if(h<24)return h+tx("h ago");
+ const d=Math.round(h/24);if(d<7)return d+tx("d ago");
+ return new Date(ts).toLocaleDateString();
+}
+function kxRenderHistory(){
+ const box=$("kxHistoryList");if(!box)return;
+ const list=kxHistGet();
+ $("kxHistClear").style.display=list.length?"":"none";
+ box.innerHTML=list.length?list.map(h=>`<button class="kx-watch-card" type="button" data-kx-hist-open="${esc(h.aid)}"><div class="kx-watch-poster">${cleanImg(h.image)?`<img class="cover" src="${esc(h.image)}" alt="" loading="lazy" decoding="async">`:`<span>${esc(Array.from(h.title)[0]||"?")}</span>`}</div><div class="kx-watch-copy"><b>${esc(h.title)}</b><small>${esc(tx("Episode "+(h.ep||1)))} · ${esc(kxHistAgo(h.ts))}</small></div><span class="icon-btn kx-hist-x" data-kx-hist-remove="${esc(h.aid)}" role="button" aria-label="${esc(tx("Remove"))}" title="${esc(tx("Remove"))}"><i data-lucide="x"></i></span></button>`).join(""):`<div class="kx-watch-empty">${esc(tx("Episodes you open will show up here."))}</div>`;
+ icons();
+}
+document.addEventListener("click",e=>{
+ const rm=e.target.closest("[data-kx-hist-remove]");
+ if(rm){e.stopPropagation();kxHistRemove(rm.dataset.kxHistRemove);return;}
+ const open=e.target.closest("[data-kx-hist-open]");
+ if(open){krOpen({type:"watch",id:Number(open.dataset.kxHistOpen)});return;}
+});
+$("kxHistClear").addEventListener("click",async()=>{
+ if(!(await kxConfirm(tx("Clear your watch history on this device?"),tx("Clear"))))return;
+ kxHistClearAll();showToast(tx("History cleared."));
+});
 function renderProfile(){
  const u=state.user; if(!u) return;
  $("pfAvatar").innerHTML=avatarInner(u);
@@ -3658,10 +3979,16 @@ function renderProfile(){
  $("pfBar").innerHTML=tracked?rows.map(r=>`<span style="flex:${c(r[0])};background:${r[2]}"></span>`).join(""):"";
  $("pfLegend").innerHTML=tracked?rows.filter(r=>c(r[0])).map(r=>`<span><i style="background:${r[2]}"></i>${r[1]} · ${c(r[0])}</span>`).join(""):"";
  if(typeof kxRenderTrophies==="function")kxRenderTrophies();
+ kxRenderHistory();
  icons();
 }
 function fileToAvatar(file){return new Promise((ok,no)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const S=192,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.8));};img.onerror=()=>no(new Error("bad image"));img.src=url;});}
 async function saveProfile(patch){
+ if(isGuest()){
+  Object.assign(state.user,patch);
+  try{rawSet(GUEST_PROFILE_KEY,JSON.stringify({display_name:state.user.display_name||"",bio:state.user.bio||"",avatar_url:cleanImg(state.user.avatar_url)}));}catch(e){}
+  updateUserButton();renderProfile();if(typeof kxCheckTrophies==="function"&&kxDataReady)kxCheckTrophies();renderMembers();return true;
+ }
  const {error}=await db.from("profiles").update(patch).eq("id",state.user.id);
  if(error){console.warn(error);showToast("Could not save profile. Run KIROKU-PROFILE-MIGRATION.sql in Supabase first.");return false;}
  Object.assign(state.user,patch);updateUserButton();renderProfile();if(typeof kxCheckTrophies==="function"&&kxDataReady)kxCheckTrophies();renderMembers();return true;
@@ -3677,8 +4004,8 @@ $("pfForm").addEventListener("submit",async e=>{
  if(await saveProfile({display_name:name,bio:$("pfBio").value.trim()}))showToast("Profile saved.");
 });
 $("userButton").addEventListener("click", () => {
- if (state.user) showView("profile");
- else { document.body.classList.add("locked"); $("loginGate").style.display = "grid"; }
+ if (state.user && !state.user.guest) showView("profile");
+ else openLoginGate();
 });
 
 let searchTimer;
@@ -3721,23 +4048,7 @@ window.addEventListener("kiroku:lang", () => { requestAnimationFrame(() => { fit
    Private data is stored per account in Supabase (RLS protected).
    ============================================================ */
 const KX_TIERS=["S","A","B","C","D"];
-const KX_DEFAULT_TIERS={active:"kx-villains",topics:[
- {id:"kx-villains",name:"Best villains",seed:true,chars:[
-  {id:"kx-c1",name:"Ryomen Sukuna",from:"Jujutsu Kaisen",image:"",tier:"S"},
-  {id:"kx-c2",name:"Makima",from:"Chainsaw Man",image:"",tier:"S"},
-  {id:"kx-c3",name:"Hisoka Morow",from:"Hunter × Hunter",image:"",tier:"A"},
-  {id:"kx-c4",name:"Meruem",from:"Hunter × Hunter",image:"",tier:"A"},
-  {id:"kx-c5",name:"Naoya Zenin",from:"Jujutsu Kaisen",image:"",tier:"B"},
-  {id:"kx-c6",name:"Muzan Kibutsuji",from:"Demon Slayer",image:"",tier:""}]},
- {id:"kx-heroes",name:"Best heroes",seed:true,chars:[
-  {id:"kx-c7",name:"Rudeus Greyrat",from:"Mushoku Tensei",image:"",tier:"S"},
-  {id:"kx-c8",name:"Cid Kagenou",from:"The Eminence in Shadow",image:"",tier:"S"},
-  {id:"kx-c9",name:"Satoru Gojo",from:"Jujutsu Kaisen",image:"",tier:"A"},
-  {id:"kx-c10",name:"Killua Zoldyck",from:"Hunter × Hunter",image:"",tier:"A"},
-  {id:"kx-c11",name:"Subaru Natsuki",from:"Re:Zero",image:"",tier:"B"},
-  {id:"kx-c12",name:"Kazuma Satou",from:"KONOSUBA",image:"",tier:"C"},
-  {id:"kx-c13",name:"Denji",from:"Chainsaw Man",image:"",tier:""}]}
-]};
+const KX_DEFAULT_TIERS={active:"",topics:[]}; // no example characters: new and guest accounts start empty
 const favCount=()=>state.anime.filter(a=>a.favorite).length,doneCount=()=>state.anime.filter(a=>a.status==="completed").length;
 const bits=n=>{let c=0;n=n|0;while(n){c+=n&1;n>>=1;}return c;};
 // p() = [current, target] gives the progress bar; ok() is derived from it when not given.
@@ -3762,10 +4073,14 @@ let kxData={tiers:structuredClone(KX_DEFAULT_TIERS),stats:{moves:0,duels:0,rolls
 let kxSaveQueue=Promise.resolve(),kxSaving=false,kxDataReady=false,kxRealtime=null,kxTopicEdit="",kxCharEdit="",kxDuel=null,kxRollTimer=0,kxImageBlob=null,kxImageName="kiroku";
 let kxMissingTableWarned=false;
 const kxId=()=>"kx-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+// Sample characters shipped in v4.9. Removed from saved data on load so guests who already
+// received them lose only these entries (their topics are kept).
+const KX_SAMPLE_IDS=new Set(["kx-c1","kx-c2","kx-c3","kx-c4","kx-c5","kx-c6","kx-c7","kx-c8","kx-c9","kx-c10","kx-c11","kx-c12","kx-c13"]);
+const KX_SAMPLE_TOPICS=new Set(["kx-villains","kx-heroes"]);
 function kxNorm(raw){
  const out={tiers:{active:"",topics:[]},stats:{moves:0,duels:0,rolls:0,shares:0,egg:0,themes:0,visits:0,langs:0},trophies:{}};
  const t=raw&&raw.tiers&&Array.isArray(raw.tiers.topics)?raw.tiers:KX_DEFAULT_TIERS;
- t.topics.slice(0,24).forEach((topic,i)=>{if(!topic||typeof topic!=="object")return;const seen=new Set();const chars=(Array.isArray(topic.chars)?topic.chars:[]).slice(0,120).filter(Boolean).map((c,j)=>{let id=cleanId(c.id,"kx-"+i+"-"+j);if(seen.has(id))id=id+"-"+j;seen.add(id);return{id,name:String(c.name||"Unknown").slice(0,60),from:String(c.from||"").slice(0,60),image:cleanImg(c.image),tier:KX_TIERS.includes(c.tier)?c.tier:""};});out.tiers.topics.push({id:cleanId(topic.id,"kx-topic-"+i),name:String(topic.name||"Topic").slice(0,40),seed:topic.seed===true,chars});});
+ t.topics.slice(0,24).forEach((topic,i)=>{if(!topic||typeof topic!=="object")return;const seen=new Set();const chars=(Array.isArray(topic.chars)?topic.chars:[]).slice(0,120).filter(Boolean).filter(c=>!(KX_SAMPLE_IDS.has(c.id)&&(topic.seed===true||KX_SAMPLE_TOPICS.has(topic.id)))).map((c,j)=>{let id=cleanId(c.id,"kx-"+i+"-"+j);if(seen.has(id))id=id+"-"+j;seen.add(id);return{id,name:String(c.name||"Unknown").slice(0,60),from:String(c.from||"").slice(0,60),image:cleanImg(c.image),tier:KX_TIERS.includes(c.tier)?c.tier:""};});out.tiers.topics.push({id:cleanId(topic.id,"kx-topic-"+i),name:String(topic.name||"Topic").slice(0,40),seed:topic.seed===true,chars});});
  out.tiers.active=out.tiers.topics.some(x=>x.id===t.active)?t.active:(out.tiers.topics[0]?.id||"");
  const s=raw&&raw.stats&&typeof raw.stats==="object"?raw.stats:{};Object.keys(out.stats).forEach(k=>out.stats[k]=Math.max(0,Number(s[k])||0));
  out.trophies=raw&&raw.trophies&&typeof raw.trophies==="object"?raw.trophies:{};
@@ -3774,6 +4089,15 @@ function kxNorm(raw){
 function kxResetExtraData(){kxData=kxNorm({tiers:KX_DEFAULT_TIERS});kxDataReady=false;if(kxRealtime){db.removeChannel(kxRealtime);kxRealtime=null;}}
 async function kxLoadExtraData(){
  if(!state.user)return;
+ if(state.user.guest){
+  const backup=rawGet(GUEST_EXTRA_KEY);
+  try{kxData=backup?kxNorm(JSON.parse(backup)):kxNorm(null);}catch(e){kxData=kxNorm(null);}
+  kxDataReady=true;
+  if(!backup)await kxSaveExtraData(true);
+  kxResetCovers();
+  kxNoteLang();kxRenderAll();
+  return;
+ }
  const backup=rawGet("kiroku_extra_"+state.user.username.toLowerCase());
  try{
   const {data,error}=await db.from("user_kiroku_data").select("tiers,stats,trophies").eq("user_id",state.user.id).maybeSingle();
@@ -3802,6 +4126,10 @@ function kxResetCovers(){
 }
 async function kxSaveExtraData(silent){
  if(!state.user||!kxDataReady)return;
+ if(state.user.guest){
+  try{rawSet(GUEST_EXTRA_KEY,JSON.stringify(kxData));}catch(e){if(!silent)showToast("Could not save in this browser. Export a backup.");}
+  return Promise.resolve(true);
+ }
  const owner=state.user.id,username=state.user.username.toLowerCase(),snapshot=JSON.parse(JSON.stringify(kxData));
  rawSet("kiroku_extra_"+username,JSON.stringify(snapshot));
  kxSaveQueue=kxSaveQueue.then(async()=>{kxSaving=true;const {error}=await db.from("user_kiroku_data").upsert({user_id:owner,tiers:snapshot.tiers,stats:snapshot.stats,trophies:snapshot.trophies,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)throw error;}).catch(error=>{console.warn("KIROKU lab sync:",error);if(!silent)showToast("Lab sync failed. Your local backup is safe.");}).finally(()=>{kxSaving=false;});
@@ -4120,7 +4448,7 @@ function kxRoll(){
  let i=0,steps=isLite()?0:12;
  $("kxRollAgain").disabled=true;
  const done=()=>{
-  box.innerHTML=`<div class="kx-roll-card"><div class="kx-roll-poster">${cleanImg(final.image)?`<img class="cover" src="${esc(final.image)}" alt="" data-id="${esc(final.id)}">`:`<b>${esc(Array.from(final.title)[0]||"?")}</b>`}</div><div><div class="eyebrow">FATE HAS CHOSEN</div><h3>${esc(final.title)}</h3><p>${esc(final.note||"")}</p><small>${esc(statusLabel(final.status).toUpperCase())} · ${esc(final.tag||"PERSONAL PICK")}</small></div></div>`;
+  box.innerHTML=`<div class="kx-roll-card"><div class="kx-roll-poster">${cleanImg(final.image)?`<img class="cover" src="${esc(final.image)}" alt="" data-id="${esc(final.id)}" loading="lazy" decoding="async">`:`<b>${esc(Array.from(final.title)[0]||"?")}</b>`}</div><div><div class="eyebrow">FATE HAS CHOSEN</div><h3>${esc(final.title)}</h3><p>${esc(final.note||"")}</p><small>${esc(statusLabel(final.status).toUpperCase())} · ${esc(final.tag||"PERSONAL PICK")}</small></div></div>`;
   kxLastRollId=final.id;$("kxRollAgain").disabled=false;kxBump("rolls");kxSyncRollUI();
  };
  const tick=()=>{if(i>=steps){done();return;}box.innerHTML=`<div class="kx-roll-spin">${esc(pool[Math.floor(Math.random()*pool.length)].title)}</div>`;i++;kxRollTimer=setTimeout(tick,55+i*14);};
@@ -4139,7 +4467,7 @@ const kxEggButton=document.querySelector('[data-do="easter"]');if(kxEggButton)kx
 // Count real theme changes, not the initial theme load.
 const kxOriginalPickTheme=pickTheme;pickTheme=function(theme){const before=document.documentElement.getAttribute("data-theme");kxOriginalPickTheme(theme);if(before!==theme)kxBump("themes");};
 // Export / import include character boards and achievements in the same portable JSON backup.
-exportList=function(){if(!state.user){showToast("Log in first.");return;}const payload={app:"KIROKU",version:4,exported:new Date().toISOString(),user:state.user.username,anime:state.anime,extras:kxData};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kiroku-"+state.user.username+"-backup.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);showToast("Full KIROKU backup exported.");};
+exportList=function(){if(!state.user){showToast("Log in first.");return;}const payload={app:"KIROKU",version:4,exported:new Date().toISOString(),user:state.user.username,anime:state.anime,extras:kxData};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kiroku-"+(state.user.guest?"guest":state.user.username)+"-backup.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);try{localStorage.setItem("kiroku_backup_stamp_"+state.user.username.toLowerCase(),String(Date.now()));}catch(e){}renderBackupPanel();showToast(state.user.guest?"Guest backup exported — keep this file safe.":"Full KIROKU backup exported.");};
 
 /* ============================================================
    EXPLORE — AniList showcase + search (anime, manga, characters).
@@ -4291,13 +4619,13 @@ function exRailHTML(r){
 function exSpotHTML(it){
  const img=cleanImg(it.image),ban=isLite()?"":cleanImg(it.banner),key=esc(it.key);
  return `<article class="ex-spot" data-key="${key}">
-  ${ban?`<div class="ex-spot-bg"><img class="cover" src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer"></div>`:""}
+  ${ban?`<div class="ex-spot-bg"><img class="cover" src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>`:""}
   <div class="ex-spot-body"><div class="eyebrow ic"><i data-lucide="sparkles"></i>Spotlight</div>
    <h3 class="ex-spot-title">${esc(it.title)}</h3>
    <div class="chip-row">${exChipsHTML(it)}</div>
    ${it.desc?`<p class="ex-spot-desc">${esc(exShort(it.desc,280))}</p>`:""}
    <div class="ex-spot-actions"><button class="btn primary" type="button" data-ex-add="${key}">${EX_ADD_BTN("Add to my list","In your list")}</button><button class="btn" type="button" data-ex-open="${key}"><i data-lucide="eye"></i> Details</button></div></div>
-  ${img?`<div class="ex-spot-cover is-loading"><img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" onload="this.closest('.ex-spot-cover')?.classList.remove('is-loading')" onerror="this.closest('.ex-spot-cover')?.classList.remove('is-loading')"></div>`:""}
+  ${img?`<div class="ex-spot-cover is-loading"><img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" onload="this.closest('.ex-spot-cover')?.classList.remove('is-loading')" onerror="this.closest('.ex-spot-cover')?.classList.remove('is-loading')" loading="lazy" decoding="async"></div>`:""}
  </article>`;
 }
 const exSkel=(kind)=>{
@@ -4428,7 +4756,7 @@ async function exAddMedia(it,status){
  if(!state.user)return false;
  if(exIsOwned(it)){showToast("Already in your list.");return false;}
  const tag=it.kind==="MANGA"?(it.format==="NOVEL"?"LIGHT NOVEL":"MANGA"):"FROM EXPLORE";
- const added={id:"user-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),title:it.title,search:it.alt||it.title,note:(it.genres||[]).slice(0,3).join(" · "),tag,image:cleanImg(it.image),favorite:false,status:status||"plan_to_watch"};
+ const added={id:"user-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),title:it.title,search:it.alt||it.title,note:(it.genres||[]).slice(0,3).join(" · "),tag,image:cleanImg(it.image),favorite:false,status:status||"plan_to_watch",eps:it.eps||null};
  state.anime.push(added);
  exRefreshOwned();
  const ok=await saveList();
@@ -4474,7 +4802,7 @@ function exCharFormHTML(){
  const opts=topics.map(t=>`<option value="${esc(t.id)}"${t.id===active?" selected":""}>${esc(t.name)}</option>`).join("")+`<option value="__new__"${topics.length?"":" selected"}>+ New topic…</option>`;
  const tiers=KX_TIERS.concat([""]).map(t=>`<button class="kx-move-tier" type="button" data-ex-tier="${t}" data-tier="${t}" aria-pressed="${t===""?"true":"false"}">${t||"—"}</button>`).join("");
  return `<label class="form-label">Topic<select class="field" id="exTopicSel">${opts}</select></label>
-  <label class="form-label" id="exNewWrap"${topics.length?" hidden":""}>New topic name<input class="field" id="exNewTopic" maxlength="40" placeholder="Best villains" autocomplete="off"></label>
+  <label class="form-label" id="exNewWrap"${topics.length?" hidden":""}>New topic name<input class="field" id="exNewTopic" maxlength="40" placeholder="Topic name" autocomplete="off"></label>
   <div class="form-label">Tier<div class="kx-move-grid ex-tierpick" id="exTierPick" role="group" aria-label="Tier">${tiers}</div></div>
   <button class="btn primary ex-d-add" type="button" data-ex-add="CHAR"><i data-lucide="plus"></i><span>Add to tierlist</span></button>`;
 }
@@ -4483,7 +4811,7 @@ function exDetailHTML(it){
  const chips=isC?(it.fav?`<span class="tag" style="--tc:var(--p6)"><i data-lucide="heart"></i>${Number(it.fav).toLocaleString()}</span>`:""):exChipsHTML(it);
  const sub=isC?(it.from||it.alt):it.alt;
  const genres=!isC&&it.genres&&it.genres.length?`<div class="ex-pills">${it.genres.map(g=>`<span class="ex-pill">${esc(g)}</span>`).join("")}</div>`:"";
- return `<div class="ex-d-top"><div class="ex-d-cover${isC?" is-char":""}${img?"":" img-loading"}"><span class="ex-fb">${esc(Array.from(it.title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement?.classList.remove('img-loading')" onerror="this.parentElement?.classList.remove('img-loading')">`:""}</div>
+ return `<div class="ex-d-top"><div class="ex-d-cover${isC?" is-char":""}${img?"":" img-loading"}"><span class="ex-fb">${esc(Array.from(it.title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement?.classList.remove('img-loading')" onerror="this.parentElement?.classList.remove('img-loading')" loading="lazy" decoding="async">`:""}</div>
   <div class="ex-d-info">${sub?`<p class="ex-d-sub">${esc(sub)}</p>`:""}<div class="chip-row" id="exDChips">${chips}</div>${genres}</div></div>
   <p class="ex-d-desc is-loading" id="exDDesc">Loading description…</p>
   <div class="ex-d-form">${isC?exCharFormHTML():exMediaFormHTML(it)}</div>
@@ -4603,16 +4931,18 @@ function exInit(){
  exSyncControls();
 }
 
-/* ---------------- Watch: RU · AniLiberty + EN · Anivexa (v4.8) ----------------
-   Both languages are looked up in parallel through the get-players Edge Function ({anilistId} for EN,
-   {anilistId,lang:"ru"} for RU). A tab is enabled only once its source really has streams for the title.
-   The tab that matches the site language is shown first; the other one is a click away. */
+/* ---------------- Watch: RU · AniLiberty + EN · Anivexa + AK · Aksor (v4.11) ----------------
+   All sources are looked up in parallel through the get-players Edge Function ({anilistId} for EN,
+   {anilistId,lang:"ru"} for RU, {anilistId,lang:"ak",malId} for AK). A tab is enabled only once its
+   source really has streams for the title. The tab that matches the site language is shown first;
+   the others are a click away. */
 const KA={tok:0,id:0};
-const WP={tok:0,pk:0,hls:null,hlsP:null,id:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0,lang:"",avail:{en:null,ru:null},ru:null,err:false};
+const WP={tok:0,pk:0,hls:null,hlsP:null,shaka:null,shakaP:null,id:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0,lang:"",avail:{en:null,ru:null,ak:null},ru:null,ak:null,voice:"",err:false};
 // sessionStorage can throw (private mode, blocked storage) — every access is guarded and the player works without it.
 const wpSS={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
 WP.qPref=Number(wpSS.get("kiroku_wp_q"))||0; // preferred quality height (0 = Auto), kept across episodes in this session
 const WP_HLS_SRC="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+const WP_SHAKA_SRC="https://cdn.jsdelivr.net/npm/shaka-player@4.16.6/dist/shaka-player.compiled.js";
 const WP_RESOLVE_Q="query($id:Int,$s:String){Media(id:$id,search:$s,type:ANIME){id idMal title{romaji english}}}";
 function wpLoadHls(){
  if(window.Hls)return Promise.resolve(window.Hls);
@@ -4620,10 +4950,23 @@ function wpLoadHls(){
  WP.hlsP=new Promise(ok=>{const s=document.createElement("script");s.src=WP_HLS_SRC;s.onload=()=>ok(window.Hls||null);s.onerror=()=>{WP.hlsP=null;ok(null);};document.head.appendChild(s);});
  return WP.hlsP;
 }
+// Shaka is only loaded when a DASH episode is actually requested, so HLS/MP4 pages never pay for it.
+function wpLoadShaka(){
+ if(window.shaka&&window.shaka.Player)return Promise.resolve(window.shaka);
+ if(WP.shakaP)return WP.shakaP;
+ WP.shakaP=new Promise(ok=>{
+  const s=document.createElement("script");s.src=WP_SHAKA_SRC;
+  s.onload=()=>{try{if(window.shaka&&window.shaka.polyfill)window.shaka.polyfill.installAll();}catch(e){}ok(window.shaka||null);};
+  s.onerror=()=>{WP.shakaP=null;ok(null);};
+  document.head.appendChild(s);
+ });
+ return WP.shakaP;
+}
 // Silences and empties the player area. A detached <video> can keep playing audio, so media is
 // paused/cleared and iframes are pointed at about:blank BEFORE the element is removed.
 function wpClearStage(){
  if(WP.hls){try{WP.hls.destroy();}catch(e){}WP.hls=null;}
+ if(WP.shaka){try{WP.shaka.destroy();}catch(e){}WP.shaka=null;}
  const st=$("wpStage");
  if(st){
   st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}v.removeAttribute("src");try{v.load();}catch(e){}});
@@ -4631,7 +4974,7 @@ function wpClearStage(){
   st.innerHTML="";
  }
 }
-// Stops everything: in-flight requests (token), the HLS instance and the <video>/<iframe>. Runs whenever the
+// Stops everything: in-flight requests (token), the HLS/Shaka instances and the <video>/<iframe>. Runs whenever the
 // Watch page is left, reloaded or replaced, so audio can never continue in the background.
 function wpTeardown(){
  WP.tok++;
@@ -4645,8 +4988,9 @@ function wpTeardown(){
  wpQualHide();
  $("wpEpsWrap").hidden=true;$("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
  WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;WP.embed="";
- WP.lang="";WP.avail={en:null,ru:null};WP.ru=null;WP.err=false;
+ WP.lang="";WP.avail={en:null,ru:null,ak:null};WP.ru=null;WP.ak=null;WP.voice="";WP.err=false;
  const cr=$("wpCredit");if(cr)cr.hidden=true;
+ const cra=$("wpCreditAk");if(cra)cra.hidden=true;
 }
 /* ---- Quality control: only for streams played by KIROKU's own <video> (hls.js levels, or several mp4 sources).
    Embeds (iframe) have their own player, which owns quality — nothing is shown for them. ---- */
@@ -4714,6 +5058,8 @@ function wpTabs(){
 function wpCurProvider(){return WP.providers&&WP.providers.find(p=>p.slug===WP.provider);}
 function wpRenderProviders(){
  const wrap=$("wpProvWrap"),bar=$("wpProviders");
+ const pl=$("wpProvLabel"),vl=$("wpVoiceLabel");
+ if(pl)pl.hidden=false;if(vl)vl.hidden=true;
  if(!WP.providers||WP.providers.length<2){wrap.hidden=true;return;}
  wrap.hidden=false;
  bar.innerHTML=WP.providers.map(p=>`<button class="wp-ep" type="button" data-wp-provider="${esc(p.slug)}" aria-pressed="${p.slug===WP.provider}">${esc(p.name)}</button>`).join("");
@@ -4741,7 +5087,29 @@ function wpRenderRu(){
  $("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
  wpRenderEpList("No Russian streams found for this title.");
 }
-// The episode list + first pick, shared by both languages.
+// Aksor: one or more dubbing voices; the provider bar is reused as the voice picker.
+function wpRenderAk(){
+ const ak=WP.ak,wrap=$("wpProvWrap"),bar=$("wpProviders");
+ const pl=$("wpProvLabel"),vl=$("wpVoiceLabel");
+ if(!ak||!Array.isArray(ak.voices)||!ak.voices.length){
+  WP.eps=[];wrap.hidden=true;$("wpAudioWrap").hidden=true;
+  wpRenderEpList("No Aksor streams found for this title.");return;
+ }
+ const voices=ak.voices;
+ const saved=wpSS.get("kiroku_wp_voice");
+ if(!WP.voice||!voices.some(v=>v.id===WP.voice))WP.voice=(voices.find(v=>v.id===saved)||voices[0]).id;
+ if(pl)pl.hidden=true;if(vl)vl.hidden=voices.length<2;
+ if(voices.length<2){wrap.hidden=true;}
+ else{
+  wrap.hidden=false;
+  bar.innerHTML=voices.map(v=>`<button class="wp-ep" type="button" data-wp-provider="${esc(v.id)}" aria-pressed="${v.id===WP.voice}">${esc(v.name)}</button>`).join("");
+ }
+ $("wpAudioWrap").hidden=true;
+ const cur=voices.find(v=>v.id===WP.voice);
+ WP.eps=(cur&&Array.isArray(cur.episodes))?cur.episodes:[];
+ wpRenderEpList("No Aksor streams found for this title.");
+}
+// The episode list + first pick, shared by all sources.
 function wpRenderEpList(emptyMsg){
  const bar=$("wpEps");
  if(!WP.eps||!WP.eps.length){$("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;wpFail(emptyMsg,false);return;}
@@ -4764,7 +5132,7 @@ async function wvMeta(id,tok){
   $("wpTitle").textContent=title;
   try{document.title=title+" · KIROKU";}catch(e){}
   const info=$("wvInfo");
-  info.innerHTML=`<div class="wv-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">`:""}</div>
+  info.innerHTML=`<div class="wv-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">`:""}</div>
    <div class="wv-meta"><b class="ex-title">${esc(title)}</b>${t.native?`<small class="ex-title">${esc(t.native)}</small>`:""}<div class="chip-row">${exChipsHTML(it)}</div><button class="btn small" type="button" data-kr-anime="${esc(String(m.id))}"><i data-lucide="eye"></i> Title page</button></div>`;
   info.hidden=false;icons();
  }catch(e){}
@@ -4802,12 +5170,32 @@ async function wpFetchRu(tok,id){
   WP.avail.ru=false;WP.err=true;
  }
 }
+// Aksor: the Edge Function matches the Yani catalogue entry (exact MAL id when the card has one)
+// and returns its Aksor voices; an older deployed get-players simply has no `ak` field.
+async function wpFetchAk(tok,id){
+ try{
+  const cached=exStore.get("ANIME:"+id);
+  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id,lang:"ak",title:(cached&&cached.title)||"",malId:(cached&&cached.malId)||0}});
+  if(tok!==WP.tok)return;
+  if(error||!data)throw error||new Error("empty");
+  const a=data.ak;
+  WP.ak=(a&&Array.isArray(a.voices)&&a.voices.some(v=>v&&Array.isArray(v.episodes)&&v.episodes.length))?a:null;
+  WP.avail.ak=!!WP.ak;
+ }catch(e){
+  if(tok!==WP.tok)return;
+  console.warn("get-players (ak) failed:",e,e&&e.context&&e.context.status);
+  WP.avail.ak=false;WP.err=true;
+ }
+}
 // Shows one language (tab, provider/audio bars, episode list, first episode). Also used by the tab buttons.
 function wpUseLang(l){
  WP.lang=l;wpTabs();
  WP.eps=null;WP.ep=-1;
- const cr=$("wpCredit");if(cr)cr.hidden=l!=="ru";
+ const cr=$("wpCredit"),cra=$("wpCreditAk");
+ if(cr)cr.hidden=l!=="ru";
+ if(cra)cra.hidden=l!=="ak";
  if(l==="ru"){wpRenderRu();return;}
+ if(l==="ak"){wpRenderAk();return;}
  // last provider / audio choice of this browser session (sessionStorage may be unavailable — then the defaults)
  const ps=WP.providers||[],sp=wpSS.get("kiroku_wp_prov"),sa=wpSS.get("kiroku_wp_audio");
  if(ps.length&&!ps.some(p=>p.slug===WP.provider))WP.provider=(ps.find(p=>p.slug===sp)||ps[0]).slug;
@@ -4831,20 +5219,28 @@ async function wpLoad(){
  wpTabs();
  wpLoading("Looking for players…");
  wvMeta(id,tok);
- // Which language opens first: the one chosen earlier in this session, else the site language (Russian -> RU, otherwise EN).
- // If that source is still searching but the other one already has streams, wait a few seconds for it, then show the other.
+ // Which language opens first: the one chosen earlier in this session, else the site language
+ // (Russian -> RU, otherwise EN). AK is never auto-first unless it was chosen earlier, but it is
+ // available one click away whenever Aksor has voices for the title.
  const saved=wpSS.get("kiroku_wp_lang");
- const prefer=(saved==="ru"||saved==="en")?saved:((document.documentElement.getAttribute("lang")||"")==="ru"?"ru":"en");
- const other=prefer==="ru"?"en":"ru";
+ const prefer=(saved==="ru"||saved==="en"||saved==="ak")?saved:((document.documentElement.getAttribute("lang")||"")==="ru"?"ru":"en");
+ const order=[prefer,...["ru","en","ak"].filter(x=>x!==prefer)];
  let grace=false;
  const settle=()=>{
   if(tok!==WP.tok)return;
   wpTabs();
-  if(WP.lang)return; // something is already showing; the other tab just became available
+  if(WP.lang)return; // something is already showing; the other tabs just became available
   const a=WP.avail;
   if(a[prefer]===true){wpUseLang(prefer);return;}
-  if((a[prefer]===false||grace)&&a[other]===true){wpUseLang(other);return;}
-  if(a.en===false&&a.ru===false){
+  if(a[prefer]===false){
+   const ready=order.find(x=>x!==prefer&&a[x]===true);
+   if(ready){wpUseLang(ready);return;}
+  }
+  if(grace){
+   const ready=order.find(x=>a[x]===true);
+   if(ready){wpUseLang(ready);return;}
+  }
+  if(order.every(x=>a[x]===false)){
    if(WP.err)wpFail("Could not load players. Try again.",true);
    else wpFail("No streams found for this title.",false);
   }
@@ -4852,12 +5248,23 @@ async function wpLoad(){
  setTimeout(()=>{grace=true;settle();},5000);
  wpFetchEn(tok,id).then(settle);
  wpFetchRu(tok,id).then(settle);
+ wpFetchAk(tok,id).then(settle);
 }
 function wpSelectProvider(slug){
+ if(WP.lang==="ak"){wpSelectVoice(slug);return;}
  if(slug===WP.provider||!WP.providers||!WP.providers.some(p=>p.slug===slug))return;
  WP.provider=slug;wpSS.set("kiroku_wp_prov",slug);
  wpRenderProviders();
  wpRenderEpisodes();
+}
+function wpSelectVoice(id){
+ const voices=(WP.ak&&Array.isArray(WP.ak.voices))?WP.ak.voices:[];
+ if(!id||id===WP.voice||!voices.some(v=>v.id===id))return;
+ WP.voice=id;wpSS.set("kiroku_wp_voice",id);
+ WP.pk++; // cancels the stream request of the previous voice
+ wpClearStage();wpQualHide();
+ const st=$("wpStatus");if(st)st.textContent="";
+ wpRenderAk();
 }
 function wpSelectAudio(a){
  const p=wpCurProvider();if(!p||a===WP.audio||!p[a]||!p[a].length)return;
@@ -4885,6 +5292,7 @@ async function wpPick(i){
  const tok=WP.tok,pk=++WP.pk;WP.ep=i;WP.want=Number(e.number)||0;
  const live=()=>tok===WP.tok&&pk===WP.pk; // page still open AND no newer episode / language was picked meanwhile
  wpSyncEp(i,e);
+ {const cached=exStore.get("ANIME:"+WP.id);kxHistAdd(WP.id,(cached&&cached.title)||$("wpTitle").textContent||"",cached&&cached.image,Number(e.number)||i+1,e.title||"");}
  const st=$("wpStage"),status=$("wpStatus");
  status.textContent="";
  wpLoading("Loading stream…"); // also silences whatever was playing before
@@ -4893,19 +5301,20 @@ async function wpPick(i){
   if(!live())return;
   const streams=(!error&&data&&Array.isArray(data.streams)?data.streams:[]);
   if(!streams.length)throw new Error("nostreams");
-  const supported=streams.filter(s=>s&&s.url&&(s.format==="hls"||s.format==="mp4"));
+  const supported=streams.filter(s=>s&&s.url&&(s.format==="hls"||s.format==="mp4"||s.format==="dash"));
   const embed=streams.find(s=>s&&s.url&&s.format==="embed");
   WP.embed=embed?embed.url:"";
   if(!supported.length){
    if(WP.embed){wpShowEmbed(WP.embed,status);return;}
-   wpFailEp("This provider's format isn't supported yet.");return; // e.g. dash/other: reported, never bypassed
+   wpFailEp("This provider's format isn't supported yet.");return; // e.g. other: reported, never bypassed
   }
   st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video>';
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
   let sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
   const qh=x=>parseInt(x.quality,10)||0;
-  if(WP.qPref&&sorted[0]&&sorted[0].format==="mp4"){ // honour the quality picked earlier in this session
-   const j=sorted.findIndex(x=>x.format==="mp4"&&qh(x)===WP.qPref);
+  if(WP.qPref&&sorted[0]&&(sorted[0].format==="mp4"||sorted[0].format==="dash")){ // honour the quality picked earlier in this session
+   const f=sorted[0].format;
+   const j=sorted.findIndex(x=>x.format===f&&qh(x)===WP.qPref);
    if(j>0)sorted.unshift(sorted.splice(j,1)[0]);
   }else if(WP.qPref&&WP.lang==="ru"&&sorted[0]&&qh(sorted[0])!==WP.qPref&&sorted.some(x=>qh(x)===WP.qPref)){
    sorted=sorted.filter(x=>qh(x)===WP.qPref).concat(sorted.filter(x=>qh(x)!==WP.qPref)); // RU: one HLS file per quality
@@ -4931,7 +5340,41 @@ function wpHlsListQuality(list,cur,v,tok,status,pk){
   wpTryStreams(chain,0,tok,status,pk,{t:v.currentTime||0,paused:v.paused});
  });
 }
-// Tries each candidate stream in priority order; a fatal HLS error or a native <video> error
+// Aksor returns one DASH manifest per quality, so the list-based picker is used there too.
+// Returns true when it rendered a picker (so the Shaka track picker does not overwrite it).
+function wpDashListQuality(list,cur,v,tok,status,pk){
+ const byH=new Map();
+ list.forEach(x=>{if(!x||x.format!=="dash")return;const h=parseInt(x.quality,10)||0;if(h>0&&!byH.has(h))byH.set(h,x);});
+ if(byH.size<2){wpQualHide();return false;}
+ const hs=[...byH.keys()].sort((a,b)=>b-a),curH=parseInt(cur.quality,10)||0;
+ wpQualShow(hs.map(h=>({key:String(h),label:h+"p",h})),String(curH),key=>{
+  const target=byH.get(Number(key));if(!target||!v.isConnected)return;
+  const i=list.indexOf(target),chain=list.slice(i).concat(list.slice(0,i));
+  wpQualSave(Number(key));
+  wpTryStreams(chain,0,tok,status,pk,{t:v.currentTime||0,paused:v.paused});
+ });
+ return true;
+}
+// If one DASH manifest itself carries several video heights, use Shaka's ABR/variant tracks.
+function wpShakaQuality(p){
+ if(!p||!p.getVariantTracks)return;
+ let tracks=[];try{tracks=p.getVariantTracks()||[];}catch(_){return;}
+ const hs=[...new Set(tracks.map(t=>Number(t.height)||0).filter(Boolean))].sort((a,b)=>b-a);
+ if(hs.length<2){wpQualHide();return;}
+ let active="auto";
+ if(WP.qPref){
+  const hit=tracks.filter(t=>Number(t.height)===WP.qPref).sort((a,b)=>(b.bandwidth||0)-(a.bandwidth||0))[0];
+  if(hit){active=String(WP.qPref);try{p.configure({abr:{enabled:false}});p.selectVariantTrack(hit,true);}catch(_){}}
+ }
+ wpQualShow([{key:"auto",label:"Auto"}].concat(hs.map(h=>({key:String(h),label:h+"p",h}))),active,key=>{
+  if(WP.shaka!==p)return;
+  if(key==="auto"){try{p.configure({abr:{enabled:true}});}catch(_){}wpQualSave(0);return;}
+  const h=Number(key);
+  const track=tracks.filter(t=>Number(t.height)===h).sort((a,b)=>(b.bandwidth||0)-(a.bandwidth||0))[0];
+  if(track){try{p.configure({abr:{enabled:false}});p.selectVariantTrack(track,true);}catch(_){}wpQualSave(h);}
+ });
+}
+// Tries each candidate stream in priority order; a fatal HLS/Shaka error or a native <video> error
 // falls through to the next one instead of giving up on the whole episode.
 // Shows a provider's own player page. Sandboxed on purpose: no allow-top-navigation and no
 // allow-popups, so nothing inside can redirect KIROKU to another site or open pop-up ads.
@@ -4939,6 +5382,7 @@ function wpShowEmbed(url,status){
  wpQualHide(); // the provider's own player owns quality for embeds
  if(!/^https:\/\//i.test(url)){wpFailEp("Could not play this episode.");return;}
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
+ if(WP.shaka){try{WP.shaka.destroy();}catch(_){}WP.shaka=null;}
  const st=$("wpStage");
  st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}v.removeAttribute("src");});
  const f=document.createElement("iframe");
@@ -4959,6 +5403,7 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
  }
  const v=$("wpVideo");if(!v)return;
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
+ if(WP.shaka){try{WP.shaka.destroy();}catch(_){}WP.shaka=null;}
  v.removeAttribute("src");try{v.load();}catch(_){}
  wpQualHide();
  document.querySelectorAll("#wpVideo track").forEach(t=>t.remove());
@@ -4970,6 +5415,34 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
  });
  const next=()=>wpTryStreams(list,idx+1,tok,status,pk,resume);
  if(resume&&resume.t>0)v.addEventListener("loadedmetadata",()=>{try{v.currentTime=resume.t;}catch(_){}},{once:true}); // quality switch keeps the position
+ // DASH (Aksor): Shaka only. An .mpd must never be passed to hls.js, and the instance is destroyed
+ // on every failure so two players can never run at the same time.
+ if(s.format==="dash"){
+  const S=await wpLoadShaka();if(!live())return;
+  if(!S||!S.Player||!S.Player.isBrowserSupported()){next();return;}
+  let p;
+  try{p=new S.Player();}catch(_){next();return;}
+  WP.shaka=p;
+  let fell=false;
+  const fall=()=>{
+   if(!live()||fell||WP.shaka!==p)return;fell=true;
+   try{p.destroy();}catch(_){}
+   if(WP.shaka===p)WP.shaka=null;
+   next();
+  };
+  p.addEventListener("error",fall);
+  try{
+   await p.attach(v);
+   await p.load(s.url);
+  }catch(_){fall();return;}
+  if(!live()){try{p.destroy();}catch(_){}if(WP.shaka===p)WP.shaka=null;return;}
+  if(resume&&resume.t>0){try{v.currentTime=resume.t;}catch(_){}}
+  const listed=wpDashListQuality(list,s,v,tok,status,pk);
+  if(!listed)wpShakaQuality(p);
+  status.textContent="";
+  if(!(resume&&resume.paused)){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}
+  return;
+ }
  if(s.format==="hls"){
   const H=await wpLoadHls();if(!live())return;
   if(H&&H.isSupported()){
@@ -5069,8 +5542,8 @@ function kaRender(m){
  const recs=((m.recommendations&&m.recommendations.nodes)||[]).map(n=>n&&n.mediaRecommendation).filter(r=>r&&r.type==="ANIME"&&!r.isAdult).map(exMediaItem).filter(Boolean).slice(0,12);
  const desc=exClean(m.description);
  root.innerHTML=KA_BAR+`<article class="ka-hero" data-key="${esc(it.key)}">
-  ${ban?`<div class="ka-bg"><img src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer"></div>`:""}
-  <div class="ka-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer">`:""}</div>
+  ${ban?`<div class="ka-bg"><img src="${esc(ban)}" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>`:""}
+  <div class="ka-cover"><span class="ex-fb">${esc(Array.from(title)[0]||"?")}</span>${img?`<img class="cover" src="${esc(img)}" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" decoding="async">`:""}</div>
   <div class="ka-body"><div class="eyebrow ic"><i data-lucide="tv"></i>Anime</div>
    <h1 class="ka-title ex-title">${esc(title)}</h1>${alt?`<p class="ka-alt ex-title">${alt}</p>`:""}
    <div class="chip-row">${chips.join("")}</div>${genres}

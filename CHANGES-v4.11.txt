@@ -1,0 +1,87 @@
+KIROKU v4.11 — changes from v4.10
+(Aksor added as a third Watch source; existing Anivexa / AniLiberty behavior is unchanged)
+
+WATCH PAGE
+- New third tab: "AK · Aksor". The bar is now RU · AniLiberty | EN · Anivexa | AK · Aksor.
+- Aksor episodes are discovered through the public Yani catalogue (api.yani.tv). Only catalogue
+  entries whose player is Aksor (player.aksor.tv/video/<32-hex>) are kept, so the tab can never
+  show a different provider by accident.
+- Matching order: exact MAL id from the card -> AniList idMal -> title/year search. Exact MAL is
+  the normal path; the title layer is best-effort and can miss obscure titles.
+- Dubbing / voice selection: voices come from Yani's dubbing names. One voice is used directly;
+  two or more are shown in the provider bar under a "Voice" label. The choice is remembered for
+  the browser session.
+- Episode numbers, prev/next, share links, history and resume work the same as for RU/EN.
+
+PLAYBACK
+- DASH playback through Shaka Player 4.16.6 (pinned, lazy-loaded from jsDelivr only when a DASH
+  episode is requested). HLS.js and native MP4 playback are untouched; an .mpd is never passed
+  to HLS.js.
+- Each Aksor quality is a separate .mpd (q1080/q720/q480/...); the existing quality picker is
+  reused (q2k -> 1440p, q4k -> 2160p). If one manifest contains several heights, Shaka's variant
+  tracks are offered instead. The chosen height is kept for the session and playback position is
+  preserved when switching.
+- Player instances are created per stream and destroyed on every episode / provider / voice /
+  language change, on quality switches, and when leaving Watch. Fatal Shaka errors fall through
+  to the next stream, then to the provider's own iframe player.
+- Aksor iframe fallback is added for browsers without Media Source Extensions (notably iOS
+  Safari); it is sandboxed like the existing embeds.
+
+BACKEND
+- get-players: new `{ anilistId, lang:"ak", title?, malId? }` request returns
+  `{ ak: { catalogue, voices:[{ id, name, episodes }] } | null }`.
+  `{ episodeId:"ak:<videoId>" }` returns DASH streams from player.aksor.tv/api/video/<id>.
+- Aksor CDN hosts are allow-listed (tut-video.net / aksor.tv / yani.tv + optional
+  AKSOR_MEDIA_HOSTS); only https URLs are accepted.
+- Short in-memory caches: AniList Media 10 min (negative 1 min), Yani match 10 min
+  (negative 2 min), Yani videos 5 min. Signed stream URLs are never cached.
+- stream-proxy: new DASH branch. It detects .mpd (content type or path), verifies the signed
+  manifest URL, rewrites initialization/media/SegmentURL/BaseURL references to signed proxy
+  URLs (keeping $RepresentationID$ / $Number%05d$ placeholders), and serves application/dash+xml.
+  Segment requests use a second, narrower HMAC over the CDN directory (`b` + `bs`); the proxy
+  only allows files inside that exact https origin + directory, rejects encoded traversal, and
+  never signs a host root as a base directory. HLS rewriting is unchanged.
+- Existing signature mode (`u`, `r`, `h`, `s`) is unchanged, so Anivexa and AniLiberty links
+  already produced by the deployed get-players keep working.
+- get-players now also caches AniList Media so parallel RU/AK lookups do not duplicate the call.
+
+FILES CHANGED
+- index.html
+- supabase/functions/get-players/index.ts
+- supabase/functions/stream-proxy/index.ts
+
+FILES ADDED
+- CHANGES-v4.11.txt (this file)
+- DEPLOY-v4.11.txt (commands, env vars, checks, limitations)
+
+NO DATABASE CHANGES
+- No SQL migration, no table/RLS/auth changes. Do not re-run KIROKU-ALL-IN-ONE.sql for this update.
+
+DEPLOY (short version; details in DEPLOY-v4.11.txt)
+1. supabase secrets set PROXY_SECRET=<same value as before, or a new random hex>
+2. supabase functions deploy get-players
+3. supabase functions deploy stream-proxy
+4. Upload the new index.html to the static host.
+Keep `verify_jwt = false` for both functions (already in supabase/config.toml).
+
+TESTED IN THIS ENVIRONMENT
+- deno check passes for both Edge Functions.
+- Live Yani/Aksor calls: Chainsaw Man, Attack on Titan, Sword Art Online, One Punch Man,
+  Jujutsu Kaisen. Correct catalogue titles/years, voice lists and episode counts; MAL-id matching
+  works with and without a malId hint.
+- Live DASH proxy: 1080p and 720p MPDs fetched, XML-valid after rewriting (2 representations,
+  placeholders intact, no BaseURL left), init and media segments return 206 with valid MP4 boxes;
+  a segment outside the signed directory returns 403.
+- index.html JavaScript parses cleanly; no test browser is available in this environment, so
+  actual Shaka playback in Chrome/Safari was not executed here.
+
+KNOWN LIMITS
+- Yani is a third-party catalogue; if Yani is down or rotates its X-Application header, AK shows
+  no streams until YANI_APPLICATION / YANI_API_URL is updated.
+- Aksor's CDN requires player.aksor.tv Referer/Origin and blocks KIROKU's origin, so DASH needs
+  stream-proxy + PROXY_SECRET. Without the secret the app falls back to Aksor's iframe player.
+- Quality availability depends on the episode (many Aksor episodes only have 1080p).
+- Aksor subtitles are not exposed separately; only the dubbing videos Yani lists are used.
+- Safari/iOS cannot play DASH through Shaka (no MSE); the sandboxed Aksor iframe is used there.
+- Title-only matching (when neither the card nor AniList has a MAL id) is best-effort, because
+  Yani titles are mostly Russian.
