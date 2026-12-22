@@ -390,9 +390,13 @@ const PROVIDER_NAMES: Record<string, string> = {
   anizone: "AniZone", aniwaves: "AniWaves", pahenime: "Pahenime", kaa: "KickAssAnime",
   animedunya: "AnimeDunya", animeonsen: "AnimeOnsen", anipm: "Ani.pm", animeheaven: "AnimeHeaven", mmani: "MMani",
 };
-const ANIVEXA_FAST = ["anikoto", "anipm", "kaa", "anizone"];
+const ANIVEXA_FAST = ["anikoto", "kaa", "anizone"];
 const ANIVEXA_SLOW = ["animegg"];
-const ENGLISH_PROVIDERS = ["anikoto", "anipm", "animegg", "kaa", "anizone"];
+const ENGLISH_PROVIDERS = ["anikoto", "animegg", "kaa", "anizone"];
+const BLOCKED_EMBED_HOSTS = ["settlar.io"];
+function isBlockedEmbedUrl(raw: string): boolean {
+  try { return hostMatches(new URL(raw).hostname, BLOCKED_EMBED_HOSTS); } catch (_) { return true; }
+}
 
 const anivexaCache = new Map<string, { t: number; value: { slug: string; name: string; sub: Ep[]; dub: Ep[] }[]; neg: boolean }>();
 const anivexaInflight = new Map<string, Promise<{ slug: string; name: string; sub: Ep[]; dub: Ep[] }[]>>();
@@ -500,7 +504,7 @@ async function fetchAnivexaStreams(episodeId: string): Promise<StreamResult> {
     if (!ending && s.outro) ending = normSkip(s.outro);
 
     const emb = typeof s.embedUrl === "string" ? s.embedUrl : (typeof s.embed === "string" ? s.embed : "");
-    if (emb && /^https:\/\//i.test(emb) && !seenEmbed.has(emb)) {
+    if (emb && /^https:\/\//i.test(emb) && !seenEmbed.has(emb) && !isBlockedEmbedUrl(emb)) {
       seenEmbed.add(emb);
       embedFallbacks.push({
         url: emb,
@@ -516,7 +520,7 @@ async function fetchAnivexaStreams(episodeId: string): Promise<StreamResult> {
 
     if (typeof s.url !== "string" || s.isActive === false) continue;
     const fmt = detectFormat(s);
-    if (fmt === "embed" && !/^https:\/\//i.test(s.url)) continue;
+    if (fmt === "embed" && (!/^https:\/\//i.test(s.url) || isBlockedEmbedUrl(s.url))) continue;
     const url = String(s.url);
     const ref = String(s.referer ?? s.headers?.Referer ?? s.headers?.referer ?? "");
     const extra = pickExtraHeaders(s.headers);
@@ -1280,8 +1284,11 @@ async function fetchCvhStreams(episodeId: string): Promise<StreamResult> {
       return;
     }
     const host = new URL(rawUrl).hostname;
+    const proxied = proxy ? await proxyUrl(proxy.proxyBase, proxy.secret, rawUrl, CVH_REF, "") : "";
+    const directFirst = format === "mp4";
     streams.push({
-      url: proxy ? await proxyUrl(proxy.proxyBase, proxy.secret, rawUrl, CVH_REF, "") : rawUrl,
+      url: directFirst ? rawUrl : (proxied || rawUrl),
+      ...(directFirst && proxied ? { alt: proxied } : (!directFirst && proxied ? { alt: rawUrl } : {})),
       format,
       quality,
       server: host,
@@ -1713,71 +1720,67 @@ async function fetchKodikStreams(episodeId: string): Promise<StreamResult> {
 }
 
 // =====================================================================================================
-// 9. VIDEASY (English — documented AniList iframe embed; 0 bytes Supabase egress fallback)
+// 9. VIDLINK (English — documented MAL iframe embed; 0 bytes Supabase egress fallback)
 // Documented URL shape:
-//   Series: https://player.videasy.org/anime/{anilistId}/{ep}
-//   Movie:  https://player.videasy.org/anime/{anilistId}
-// Sub/Dub switching is handled natively inside Videasy's own player UI.
+//   https://vidlink.pro/anime/{malId}/{ep}/{sub|dub}?fallback=true&primaryColor=...
+// Replaces Videasy, whose /anime/ endpoint now returns "Anime titles are not available from this source yet".
 // =====================================================================================================
-export function buildVideasyCatalog(anilistId: number, media: Media | null): ProviderCatalogResult {
-  if (!(anilistId > 0) || !media) {
-    return { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "no-media" };
+export function buildVidlinkCatalog(anilistId: number, media: Media | null, malHint = 0): ProviderCatalogResult {
+  const malId = Number(media?.malId || malHint) || 0;
+  if (!(anilistId > 0) || !(malId > 0)) {
+    return { id: "vidlink", name: "VidLink", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "no-mal-id" };
   }
-  if (media.status === "NOT_YET_RELEASED") {
-    return { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "unreleased" };
+  if (media?.status === "NOT_YET_RELEASED") {
+    return { id: "vidlink", name: "VidLink", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "unreleased" };
   }
-  const isMovie = media.format === "MOVIE" || media.episodes === 1;
-  const count = isMovie ? 1 : Math.min(Math.max(Number(media.airedEpisodes || media.episodes) || 12, 1), 200);
-  const episodes: NormalizedEp[] = [];
+  const isMovie = media?.format === "MOVIE" || media?.episodes === 1;
+  const count = isMovie ? 1 : Math.min(Math.max(Number(media?.airedEpisodes || media?.episodes) || 12, 1), 200);
+  const sub: NormalizedEp[] = [];
+  const dub: NormalizedEp[] = [];
   for (let i = 1; i <= count; i++) {
-    episodes.push({
-      id: isMovie ? `videasy:${anilistId}:0` : `videasy:${anilistId}:${i}`,
-      number: i,
-      title: "",
-      audio: "sub",
-      filler: false,
-    });
+    sub.push({ id: `vidlink:${malId}:${i}:sub`, number: i, title: "", audio: "sub", filler: false });
+    dub.push({ id: `vidlink:${malId}:${i}:dub`, number: i, title: "", audio: "dub", filler: false });
   }
   return {
-    id: "videasy",
-    name: "Videasy",
+    id: "vidlink",
+    name: "VidLink",
     lang: "en",
     configured: true,
-    available: episodes.length > 0,
+    available: sub.length > 0,
     playback: "embed",
     studios: [{
-      id: "videasy-player",
-      name: "Videasy (Sub/Dub)",
-      audio: "sub",
-      voiceType: "Sub / Dub in player",
-      episodes,
+      id: "vidlink-player",
+      name: "VidLink",
+      audio: "both",
+      voiceType: "Sub / Dub",
+      episodes: sub,
+      sub,
+      dub,
     }],
   };
 }
 
-async function fetchVideasyCatalog(ctx: LookupContext): Promise<ProviderCatalogResult> {
+async function fetchVidlinkCatalog(ctx: LookupContext): Promise<ProviderCatalogResult> {
   const media = await anilistMedia(ctx.anilistId);
-  return buildVideasyCatalog(ctx.anilistId, media);
+  return buildVidlinkCatalog(ctx.anilistId, media, ctx.malHint);
 }
 
-function fetchVideasyStreams(episodeId: string): StreamResult {
-  const m = /^videasy:(\d+):(\d+)$/i.exec(episodeId);
-  if (!m) return { streams: [], provider: "videasy" };
-  const anilistId = Number(m[1]), ep = Number(m[2]);
-  if (!(anilistId > 0)) return { streams: [], provider: "videasy" };
-  const url = ep === 0
-    ? `https://player.videasy.org/anime/${anilistId}`
-    : `https://player.videasy.org/anime/${anilistId}/${ep}`;
+function fetchVidlinkStreams(episodeId: string): StreamResult {
+  const m = /^vidlink:(\d+):(\d+):(sub|dub)$/i.exec(episodeId);
+  if (!m) return { streams: [], provider: "vidlink" };
+  const malId = Number(m[1]), ep = Number(m[2]), audio = m[3].toLowerCase() === "dub" ? "dub" : "sub";
+  if (!(malId > 0) || !(ep > 0)) return { streams: [], provider: "vidlink" };
+  const url = `https://vidlink.pro/anime/${malId}/${ep}/${audio}?fallback=true&primaryColor=ffb4a3&secondaryColor=201b1a&iconColor=fbf8f6`;
   return {
     streams: [{
       url,
       format: "embed",
       quality: "auto",
-      server: "player.videasy.org",
+      server: "vidlink.pro",
       priority: 0,
       subtitles: [],
     }],
-    provider: "videasy",
+    provider: "vidlink",
   };
 }
 
@@ -1791,13 +1794,13 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
       return { lang: "en", subset: "slow", providers: [normalizeAnivexaCatalog(slow)], anivexa: slow };
     }
     const mode = subset === "fast" ? "fast" : "all";
-    const [anivexaRes, videasyRes] = await Promise.allSettled([
+    const [anivexaRes, vidlinkRes] = await Promise.allSettled([
       fetchAnivexaProviders(ctx.anilistId, mode),
-      fetchVideasyCatalog(ctx),
+      fetchVidlinkCatalog(ctx),
     ]);
     const anivexaRaw = anivexaRes.status === "fulfilled" ? anivexaRes.value : [];
     const providers: ProviderCatalogResult[] = [normalizeAnivexaCatalog(anivexaRaw)];
-    if (videasyRes.status === "fulfilled") providers.push(videasyRes.value);
+    if (vidlinkRes.status === "fulfilled") providers.push(vidlinkRes.value);
     providers.push(fetchAnimeEmbedCatalog());
     return { lang: "en", subset: mode, providers, anivexa: anivexaRaw };
   }
@@ -1868,7 +1871,8 @@ Deno.serve(async (req) => {
       if (id.startsWith("cvh:")) return json(await fetchCvhStreams(id));
       if (id.startsWith("alloha:")) return json(await fetchAllohaStreams(id));
       if (id.startsWith("kodik:")) return json(await fetchKodikStreams(id));
-      if (id.startsWith("videasy:")) return json(fetchVideasyStreams(id));
+      if (id.startsWith("vidlink:")) return json(fetchVidlinkStreams(id));
+      if (id.startsWith("videasy:")) return json({ streams: [], provider: "videasy", reason: "deprecated" });
       if (id.startsWith("animeembed:")) return json({ streams: [], provider: "animeembed", reason: "not-configured" });
       return json(await fetchAnivexaStreams(id));
     }
@@ -1896,7 +1900,8 @@ Deno.serve(async (req) => {
       if (lang === "cvh") return json({ cvh: { id: "cvh", name: "CVH", lang: "ru", configured: true, available: false, playback: "native", studios: [] } });
       if (lang === "alloha") return json({ alloha: { id: "alloha", name: "Alloha", lang: "ru", configured: !!allohaToken(), available: false, playback: "embed", studios: [] } });
       if (lang === "kodik") return json({ kodik: { id: "kodik", name: "Kodik", lang: "ru", configured: !!kodikToken(), available: false, playback: "embed", studios: [] } });
-      if (lang === "videasy") return json({ videasy: { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [] } });
+      if (lang === "vidlink") return json({ vidlink: { id: "vidlink", name: "VidLink", lang: "en", configured: true, available: false, playback: "embed", studios: [] } });
+      if (lang === "videasy") return json({ videasy: { id: "videasy", name: "Videasy", lang: "en", configured: false, available: false, playback: "embed", studios: [], reason: "deprecated" } });
       return json({ providers: [] });
     }
     if (lang === "ak") return json(await fetchAk(ctx));
@@ -1904,7 +1909,8 @@ Deno.serve(async (req) => {
     if (lang === "cvh") return json({ cvh: await fetchCvhCatalog(ctx, await yaniMeta(ctx)) });
     if (lang === "alloha") return json({ alloha: await fetchAllohaCatalog(ctx, await yaniMeta(ctx)) });
     if (lang === "kodik") return json({ kodik: await fetchKodikCatalog(ctx, await yaniMeta(ctx)) });
-    if (lang === "videasy") return json({ videasy: await fetchVideasyCatalog(ctx) });
+    if (lang === "vidlink") return json({ vidlink: await fetchVidlinkCatalog(ctx) });
+    if (lang === "videasy") return json({ videasy: { id: "videasy", name: "Videasy", lang: "en", configured: false, available: false, playback: "embed", studios: [], reason: "deprecated" } });
     return json({ providers: await fetchAnivexaProviders(anilistId, "all") });
   } catch (e) {
     console.error("get-players error:", String(e).slice(0, 240));

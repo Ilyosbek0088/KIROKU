@@ -5785,7 +5785,7 @@ const WP={
  loaded:{en:false,ru:false,enFast:false,enSlow:false,ruAni:false,ruYani:false},
  langErr:{en:false,ru:false},
  eps:null,ep:-1,embed:"",isEmbed:false,qPick:null,qPref:0,err:false,
- skips:null,skipDismissedEpKey:"",overridePosMs:null,resumeHandler:null,
+ skips:null,skipDismissedEpKey:"",overridePosMs:null,resumeHandler:null,stallTimer:0,
  wakeLock:null,resumeHideTimer:0,lastPosSave:0,curSkipKind:"",jumpDur:1440
 };
 const WP_SKIP_CACHE=new Map();
@@ -5929,12 +5929,14 @@ function wpLoadShaka(){
 function wpClearStage(){
  wpWake(false);
  clearTimeout(WP.resumeHideTimer);WP.resumeHideTimer=0;WP.curSkipKind="";WP.isEmbed=false;
+ clearTimeout(WP.stallTimer);WP.stallTimer=0;
  if(WP.hls){try{WP.hls.destroy();}catch(e){}WP.hls=null;}
  if(WP.shaka){try{WP.shaka.destroy();}catch(e){}WP.shaka=null;}
  const st=$("wpStage");
  if(st){
   st.querySelectorAll("video").forEach(v=>{
    if(WP.resumeHandler){try{v.removeEventListener("loadedmetadata",WP.resumeHandler);}catch(e){}}
+   v.onerror=null;
    try{v.pause();}catch(e){}v.removeAttribute("src");try{v.load();}catch(e){}
   });
   st.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});
@@ -5993,7 +5995,7 @@ function wpHlsQuality(h){
   else{h.currentLevel=Number(key);const o=opts.find(x=>x.key===key);wpQualSave(o&&o.h||0);}
  });
 }
-function wpMp4Quality(list,cur,v){
+function wpMp4Quality(list,cur,v,tok,status,pk){
  const mp4=list.filter(x=>x&&x.format==="mp4"&&(parseInt(x.quality,10)||0)>0);
  const byH=new Map();mp4.forEach(x=>{const h=parseInt(x.quality,10);if(!byH.has(h))byH.set(h,x);});
  if(byH.size<2){wpQualHide();return;}
@@ -6001,19 +6003,18 @@ function wpMp4Quality(list,cur,v){
  const curH=parseInt(cur.quality,10)||0;
  wpQualShow(hs.map(h=>({key:String(h),label:h+"p",h})),String(curH),key=>{
   const target=byH.get(Number(key));if(!target||!v.isConnected)return;
-  const t=v.currentTime,paused=v.paused;
-  v.src=target.url;
-  v.addEventListener("loadedmetadata",()=>{try{if(t>0)v.currentTime=t;}catch(e){}if(!paused){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}},{once:true});
+  const i=list.indexOf(target),chain=i>=0?list.slice(i).concat(list.slice(0,i)):[target].concat(list);
   wpQualSave(Number(key));
+  wpTryStreams(chain,0,tok,status,pk,{t:v.currentTime||0,paused:v.paused});
  });
 }
 function wpMsg(html){const st=$("wpStage");if(st){wpClearStage();wpQualHide();st.innerHTML=`<div class="wp-msg">${html}</div>`;icons();}}
 function wpLoading(text){wpMsg(`<div class="wp-spin"></div><span>${esc(tx(text))}</span>`);}
 function wpFail(text,retry,attr){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<button class="btn small" type="button" ${attr||"data-wp-retry"}>${tx("Retry")}</button>`:""}`);}
 function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(text,true,"data-wp-retry-ep");}
-const WP_DEAD_SLUGS=["pahenime","aniwaves","reanime"];
+const WP_DEAD_SLUGS=["pahenime","aniwaves","reanime","anipm"];
 const WP_PROV_ORDER={
- en:["anivexa","videasy","animeembed"],
+ en:["anivexa","vidlink","animeembed"],
  ru:["aniliberty","kodik","cvh","aksor","alloha"]
 };
 function wpAvailProviders(lang){
@@ -6539,7 +6540,7 @@ async function wpPick(i){
   }
   WP.isEmbed=false;
   const jb=$("wpJumpBtn");if(jb)jb.hidden=false;
-  st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video><div class="wp-overlays" id="wpOverlays"></div>';
+  st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata" referrerpolicy="no-referrer"></video><div class="wp-overlays" id="wpOverlays"></div>';
   wpBindVideo($("wpVideo"),e,tok,pk,resumeArg);
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
   let sorted=supported.slice().sort((a,b)=>rank(b)-rank(a));
@@ -6625,6 +6626,7 @@ function wpShowEmbed(url,status){
 async function wpTryStreams(list,idx,tok,status,pk,resume){
  const live=()=>tok===WP.tok&&pk===WP.pk;
  if(!live())return;
+ clearTimeout(WP.stallTimer);WP.stallTimer=0;
  const s=list[idx];
  if(!s){
   if(WP.embed){wpShowEmbed(WP.embed,status);return;}
@@ -6634,6 +6636,7 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  if(WP.shaka){try{WP.shaka.destroy();}catch(_){}WP.shaka=null;}
  if(WP.resumeHandler){try{v.removeEventListener("loadedmetadata",WP.resumeHandler);}catch(_){}WP.resumeHandler=null;}
+ v.onerror=null;
  v.removeAttribute("src");try{v.load();}catch(_){}
  wpQualHide();
  document.querySelectorAll("#wpVideo track").forEach(t=>t.remove());
@@ -6643,30 +6646,49 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
   if(i===0)tr.default=true;
   v.appendChild(tr);
  });
- const next=()=>wpTryStreams(list,idx+1,tok,status,pk,resume);
+ let moved=false;
+ const clearStall=()=>{clearTimeout(WP.stallTimer);WP.stallTimer=0;};
+ const next=(reason)=>{
+  if(!live()||moved)return;
+  moved=true;
+  clearStall();
+  v.onerror=null;
+  console.warn("[KIROKU WP] stream fallback:",s.format,s.quality,s.server||"",reason||"error");
+  wpTryStreams(list,idx+1,tok,status,pk,resume);
+ };
+ const armStall=(ms)=>{
+  clearStall();
+  WP.stallTimer=setTimeout(()=>{if(live()&&!moved)next("timeout");},ms);
+ };
+ const onReady=()=>{clearStall();};
+ v.addEventListener("loadedmetadata",onReady,{once:true});
+ v.addEventListener("canplay",onReady,{once:true});
+ v.addEventListener("playing",onReady,{once:true});
  if(resume&&resume.t>0){
   const onMeta=()=>{WP.resumeHandler=null;if(!live())return;try{v.currentTime=resume.t;}catch(_){}};
   WP.resumeHandler=onMeta;
   v.addEventListener("loadedmetadata",onMeta,{once:true});
  }
+ armStall(10000);
  if(s.format==="dash"){
-  const S=await wpLoadShaka();if(!live())return;
-  if(!S||!S.Player||!S.Player.isBrowserSupported()){next();return;}
+  const S=await wpLoadShaka();if(!live()){clearStall();return;}
+  if(!S||!S.Player||!S.Player.isBrowserSupported()){next("no-shaka");return;}
   let p;
-  try{p=new S.Player();}catch(_){next();return;}
+  try{p=new S.Player();}catch(_){next("shaka-init");return;}
   WP.shaka=p;
   let fell=false;
-  const fall=()=>{
+  const fall=(reason)=>{
    if(!live()||fell||WP.shaka!==p)return;fell=true;
    try{p.destroy();}catch(_){}
    if(WP.shaka===p)WP.shaka=null;
-   next();
+   next(reason||"shaka-error");
   };
-  p.addEventListener("error",fall);
+  p.addEventListener("error",ev=>fall(ev&&ev.detail&&ev.detail.code?"shaka-"+ev.detail.code:"shaka-error"));
   try{
    await p.attach(v);
    await p.load(s.url);
-  }catch(_){fall();return;}
+  }catch(err){fall(err&&err.code?"shaka-"+err.code:"shaka-load");return;}
+  clearStall();
   if(!live()){try{p.destroy();}catch(_){}if(WP.shaka===p)WP.shaka=null;return;}
   if(resume&&resume.t>0){try{v.currentTime=resume.t;}catch(_){}}
   const listed=wpDashListQuality(list,s,v,tok,status,pk);
@@ -6676,17 +6698,17 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
   return;
  }
  if(s.format==="hls"){
-  const H=await wpLoadHls();if(!live())return;
+  const H=await wpLoadHls();if(!live()){clearStall();return;}
   if(H&&H.isSupported()){
    const h=new H({enableWorker:true});WP.hls=h;
    let fell=false;
-   h.on(H.Events.ERROR,(_,det)=>{if(det&&det.fatal&&live()&&!fell){fell=true;try{h.destroy();}catch(_){}WP.hls=null;next();}});
-   h.on(H.Events.MANIFEST_PARSED,()=>{if(live()&&WP.hls===h){wpHlsQuality(h);if(!WP.qPick)wpHlsListQuality(list,s,v,tok,status,pk);}});
+   h.on(H.Events.ERROR,(_,det)=>{if(det&&det.fatal&&live()&&!fell){fell=true;try{h.destroy();}catch(_){}WP.hls=null;next(det.details||"hls-fatal");}});
+   h.on(H.Events.MANIFEST_PARSED,()=>{clearStall();if(live()&&WP.hls===h){wpHlsQuality(h);if(!WP.qPick)wpHlsListQuality(list,s,v,tok,status,pk);}});
    h.loadSource(s.url);h.attachMedia(v);
   }else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=s.url;wpHlsListQuality(list,s,v,tok,status,pk);}
-  else{next();return;}
- }else{v.src=s.url;wpMp4Quality(list,s,v);}
- v.onerror=()=>{if(live())next();};
+  else{next("no-hls");return;}
+ }else{v.src=s.url;wpMp4Quality(list,s,v,tok,status,pk);}
+ v.onerror=()=>{if(live())next("media-error");};
  status.textContent="";
  if(!(resume&&resume.paused)){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}
 }
