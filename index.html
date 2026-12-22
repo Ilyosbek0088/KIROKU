@@ -5927,6 +5927,7 @@ function wpLoadShaka(){
  return WP.shakaP;
 }
 function wpClearStage(){
+ if(typeof wpAdNote==="function")wpAdNote(false);
  wpWake(false);
  clearTimeout(WP.resumeHideTimer);WP.resumeHideTimer=0;WP.curSkipKind="";WP.isEmbed=false;
  clearTimeout(WP.stallTimer);WP.stallTimer=0;
@@ -6015,7 +6016,7 @@ function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(te
 const WP_DEAD_SLUGS=["pahenime","aniwaves","reanime","anipm"];
 const WP_PROV_ORDER={
  en:["anivexa","vidlink","animeembed"],
- ru:["aniliberty","kodik","cvh","aksor","alloha"]
+ ru:["aniliberty","cvh","aksor","alloha","kodik"]
 };
 function wpAvailProviders(lang){
  return (WP.catalog[lang]||[]).filter(p=>p&&p.configured!==false&&p.available&&Array.isArray(p.studios)&&p.studios.length>0)
@@ -6142,7 +6143,7 @@ function wpSyncSelects(activeEpNum){
   return;
  }
  ps.disabled=false;
- ps.innerHTML=list.map(p=>`<option value="${esc(p.id)}"${p.id===WP.providerId?" selected":""}>${esc(p.name)}</option>`).join("");
+ ps.innerHTML=list.map(p=>`<option value="${esc(p.id)}"${p.id===WP.providerId?" selected":""}>${esc(p.name)}${WP_AD_PROVIDERS.includes(p.id)?" \u26A0\uFE0E":""}</option>`).join("");
  if(list.some(p=>p.id===WP.providerId))ps.value=WP.providerId;
 }
 function wpRenderStudios(activeEpNum){
@@ -6604,6 +6605,21 @@ function wpShakaQuality(p){
   if(track){try{p.configure({abr:{enabled:false}});p.selectVariantTrack(track,true);}catch(_){}wpQualSave(h);}
  });
 }
+const WP_AD_PROVIDERS=["kodik","vidlink"];
+// Small closable note under third-party players that carry their own ads.
+function wpAdNote(show){
+ let n=$("wpAdNote");
+ if(!show||WP.adNoteClosed){if(n)n.hidden=true;return;}
+ if(!n){
+  n=document.createElement("div");n.id="wpAdNote";
+  n.style.cssText="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:12px;line-height:1.5;opacity:.75";
+  $("wpStage").after(n);
+ }
+ const ru=WP.lang==="ru";
+ n.innerHTML=`<span style="flex:1">(¬_¬) ${ru?"Сторонний плеер с рекламой, не рекомендуем. Мы на ней не зарабатываем. Поставь блокировщик, например":"Third-party player with ads, not recommended. We earn nothing from them. Try an ad blocker such as"} <a href="https://ublockorigin.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">uBlock Origin</a>. ${ru?"Мы за open source":"We support open source"} (＾▽＾)</span><button type="button" aria-label="${ru?"Закрыть":"Close"}" style="background:none;border:0;color:inherit;cursor:pointer;font-size:16px">×</button>`;
+ n.querySelector("button").onclick=()=>{WP.adNoteClosed=true;n.hidden=true;};
+ n.hidden=false;
+}
 function wpShowEmbed(url,status){
  wpQualHide();
  if(!/^https:\/\//i.test(url)){wpFailEp("Could not play this episode.");return;}
@@ -6626,6 +6642,7 @@ function wpShowEmbed(url,status){
  f.setAttribute("referrerpolicy","origin");
  f.allowFullscreen=true;f.title="Player";f.src=url;
  st.innerHTML="";st.appendChild(f);
+ wpAdNote(WP_AD_PROVIDERS.includes(WP.providerId));
  status.textContent="";
 }
 async function wpTryStreams(list,idx,tok,status,pk,resume){
