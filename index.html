@@ -6013,8 +6013,8 @@ function wpFail(text,retry,attr){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<b
 function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(text,true,"data-wp-retry-ep");}
 const WP_DEAD_SLUGS=["pahenime","aniwaves","reanime"];
 const WP_PROV_ORDER={
- en:["anivexa","animeembed"],
- ru:["aniliberty","cvh","aksor","alloha"]
+ en:["anivexa","videasy","animeembed"],
+ ru:["aniliberty","kodik","cvh","aksor","alloha"]
 };
 function wpAvailProviders(lang){
  return (WP.catalog[lang]||[]).filter(p=>p&&p.configured!==false&&p.available&&Array.isArray(p.studios)&&p.studios.length>0)

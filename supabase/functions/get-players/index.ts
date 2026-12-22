@@ -189,11 +189,22 @@ function redactUrl(raw: string): string {
   return String(raw).replace(/([?&](?:token|api_?key|key|secret)=)[^&]*/gi, "$1***");
 }
 
-function getProxyConfig(): { secret: string; proxyBase: string } | null {
+function getProxyConfig(): { secret: string; proxyBase: string; isExternal: boolean } | null {
   const secret = Deno.env.get("PROXY_SECRET") ?? "";
+  const custom = (Deno.env.get("STREAM_PROXY_URL") ?? "").trim().replace(/\/+$/, "");
+  if (secret && /^https:\/\//i.test(custom)) {
+    return { secret, proxyBase: custom, isExternal: true };
+  }
   const supaUrl = Deno.env.get("SUPABASE_URL") ?? "";
   if (!secret || !supaUrl) return null;
-  return { secret, proxyBase: `${supaUrl}/functions/v1/stream-proxy` };
+  return { secret, proxyBase: `${supaUrl}/functions/v1/stream-proxy`, isExternal: false };
+}
+
+function egressMode(proxy: { isExternal: boolean } | null): "saver" | "balanced" | "proxy" {
+  const raw = (Deno.env.get("EGRESS_MODE") ?? "").trim().toLowerCase();
+  if (raw === "saver" || raw === "balanced" || raw === "proxy") return raw;
+  if (proxy?.isExternal) return "proxy";
+  return "balanced";
 }
 
 function envHosts(name: string): string[] {
@@ -235,7 +246,18 @@ export function titleScore(a: string, b: string): number {
   return Math.round((inter / (A.size + B.size - inter)) * 35);
 }
 
-type Media = { romaji: string; english: string; native: string; synonyms: string[]; year: number; episodes: number; malId: number };
+type Media = {
+  romaji: string;
+  english: string;
+  native: string;
+  synonyms: string[];
+  year: number;
+  episodes: number;
+  airedEpisodes?: number;
+  format?: string;
+  status?: string;
+  malId: number;
+};
 
 export function scoreRelease(r: any, m: Media): { total: number; title: number } {
   const mine = [m.english, m.romaji, ...m.synonyms].filter(Boolean);
@@ -303,13 +325,15 @@ async function anilistMediaFetch(id: number): Promise<Media | null> {
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        query: "query($id:Int){Media(id:$id,type:ANIME){idMal title{romaji english native} synonyms seasonYear startDate{year} episodes}}",
+        query: "query($id:Int){Media(id:$id,type:ANIME){idMal format status title{romaji english native} synonyms seasonYear startDate{year} episodes nextAiringEpisode{episode}}}",
         variables: { id },
       }),
     });
     if (!r.ok) { console.warn("anilist non-200:", r.status); return null; }
     const m = (await r.json())?.data?.Media;
     if (!m) return null;
+    const nextEp = Number(m.nextAiringEpisode?.episode) || 0;
+    const airedEpisodes = nextEp > 1 ? nextEp - 1 : (Number(m.episodes) || 0);
     return {
       romaji: String(m.title?.romaji ?? ""),
       english: String(m.title?.english ?? ""),
@@ -317,6 +341,9 @@ async function anilistMediaFetch(id: number): Promise<Media | null> {
       synonyms: Array.isArray(m.synonyms) ? m.synonyms.map((x: unknown) => String(x)) : [],
       year: Number(m.seasonYear ?? m.startDate?.year) || 0,
       episodes: Number(m.episodes) || 0,
+      airedEpisodes,
+      format: String(m.format ?? ""),
+      status: String(m.status ?? ""),
       malId: Number(m.idMal) || 0,
     };
   } catch (e) {
@@ -381,7 +408,7 @@ async function fetchAnivexaProviders(anilistId: number, subset: "fast" | "slow" 
   const timeoutMs = subset === "fast" ? 8500 : 15000;
   const p = (async () => {
     const path = `${list.join("/")}/${anilistId}`;
-    const data = await getJson(`${anivexaBase()}/episodes/${path}?map=false`, timeoutMs);
+    const data = await getJsonHeaders(`${anivexaBase()}/episodes/${path}?map=false`, {}, timeoutMs, 1);
     const providers: { slug: string; name: string; sub: Ep[]; dub: Ep[] }[] = [];
     if (data && typeof data === "object") {
       for (const slug of Object.keys(data)) {
@@ -503,18 +530,29 @@ async function fetchAnivexaStreams(episodeId: string): Promise<StreamResult> {
             format: /\.vtt(\?|$)/i.test(t.url) ? "vtt" : String(t.format ?? "other"),
           }))
       : [];
+    const needsProxy = !!(ref || extra);
+    const mode = egressMode(proxy);
+    const proxied = (fmt !== "embed" && proxy) ? await proxyUrl(proxy.proxyBase, proxy.secret, url, ref, extra) : "";
+    const directFirst = fmt !== "embed" && (!needsProxy || mode === "saver") && (!proxy?.isExternal || mode === "saver");
+    const primaryUrl = fmt === "embed" ? url : (directFirst ? url : (proxied || url));
+    const altUrl = fmt === "embed" ? undefined : (directFirst && proxied ? proxied : undefined);
     streams.push({
-      url: fmt === "embed" ? url : (proxy ? await proxyUrl(proxy.proxyBase, proxy.secret, url, ref, extra) : url),
+      url: primaryUrl,
+      ...(altUrl ? { alt: altUrl } : {}),
       format: fmt,
       quality: String(s.quality ?? "auto"),
       server: String(s.server ?? ""),
-      priority: Number(s.priority) || 0,
+      priority: (mode === "saver" && fmt !== "embed" && !proxy?.isExternal) ? -1 : (Number(s.priority) || 0),
       subtitles,
       subtitleType: s.subtitleType ? String(s.subtitleType) : undefined,
       audioLang: s.audioLang ? String(s.audioLang) : undefined,
     });
   }
-  for (const ef of embedFallbacks) streams.push(ef);
+  const mode = egressMode(proxy);
+  for (const ef of embedFallbacks) {
+    if (mode === "saver" && !proxy?.isExternal) ef.priority = 10;
+    streams.push(ef);
+  }
   return {
     streams,
     skips: (opening || ending) ? { opening, ending } : undefined,
@@ -999,21 +1037,26 @@ async function fetchAkStreams(episodeId: string): Promise<StreamResult> {
   const m = /^ak:([a-f0-9]{32})$/i.exec(episodeId);
   if (!m) return { streams: [], provider: "aksor" };
   const id = m[1].toLowerCase();
+  const proxy = getProxyConfig();
+  const mode = egressMode(proxy);
+  const embedFirst = mode === "saver" && !proxy?.isExternal;
   const embed = (): StreamEntry => ({
     url: `https://player.aksor.tv/video/${id}`,
     format: "embed",
     quality: "auto",
     server: "player.aksor.tv",
-    priority: -1,
+    priority: embedFirst ? 10 : -1,
     subtitles: [],
   });
+  if (embedFirst) {
+    return { streams: [embed()], provider: "aksor" };
+  }
   const data = await getJsonHeaders(`${aksorApiBase()}/video/${id}`, { Referer: "https://player.aksor.tv/" }, 10000, 1);
   if (!data || typeof data !== "object") return { streams: [embed()], provider: "aksor" };
 
   const qualities = (data.qualities && typeof data.qualities === "object")
     ? data.qualities as Record<string, unknown>
     : {};
-  const proxy = getProxyConfig();
   const ref = "https://player.aksor.tv/";
   const streams: StreamEntry[] = [];
   for (const [key, value] of Object.entries(qualities)) {
@@ -1473,6 +1516,272 @@ async function fetchAllohaStreams(episodeId: string): Promise<StreamResult> {
 }
 
 // =====================================================================================================
+// 8. KODIK (Russian — live when KODIK_API_TOKEN secret is set; 0 bytes Supabase egress iframe embeds)
+// Verified API shape:
+//   GET https://kodikapi.com/search?token=<KODIK_API_TOKEN>&shikimori_id=<id>&types=anime,anime-serial&with_episodes=true
+//   (mirror: https://kodik-api.com)
+//   Returns real translation studio names (translation.title), type (voice/subtitles), and episode embed links.
+// =====================================================================================================
+function kodikToken(): string {
+  return (Deno.env.get("KODIK_API_TOKEN") ?? "").trim();
+}
+function kodikBases(): string[] {
+  const own = (Deno.env.get("KODIK_API_URL") ?? "").trim();
+  const list = [own, "https://kodikapi.com", "https://kodik-api.com"].filter(Boolean);
+  return [...new Set(list.map((u) => u.replace(/\/+$/, "")))];
+}
+const KODIK_BASE_EMBED_HOSTS = ["kodik.info", "kodikplayer.com", "aniqit.com", "kodik.online", "kodik.cc", "kodik.biz"];
+function isAllowedKodikEmbed(raw: string): boolean {
+  try {
+    const u = new URL(raw.startsWith("//") ? "https:" + raw : raw);
+    return u.protocol === "https:" && hostMatches(u.hostname, [...KODIK_BASE_EMBED_HOSTS, ...envHosts("KODIK_EMBED_HOSTS")]);
+  } catch { return false; }
+}
+async function kodikSearch(params: Record<string, string>): Promise<any[] | null> {
+  const token = kodikToken();
+  if (!token) return null;
+  const qs = new URLSearchParams({ token, with_episodes: "true", ...params });
+  for (const base of kodikBases()) {
+    const data = await getJson(`${base}/search?${qs}`, 8500);
+    if (data && Array.isArray(data.results)) return data.results;
+  }
+  return null;
+}
+
+const kodikCache = new Map<string, { t: number; value: any[] | null; neg: boolean }>();
+const kodikInflight = new Map<string, Promise<any[] | null>>();
+async function kodikFetchCached(ck: string, params: Record<string, string>): Promise<any[] | null> {
+  const c = kodikCache.get(ck);
+  if (c && Date.now() - c.t < (c.neg ? 2 * 60_000 : 10 * 60_000)) return c.value;
+  const inflight = kodikInflight.get(ck);
+  if (inflight) return inflight;
+  const p = kodikSearch(params).then((results) => {
+    const clean = results && results.length ? results : null;
+    if (kodikCache.size > 120) kodikCache.clear();
+    kodikCache.set(ck, { t: Date.now(), value: clean, neg: !clean });
+    return clean;
+  }).finally(() => { kodikInflight.delete(ck); });
+  kodikInflight.set(ck, p);
+  return p;
+}
+
+export function buildKodikCatalog(results: any[]): ProviderCatalogResult {
+  if (!Array.isArray(results) || !results.length) {
+    return { id: "kodik", name: "Kodik", lang: "ru", configured: true, available: false, playback: "embed", studios: [], reason: "no-match" };
+  }
+  const groups = new Map<string, { id: string; name: string; sub: Map<number, NormalizedEp>; dub: Map<number, NormalizedEp> }>();
+  for (const r of results) {
+    if (!r || typeof r !== "object" || !r.id) continue;
+    const itemId = String(r.id).trim();
+    if (!/^[a-z0-9-]+$/i.test(itemId)) continue;
+    const trans = (r.translation && typeof r.translation === "object") ? r.translation : {};
+    const transId = String(trans.id ?? "0");
+    const transType = String(trans.type ?? trans.translation_type ?? "").toLowerCase();
+    const studioName = cleanStudioName(trans.title, "Kodik");
+    const audio: "sub" | "dub" = transType === "subtitles" ? "sub" : detectStudioAudio(studioName, transType);
+    let g = groups.get(studioName);
+    if (!g) { g = { id: `kodik-${transId}`, name: studioName, sub: new Map(), dub: new Map() }; groups.set(studioName, g); }
+    const bucket = audio === "sub" ? g.sub : g.dub;
+
+    const seasonsObj = (r.seasons && typeof r.seasons === "object") ? r.seasons : null;
+    if (seasonsObj && Object.keys(seasonsObj).length) {
+      const seasonNums = Object.keys(seasonsObj).map((k) => Number(k)).filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
+      const targetSeason = seasonNums.includes(1) ? 1 : seasonNums[0];
+      const epsObj = seasonsObj[String(targetSeason)]?.episodes || {};
+      for (const [epKey, epVal] of Object.entries(epsObj as Record<string, any>)) {
+        const epNum = Number(epKey);
+        if (!(epNum > 0 && Number.isFinite(epNum))) continue;
+        const rawLink = typeof epVal === "string" ? epVal : String(epVal?.link ?? "");
+        if (!rawLink || !isAllowedKodikEmbed(rawLink)) continue;
+        if (!bucket.has(epNum)) {
+          bucket.set(epNum, {
+            id: `kodik:${itemId}:${targetSeason}:${epNum}`,
+            number: epNum,
+            title: (epVal && typeof epVal === "object" && epVal.title) ? String(epVal.title) : "",
+            audio,
+            filler: false,
+            season: targetSeason,
+          });
+        }
+      }
+    } else if (typeof r.link === "string" && isAllowedKodikEmbed(r.link)) {
+      if (!bucket.has(1)) {
+        bucket.set(1, {
+          id: `kodik:${itemId}:0:1`,
+          number: 1,
+          title: String(r.title ?? ""),
+          audio,
+          filler: false,
+          season: 0,
+        });
+      }
+    }
+  }
+
+  const studios: NormalizedStudio[] = [];
+  const usedIds = new Set<string>();
+  for (const g of groups.values()) {
+    const sub = [...g.sub.values()].sort((a, b) => a.number - b.number);
+    const dub = [...g.dub.values()].sort((a, b) => a.number - b.number);
+    if (!sub.length && !dub.length) continue;
+    const audio: "sub" | "dub" | "both" = sub.length && dub.length ? "both" : sub.length ? "sub" : "dub";
+    let sid = g.id;
+    let n = 1;
+    while (usedIds.has(sid)) sid = `${g.id}-${n++}`;
+    usedIds.add(sid);
+    studios.push({
+      id: sid,
+      name: g.name,
+      audio,
+      voiceType: audio === "both" ? "Озвучка / Субтитры" : (audio === "sub" ? "Субтитры" : "Озвучка"),
+      episodes: dub.length ? dub : sub,
+      ...(sub.length && dub.length ? { sub, dub } : {}),
+    });
+  }
+  studios.sort((a, b) => (b.episodes.length - a.episodes.length) || a.name.localeCompare(b.name));
+  return {
+    id: "kodik",
+    name: "Kodik",
+    lang: "ru",
+    configured: true,
+    available: studios.length > 0,
+    playback: "embed",
+    studios,
+    reason: studios.length ? undefined : "no-episodes",
+  };
+}
+
+async function fetchKodikCatalog(ctx: LookupContext, preloadedYani?: any | null): Promise<ProviderCatalogResult> {
+  if (!kodikToken()) {
+    return { id: "kodik", name: "Kodik", lang: "ru", configured: false, available: false, playback: "embed", studios: [], reason: "missing-token" };
+  }
+  const malId = await resolveCvhMalId(ctx, preloadedYani ?? null);
+  let results: any[] | null = null;
+  if (malId) {
+    results = await kodikFetchCached(`shiki:${malId}`, { shikimori_id: malId, types: "anime,anime-serial" });
+  }
+  if (!results || !results.length) {
+    const media = await mediaOrHint(ctx);
+    const title = String(media?.english || media?.romaji || "").trim();
+    if (title) {
+      const cand = await kodikFetchCached(`title:${norm(title)}`, { title, types: "anime,anime-serial" });
+      if (cand && media) {
+        results = cand.filter((r: any) => {
+          const y = Number(r?.year) || 0;
+          const yearOk = !media.year || !y || Math.abs(y - media.year) <= 1;
+          const score = Math.max(
+            titleScore(String(r?.title_orig ?? ""), media.romaji),
+            titleScore(String(r?.title_orig ?? ""), media.english),
+            titleScore(String(r?.title ?? ""), media.english),
+          );
+          return yearOk && score >= 40;
+        });
+      }
+    }
+  }
+  return buildKodikCatalog(results || []);
+}
+
+async function fetchKodikStreams(episodeId: string): Promise<StreamResult> {
+  if (!kodikToken()) return { streams: [], provider: "kodik", reason: "missing-token" };
+  const m = /^kodik:([a-z0-9-]+):(\d+):(\d+)$/i.exec(episodeId);
+  if (!m) return { streams: [], provider: "kodik" };
+  const [, itemId, seasonStr, epStr] = m;
+  const results = await kodikFetchCached(`id:${itemId}`, { id: itemId });
+  const r = results?.find((x: any) => String(x?.id ?? "") === itemId) ?? results?.[0];
+  if (!r) return { streams: [], provider: "kodik", reason: "upstream-error" };
+  let rawLink = "";
+  if (seasonStr === "0") {
+    rawLink = String(r.link ?? "");
+  } else {
+    const epVal = r.seasons?.[seasonStr]?.episodes?.[epStr];
+    rawLink = typeof epVal === "string" ? epVal : String(epVal?.link ?? r.link ?? "");
+  }
+  if (!rawLink || !isAllowedKodikEmbed(rawLink)) return { streams: [], provider: "kodik", reason: "no-iframe" };
+  const url = rawLink.startsWith("//") ? "https:" + rawLink : rawLink;
+  return {
+    streams: [{
+      url,
+      format: "embed",
+      quality: "auto",
+      server: new URL(url).hostname,
+      priority: 0,
+      subtitles: [],
+    }],
+    provider: "kodik",
+  };
+}
+
+// =====================================================================================================
+// 9. VIDEASY (English — documented AniList iframe embed; 0 bytes Supabase egress fallback)
+// Documented URL shape:
+//   Series: https://player.videasy.org/anime/{anilistId}/{ep}
+//   Movie:  https://player.videasy.org/anime/{anilistId}
+// Sub/Dub switching is handled natively inside Videasy's own player UI.
+// =====================================================================================================
+export function buildVideasyCatalog(anilistId: number, media: Media | null): ProviderCatalogResult {
+  if (!(anilistId > 0) || !media) {
+    return { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "no-media" };
+  }
+  if (media.status === "NOT_YET_RELEASED") {
+    return { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [], reason: "unreleased" };
+  }
+  const isMovie = media.format === "MOVIE" || media.episodes === 1;
+  const count = isMovie ? 1 : Math.min(Math.max(Number(media.airedEpisodes || media.episodes) || 12, 1), 200);
+  const episodes: NormalizedEp[] = [];
+  for (let i = 1; i <= count; i++) {
+    episodes.push({
+      id: isMovie ? `videasy:${anilistId}:0` : `videasy:${anilistId}:${i}`,
+      number: i,
+      title: "",
+      audio: "sub",
+      filler: false,
+    });
+  }
+  return {
+    id: "videasy",
+    name: "Videasy",
+    lang: "en",
+    configured: true,
+    available: episodes.length > 0,
+    playback: "embed",
+    studios: [{
+      id: "videasy-player",
+      name: "Videasy (Sub/Dub)",
+      audio: "sub",
+      voiceType: "Sub / Dub in player",
+      episodes,
+    }],
+  };
+}
+
+async function fetchVideasyCatalog(ctx: LookupContext): Promise<ProviderCatalogResult> {
+  const media = await anilistMedia(ctx.anilistId);
+  return buildVideasyCatalog(ctx.anilistId, media);
+}
+
+function fetchVideasyStreams(episodeId: string): StreamResult {
+  const m = /^videasy:(\d+):(\d+)$/i.exec(episodeId);
+  if (!m) return { streams: [], provider: "videasy" };
+  const anilistId = Number(m[1]), ep = Number(m[2]);
+  if (!(anilistId > 0)) return { streams: [], provider: "videasy" };
+  const url = ep === 0
+    ? `https://player.videasy.org/anime/${anilistId}`
+    : `https://player.videasy.org/anime/${anilistId}/${ep}`;
+  return {
+    streams: [{
+      url,
+      format: "embed",
+      quality: "auto",
+      server: "player.videasy.org",
+      priority: 0,
+      subtitles: [],
+    }],
+    provider: "videasy",
+  };
+}
+
+// =====================================================================================================
 // Unified Catalog Orchestrator
 // =====================================================================================================
 async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset: string) {
@@ -1482,8 +1791,14 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
       return { lang: "en", subset: "slow", providers: [normalizeAnivexaCatalog(slow)], anivexa: slow };
     }
     const mode = subset === "fast" ? "fast" : "all";
-    const anivexaRaw = await fetchAnivexaProviders(ctx.anilistId, mode);
-    const providers = [normalizeAnivexaCatalog(anivexaRaw), fetchAnimeEmbedCatalog()];
+    const [anivexaRes, videasyRes] = await Promise.allSettled([
+      fetchAnivexaProviders(ctx.anilistId, mode),
+      fetchVideasyCatalog(ctx),
+    ]);
+    const anivexaRaw = anivexaRes.status === "fulfilled" ? anivexaRes.value : [];
+    const providers: ProviderCatalogResult[] = [normalizeAnivexaCatalog(anivexaRaw)];
+    if (videasyRes.status === "fulfilled") providers.push(videasyRes.value);
+    providers.push(fetchAnimeEmbedCatalog());
     return { lang: "en", subset: mode, providers, anivexa: anivexaRaw };
   }
 
@@ -1495,19 +1810,21 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
 
   const runYaniGroup = async () => {
     const cat = await yaniMeta(ctx);
-    const [akRes, cvhRes, allohaRes] = await Promise.allSettled([
+    const [akRes, cvhRes, allohaRes, kodikRes] = await Promise.allSettled([
       (async () => {
         const ak = await fetchAk(ctx);
         return { raw: ak, norm: normalizeAkCatalog(ak) };
       })(),
       fetchCvhCatalog(ctx, cat),
       fetchAllohaCatalog(ctx, cat),
+      fetchKodikCatalog(ctx, cat),
     ]);
     const list: ProviderCatalogResult[] = [];
     let akRaw: any = null;
     if (akRes.status === "fulfilled") { list.push(akRes.value.norm); akRaw = akRes.value.raw.ak ?? null; }
     if (cvhRes.status === "fulfilled") list.push(cvhRes.value);
     if (allohaRes.status === "fulfilled") list.push(allohaRes.value);
+    if (kodikRes.status === "fulfilled") list.push(kodikRes.value);
     return { list, akRaw };
   };
 
@@ -1550,6 +1867,8 @@ Deno.serve(async (req) => {
       if (id.startsWith("ak:")) return json(await fetchAkStreams(id));
       if (id.startsWith("cvh:")) return json(await fetchCvhStreams(id));
       if (id.startsWith("alloha:")) return json(await fetchAllohaStreams(id));
+      if (id.startsWith("kodik:")) return json(await fetchKodikStreams(id));
+      if (id.startsWith("videasy:")) return json(fetchVideasyStreams(id));
       if (id.startsWith("animeembed:")) return json({ streams: [], provider: "animeembed", reason: "not-configured" });
       return json(await fetchAnivexaStreams(id));
     }
@@ -1576,12 +1895,16 @@ Deno.serve(async (req) => {
       if (lang === "ru") return json({ ru: null });
       if (lang === "cvh") return json({ cvh: { id: "cvh", name: "CVH", lang: "ru", configured: true, available: false, playback: "native", studios: [] } });
       if (lang === "alloha") return json({ alloha: { id: "alloha", name: "Alloha", lang: "ru", configured: !!allohaToken(), available: false, playback: "embed", studios: [] } });
+      if (lang === "kodik") return json({ kodik: { id: "kodik", name: "Kodik", lang: "ru", configured: !!kodikToken(), available: false, playback: "embed", studios: [] } });
+      if (lang === "videasy") return json({ videasy: { id: "videasy", name: "Videasy", lang: "en", configured: true, available: false, playback: "embed", studios: [] } });
       return json({ providers: [] });
     }
     if (lang === "ak") return json(await fetchAk(ctx));
     if (lang === "ru") return json(await fetchRu(anilistId, ctx.titleHint));
     if (lang === "cvh") return json({ cvh: await fetchCvhCatalog(ctx, await yaniMeta(ctx)) });
     if (lang === "alloha") return json({ alloha: await fetchAllohaCatalog(ctx, await yaniMeta(ctx)) });
+    if (lang === "kodik") return json({ kodik: await fetchKodikCatalog(ctx, await yaniMeta(ctx)) });
+    if (lang === "videasy") return json({ videasy: await fetchVideasyCatalog(ctx) });
     return json({ providers: await fetchAnivexaProviders(anilistId, "all") });
   } catch (e) {
     console.error("get-players error:", String(e).slice(0, 240));
