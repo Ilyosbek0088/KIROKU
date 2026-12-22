@@ -6249,6 +6249,7 @@ async function wvMeta(id,tok){
  }catch(e){}
 }
 const WP_CAT_INFLIGHT=new Map();
+const WP_CAT_TIMEOUT=22000;
 async function wpFetchSubset(tok,id,lang,subset){
  const cached=exStore.get("ANIME:"+id);
  const malId=WP.malId||(cached&&cached.malId)||0;
@@ -6263,7 +6264,11 @@ async function wpFetchSubset(tok,id,lang,subset){
  let p=WP_CAT_INFLIGHT.get(ck);
  if(!p){
   p=(async()=>{
-   const {data,error}=await db.functions.invoke("get-players",{body:{action:"catalog",anilistId:id,lang,subset,title,malId}});
+   let timer;
+   const {data,error}=await Promise.race([
+    db.functions.invoke("get-players",{body:{action:"catalog",anilistId:id,lang,subset,title,malId}}),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("catalog-timeout")),WP_CAT_TIMEOUT);})
+   ]).finally(()=>clearTimeout(timer));
    if(error||!data)throw error||new Error("empty");
    let list=[];
    if(Array.isArray(data.providers)){
@@ -6313,7 +6318,7 @@ function wpUseLang(l,preserve){
   const jp=$("wpJumpPill");if(jp)jp.hidden=true;
   const isDone=l==="ru"?(WP.loaded.ruAni&&WP.loaded.ruYani):(WP.loaded.enFast&&WP.loaded.enSlow);
   const hadErr=!!(WP.langErr&&WP.langErr[l]);
-  if(isDone)wpFail(hadErr?"Could not load players. Try again.":(l==="ru"?"No Russian streams found for this title.":"No English streams found for this title."),hadErr);
+  if(isDone)wpFail(hadErr?"Could not load players. Try again.":(l==="ru"?"No Russian streams found for this title.":"No English streams found for this title."),true);
   else wpLoading("Looking for players…");
   return;
  }
@@ -6383,22 +6388,20 @@ function wpLoadLangSubsets(tok,id,lang){
   if(tok!==WP.tok)return;
   wpSyncSelects();
   const avail=wpAvailProviders(WP.lang);
-  if(WP.lang===lang){
-   if(!WP.eps||!WP.eps.length){
-    if(avail.length)wpUseLang(lang,{epNum:WP.want,posMs:WP.overridePosMs});
-    else if((lang==="ru"&&WP.loaded.ruAni&&WP.loaded.ruYani)||(lang==="en"&&WP.loaded.enFast&&WP.loaded.enSlow)){
-     const alt=lang==="ru"?"en":"ru";
-     if(wpAvailProviders(alt).length)wpUseLang(alt,{epNum:WP.want,posMs:WP.overridePosMs});
-     else if(WP.loaded.enFast&&WP.loaded.enSlow&&WP.loaded.ruAni&&WP.loaded.ruYani){
-      const anyErr=!!(WP.langErr&&(WP.langErr.en||WP.langErr.ru));
-      wpFail(anyErr?"Could not load players. Try again.":"No streams found for this title.",anyErr);
-     }
-    }
-   }else{
-    // Live-merge newly arrived slow providers (e.g. AnimeGG) or studios without interrupting playback
-    const prov=wpCurProv();
-    if(prov)wpRenderStudios(WP.eps[WP.ep]?Number(WP.eps[WP.ep].number):WP.want);
+  // Judge the language on screen, not the one this closure loaded: either request group may finish last.
+  const cur=WP.lang;
+  if(!WP.eps||!WP.eps.length){
+   const done=l=>l==="ru"?(WP.loaded.ruAni&&WP.loaded.ruYani):(WP.loaded.enFast&&WP.loaded.enSlow);
+   if(avail.length){
+    if(cur===lang)wpUseLang(cur,{epNum:WP.want,posMs:WP.overridePosMs});
+   }else if(done(cur)){
+    const alt=cur==="ru"?"en":"ru";
+    wpUseLang(wpAvailProviders(alt).length?alt:cur,{epNum:WP.want,posMs:WP.overridePosMs});
    }
+  }else if(cur===lang){
+   // Live-merge newly arrived slow providers (e.g. AnimeGG) or studios without interrupting playback
+   const prov=wpCurProv();
+   if(prov)wpRenderStudios(WP.eps[WP.ep]?Number(WP.eps[WP.ep].number):WP.want);
   }
  };
  if(lang==="en"){
@@ -6616,7 +6619,9 @@ function wpShowEmbed(url,status){
  });
  WP.resumeHandler=null;
  const f=document.createElement("iframe");
- f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
+ // VidLink refuses to run in a sandboxed frame. Exempting only that host lets it open popups and navigate.
+ let host="";try{host=new URL(url).hostname;}catch(_){}
+ if(host!=="vidlink.pro")f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
  f.setAttribute("allow","autoplay; fullscreen; picture-in-picture; encrypted-media");
  f.setAttribute("referrerpolicy","origin");
  f.allowFullscreen=true;f.title="Player";f.src=url;
@@ -6652,6 +6657,7 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
   if(!live()||moved)return;
   moved=true;
   clearStall();
+  if(v.currentTime>0)resume={t:v.currentTime,paused:v.paused};
   v.onerror=null;
   console.warn("[KIROKU WP] stream fallback:",s.format,s.quality,s.server||"",reason||"error");
   wpTryStreams(list,idx+1,tok,status,pk,resume);

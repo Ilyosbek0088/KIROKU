@@ -1787,6 +1787,17 @@ function fetchVidlinkStreams(episodeId: string): StreamResult {
 // =====================================================================================================
 // Unified Catalog Orchestrator
 // =====================================================================================================
+// One slow or broken upstream must not hold back the other providers in the same response.
+export function withDeadline<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  let t: ReturnType<typeof setTimeout>;
+  const late = new Promise<T>((res) => { t = setTimeout(() => res(fallback), ms); });
+  return Promise.race([p.catch((e) => { console.warn("provider failed:", String(e).slice(0, 160)); return fallback; }), late])
+    .finally(() => clearTimeout(t));
+}
+
+const lateProvider = (id: string, name: string, playback: "native" | "embed"): ProviderCatalogResult =>
+  ({ id, name, lang: "ru", configured: true, available: false, playback, studios: [], reason: "timeout" });
+
 async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset: string) {
   if (lang === "en") {
     if (subset === "slow") {
@@ -1807,20 +1818,20 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
 
   // Russian language
   if (subset === "aniliberty") {
-    const ruRaw = await fetchRu(ctx.anilistId, ctx.titleHint);
+    const ruRaw = await withDeadline(fetchRu(ctx.anilistId, ctx.titleHint), 14000, { ru: null, reason: "timeout" });
     return { lang: "ru", subset: "aniliberty", providers: [normalizeRuCatalog(ruRaw)], ru: ruRaw.ru ?? null };
   }
 
   const runYaniGroup = async () => {
-    const cat = await yaniMeta(ctx);
+    const cat = await withDeadline(yaniMeta(ctx), 6000, null);
     const [akRes, cvhRes, allohaRes, kodikRes] = await Promise.allSettled([
       (async () => {
-        const ak = await fetchAk(ctx);
+        const ak = await withDeadline(fetchAk(ctx), 10000, { ak: null, reason: "timeout" });
         return { raw: ak, norm: normalizeAkCatalog(ak) };
       })(),
-      fetchCvhCatalog(ctx, cat),
-      fetchAllohaCatalog(ctx, cat),
-      fetchKodikCatalog(ctx, cat),
+      withDeadline(fetchCvhCatalog(ctx, cat), 10000, lateProvider("cvh", "CVH", "native")),
+      withDeadline(fetchAllohaCatalog(ctx, cat), 10000, lateProvider("alloha", "Alloha", "embed")),
+      withDeadline(fetchKodikCatalog(ctx, cat), 10000, lateProvider("kodik", "Kodik", "embed")),
     ]);
     const list: ProviderCatalogResult[] = [];
     let akRaw: any = null;
@@ -1837,7 +1848,7 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
   }
 
   const [ruRawRes, yaniRes] = await Promise.allSettled([
-    fetchRu(ctx.anilistId, ctx.titleHint),
+    withDeadline(fetchRu(ctx.anilistId, ctx.titleHint), 14000, { ru: null, reason: "timeout" }),
     runYaniGroup(),
   ]);
   const providers: ProviderCatalogResult[] = [];
