@@ -1,13 +1,19 @@
-// supabase/functions/stream-proxy/index.ts  (KIROKU v4.11)
+// supabase/functions/stream-proxy/index.ts  (KIROKU v5.2)
 // GET ?u=<upstream url>&r=<referer>&s=<signature>
 // Fetches the stream server-side with the Referer the provider expects, adds CORS headers,
 // and rewrites .m3u8 playlists so every segment also goes through this proxy.
-// As of v4.11 it also rewrites DASH .mpd manifests (Aksor): every segment template/URL is pointed
-// back at this function with a *base-directory* signature, so the widevine-free Shaka Player can
+// Also rewrites DASH .mpd manifests (Aksor, CVH): every segment template/URL is pointed
+// back at this function with a *base-directory* signature, so Shaka Player can
 // fetch the segments without hitting the provider's CORS policy.
 // Only URLs signed by get-players (HMAC with PROXY_SECRET) are accepted — it is not an open proxy.
 // The DASH branch adds a second, narrower proof: `b` (a directory) + `bs` (HMAC of that directory).
 // It authorizes GETs inside that exact origin+directory only, never another host.
+// Strict host allowlists are additionally enforced for Aksor and CVH referers (initial target,
+// every redirect hop, and every rewritten manifest URI).
+//
+// Optional env vars:
+//   AKSOR_MEDIA_HOSTS  comma-separated extra host suffixes for Aksor (default: tut-video.net, aksor.tv, yani.tv)
+//   CVH_MEDIA_HOSTS    comma-separated extra host suffixes for CVH (default: okcdn.ru, mycdn.me, vkuser.net, cdnvideohub.com)
 //
 // Secrets:  supabase secrets set PROXY_SECRET=$(openssl rand -hex 32)
 // Deploy:   supabase functions deploy stream-proxy   (supabase/config.toml already sets verify_jwt = false;
@@ -62,8 +68,14 @@ export function parseExtraHeaders(raw: string): Record<string, string> {
 }
 
 // Rewrites every URI in an HLS playlist (segments, sub-playlists, keys, init maps) to go through the proxy.
-export async function rewriteM3u8(text: string, baseUrl: string, wrap: (abs: string) => Promise<string>): Promise<string> {
-  const abs = (u: string) => new URL(u, baseUrl).toString();
+export async function rewriteM3u8(
+  text: string,
+  baseUrl: string,
+  wrap: (abs: string) => Promise<string | null>,
+): Promise<string> {
+  const abs = (u: string) => {
+    try { return new URL(u, baseUrl).toString(); } catch { return ""; }
+  };
   const out: string[] = [];
   for (const line of text.split(/\r?\n/)) {
     const t = line.trim();
@@ -71,14 +83,22 @@ export async function rewriteM3u8(text: string, baseUrl: string, wrap: (abs: str
     if (t.startsWith("#")) {
       const m = [...t.matchAll(/URI="([^"]+)"/g)];
       let res = line;
-      for (const x of m) res = res.replace(x[0], `URI="${await wrap(abs(x[1]))}"`);
+      for (const x of m) {
+        const u = abs(x[1]);
+        const wrapped = u ? await wrap(u) : null;
+        if (wrapped) res = res.replace(x[0], `URI="${wrapped}"`);
+      }
       out.push(res);
-    } else out.push(await wrap(abs(t)));
+    } else {
+      const u = abs(t);
+      const wrapped = u ? await wrap(u) : null;
+      if (wrapped) out.push(wrapped);
+    }
   }
   return out.join("\n");
 }
 
-// ---- DASH (v4.11) ----------------------------------------------------------------------------------
+// ---- DASH (v4.11+) ---------------------------------------------------------------------------------
 // A DASH client resolves relative segment URLs against the manifest URL. Through this proxy that
 // would point at /functions/v1/<segment> instead of the CDN, so every URI in the MPD is rewritten to
 // an absolute proxy URL. SegmentTemplate values keep their $…$ placeholders (the player fills them
@@ -175,6 +195,34 @@ export async function rewriteMpd(
   return res + out.slice(last);
 }
 
+// Explicit provider CDN allowlists (enforced on top of HMAC verification and SSRF checks).
+const AKSOR_BASE_HOSTS = ["tut-video.net", "aksor.tv", "yani.tv"];
+const CVH_BASE_HOSTS = ["okcdn.ru", "mycdn.me", "vkuser.net", "cdnvideohub.com"];
+function envHostList(name: string): string[] {
+  try {
+    return (Deno.env.get(name) ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+function hostMatches(host: string, allow: string[]): boolean {
+  const h = host.toLowerCase();
+  return allow.some((s) => h === s || h.endsWith("." + s));
+}
+export function isAllowedForReferer(target: string, ref: string): boolean {
+  if (!ref) return true;
+  let tu: URL, ru: URL;
+  try { tu = new URL(target); ru = new URL(ref); } catch { return false; }
+  const rHost = ru.hostname.toLowerCase();
+  if (rHost === "player.aksor.tv" || rHost.endsWith(".aksor.tv")) {
+    return tu.protocol === "https:" && hostMatches(tu.hostname, [...AKSOR_BASE_HOSTS, ...envHostList("AKSOR_MEDIA_HOSTS")]);
+  }
+  if (rHost === "ru.yummyani.me" || rHost === "animego.org" || rHost.endsWith(".cdnvideohub.com") || rHost === "cdnvideohub.com") {
+    return tu.protocol === "https:" && hostMatches(tu.hostname, [...CVH_BASE_HOSTS, ...envHostList("CVH_MEDIA_HOSTS")]);
+  }
+  return true;
+}
+
 // Basic SSRF guard: http(s) only, no loopback / private / link-local targets.
 export function isSafeTarget(raw: string): boolean {
   let u: URL;
@@ -190,7 +238,6 @@ export function isSafeTarget(raw: string): boolean {
   }
   return true;
 }
-
 
 const CORS = {
   "Access-Control-Allow-Origin": "*", // tighten to your site origin in production
@@ -218,14 +265,16 @@ Deno.serve(async (req) => {
       && isSafeTarget(baseParam) && isWithinBase(target, baseParam)) allowed = true;
   }
   if (!allowed) return new Response("Forbidden", { status: 403, headers: CORS });
-  if (!isSafeTarget(target)) return new Response("Blocked target", { status: 400, headers: CORS });
+  if (!isSafeTarget(target) || !isAllowedForReferer(target, ref)) {
+    return new Response("Blocked target", { status: 400, headers: CORS });
+  }
 
   const headers: Record<string, string> = { "User-Agent": UA, Accept: "*/*", ...parseExtraHeaders(extraRaw) };
   if (ref) { headers.Referer = ref; try { headers.Origin = new URL(ref).origin; } catch (_) { /* ignore */ } }
   const range = req.headers.get("range");
   if (range) headers.Range = range;
 
-  // follow up to 3 redirects manually so every hop is re-checked
+  // follow up to 3 redirects manually so every hop is re-checked against SSRF and host allowlists
   let url = target, up: Response | null = null;
   for (let i = 0; i < 4; i++) {
     try { up = await fetch(url, { headers, redirect: "manual" }); }
@@ -233,7 +282,9 @@ Deno.serve(async (req) => {
     const loc = up.headers.get("location");
     if (up.status >= 300 && up.status < 400 && loc) {
       url = new URL(loc, url).toString();
-      if (!isSafeTarget(url)) return new Response("Blocked target", { status: 400, headers: CORS });
+      if (!isSafeTarget(url) || !isAllowedForReferer(url, ref)) {
+        return new Response("Blocked target", { status: 400, headers: CORS });
+      }
       continue;
     }
     break;
@@ -253,7 +304,7 @@ Deno.serve(async (req) => {
     }
     const sigCache = new Map<string, string>();
     const wrap = async (abs: string): Promise<string | null> => {
-      if (!isSafeTarget(abs)) return null;
+      if (!isSafeTarget(abs) || !isAllowedForReferer(abs, ref)) return null;
       const dir = dashDir(abs);
       // Never sign a whole origin as a base directory; Aksor keeps each episode in its own folder.
       if (!dir || new URL(dir).pathname === "/") return null;
@@ -283,7 +334,10 @@ Deno.serve(async (req) => {
         headers: { ...CORS, "sb-proxy-reason": "non-hls-manifest" },
       });
     }
-    const body = await rewriteM3u8(text, url, (abs) => proxyUrl(self, secret, abs, ref, extraRaw));
+    const body = await rewriteM3u8(text, url, async (abs) => {
+      if (!isSafeTarget(abs) || !isAllowedForReferer(abs, ref)) return null;
+      return proxyUrl(self, secret, abs, ref, extraRaw);
+    });
     return new Response(body, { status: 200, headers: { ...CORS, "Content-Type": "application/vnd.apple.mpegurl", "Cache-Control": "no-store" } });
   }
 

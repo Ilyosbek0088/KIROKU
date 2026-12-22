@@ -1210,15 +1210,20 @@ html[data-theme="light"] .n-ink{filter:invert(1)}
 .wv-stepbar .btn{flex:none;min-width:48px;padding:0 14px}
 .wv-now{flex:1;min-width:0;text-align:center;font:var(--type-title-s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wv-now small{color:var(--md-on-surface-variant);font:var(--type-body-s)}
-.wv-ctrl{display:grid;gap:4px;margin-top:14px}
+.wv-ctrl{display:grid;gap:6px;margin-top:14px}
+.wv-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:4px}
+.wv-select-field{display:grid;gap:6px;min-width:0}
+.wv-select-field>span{color:var(--md-on-surface-variant);font:var(--type-label-m);letter-spacing:.04em;text-transform:uppercase;padding-left:2px}
+.wv-select-field .select{min-height:46px;padding:10px 40px 10px 14px;border-radius:var(--shape-m);font:var(--type-label-l);background-color:var(--md-surface-container-high)}
+@media(max-width:480px){.wv-select-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 .wp-tabs{margin-bottom:12px}
-/* v4.11: three language tabs (RU/EN/AK). Let the labels wrap to two lines on narrow phones
-   instead of overflowing the segmented control; desktop keeps the same look as before. */
 .wp-tabs.three .seg-btn{white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.15;padding:8px 6px;min-width:0}
 @media(max-width:600px){.wp-tabs.three .seg-btn{font-size:12px;padding:8px 3px;gap:4px}}
 .wp-audio{margin:6px 0 0;max-width:240px}
-#wpProvWrap{margin-top:8px}
-.wp-eps-label{margin:14px 0 8px;color:var(--md-on-surface-variant);font:var(--type-label-m);letter-spacing:.04em;text-transform:uppercase}
+#wpStudioWrap{margin-top:6px}
+.wp-ep-cnt{opacity:.65;font-size:11px;font-weight:600;margin-left:4px}
+.wp-ep.is-unavail{opacity:.5;border-style:dashed}
+.wp-eps-label{margin:12px 0 8px;color:var(--md-on-surface-variant);font:var(--type-label-m);letter-spacing:.04em;text-transform:uppercase}
 .wp-eps{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
 .wp-ep{position:relative;flex:none;min-width:48px;min-height:40px;padding:0 14px;border:1px solid var(--md-outline-variant);border-radius:var(--shape-m);background:transparent;color:var(--md-on-surface);font:var(--type-label-l);font-variant-numeric:tabular-nums;transition:background-color var(--dur-standard) var(--ease-standard),color var(--dur-standard) var(--ease-standard),border-color var(--dur-standard) var(--ease-standard),transform var(--dur-fast) var(--ease-standard)}
 .wp-ep:active{transform:scale(.95)}
@@ -2146,16 +2151,26 @@ html[data-lite="1"] body.app-ready main{animation-duration:300ms;animation-delay
     <span class="wp-jump-pill-r" id="wpJumpPillTime">0:00</span>
    </button>
    <div class="wv-ctrl">
-    <div class="seg wp-tabs three" role="tablist" aria-label="Language">
-     <button class="seg-btn" type="button" role="tab" data-wp-tab="ru" aria-pressed="false" aria-disabled="true">RUS</button>
-     <button class="seg-btn" type="button" role="tab" data-wp-tab="en" aria-pressed="false" aria-disabled="true">ENG</button>
-     <button class="seg-btn" type="button" role="tab" data-wp-tab="ak" aria-pressed="false" aria-disabled="true">ALT</button>
+    <div class="wv-select-grid">
+     <label class="wv-select-field">
+      <span>Language</span>
+      <select class="field select" id="wpLangSel" aria-label="Language">
+       <option value="en">English</option>
+       <option value="ru">Русский</option>
+      </select>
+     </label>
+     <label class="wv-select-field">
+      <span>Provider</span>
+      <select class="field select" id="wpProvSel" aria-label="Provider" disabled>
+       <option value="">Loading…</option>
+      </select>
+     </label>
     </div>
-    <div id="wpProvWrap" hidden><div class="wp-eps-label" id="wpProvLabel">Server</div><div class="wp-eps-label" id="wpVoiceLabel" hidden>Voice</div><div class="wp-eps" id="wpProviders" role="group" aria-label="Server"></div></div>
     <div id="wpAudioWrap" hidden><div class="seg wp-audio" id="wpAudio" role="tablist" aria-label="Audio">
      <button class="seg-btn" type="button" role="tab" data-wp-audio="sub" aria-pressed="false">SUB</button>
      <button class="seg-btn" type="button" role="tab" data-wp-audio="dub" aria-pressed="false">DUB</button>
     </div></div>
+    <div id="wpStudioWrap" hidden><div class="wp-eps-label" id="wpStudioLabel">Dubbing studio</div><div class="wp-eps" id="wpStudios" role="group" aria-label="Dubbing studio"></div></div>
     <div id="wpQualWrap" hidden><div class="wp-eps-label">Quality</div><div class="wp-eps" id="wpQuality" role="group" aria-label="Quality"></div></div>
    </div>
    <p class="wp-note" id="wpStatus" aria-live="polite"></p>
@@ -2416,7 +2431,14 @@ ENTRIES=ENTRIES.concat([
  ["No pages available for this chapter.","Страницы для этой главы недоступны.","Bu bob uchun sahifalar mavjud emas."],
  ["Looking for chapters…","Поиск глав…","Boblar qidirilmoqda…"],
  ["Loading pages…","Загрузка страниц…","Sahifalar yuklanmoqda…"],
- ["KIROKU Reader","Читалка KIROKU","KIROKU oʻquvchi"]
+ ["KIROKU Reader","Читалка KIROKU","KIROKU oʻquvchi"],
+ ["Language","Язык","Til"],
+ ["Provider","Источник","Manba"],
+ ["Dubbing studio","Озвучка / студия","Ovoz berish studiyasi"],
+ ["No providers available","Нет доступных источников","Mavjud manbalar yoʻq"],
+ ["Loading…","Загрузка…","Yuklanmoqda…"],
+ ["No English streams found for this title.","Английские потоки для этого тайтла не найдены.","Bu nom uchun inglizcha oqimlar topilmadi."],
+ ["No Russian streams found for this title.","Русские потоки для этого тайтла не найдены.","Bu nom uchun ruscha oqimlar topilmadi."]
 ]);
 var EX={ru:new Map(),uz:new Map()};
 EX.ru.set("Resumed","Продолжено");EX.uz.set("Resumed","Davom ettirildi");
@@ -5161,29 +5183,37 @@ const EX_RAILS={
 };
 const EX_DETAIL_Q="query($id:Int){Media(id:$id){idMal description(asHtml:false) episodes chapters status averageScore genres studios(isMain:true){nodes{name}}}}";
 const EX_CHAR_Q="query($id:Int){Character(id:$id){description(asHtml:false) favourites}}";
-const exStore=new Map(), exCache=new Map();
+const exStore=new Map(), exCache=new Map(), exInflight=new Map();
 const exS={dir:"",prefixP:null,type:"ANIME",q:"",sort:"SEARCH_MATCH",genre:"",page:0,hasNext:false,token:0,ctl:null,started:false,warmed:false,busy:false};
 let exCur=null, exDetailToken=0, exTimer=0;
 
-/* ---------- AniList transport ---------- */
+/* ---------- AniList transport (TTL cache + in-flight dedup) ---------- */
 async function exGql(query,variables,signal){
  const key=query+JSON.stringify(variables||{});
  if(exCache.has(key))return exCache.get(key);
- for(let attempt=0;attempt<2;attempt++){
-  let r;
-  try{r=await fetch(EX_API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query,variables}),signal});}
-  catch(e){if(e&&e.name==="AbortError")throw e;throw new Error("network");}
-  if(r.status===429){
-   if(attempt===0){const wait=Math.min(5,Number(r.headers.get("Retry-After"))||2);await new Promise(ok=>setTimeout(ok,wait*1000));continue;}
-   throw new Error("busy");
+ if(!signal&&exInflight.has(key))return exInflight.get(key);
+ const run=(async()=>{
+  for(let attempt=0;attempt<2;attempt++){
+   let r;
+   try{r=await fetch(EX_API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query,variables}),signal});}
+   catch(e){if(e&&e.name==="AbortError")throw e;throw new Error("network");}
+   if(r.status===429){
+    if(attempt===0){const wait=Math.min(5,Number(r.headers.get("Retry-After"))||2);await new Promise(ok=>setTimeout(ok,wait*1000));continue;}
+    throw new Error("busy");
+   }
+   let j=null;try{j=await r.json();}catch(e){}
+   if(!r.ok||!j||!j.data)throw new Error(r.status>=500?"network":"bad");
+   if(exCache.size>120)exCache.delete(exCache.keys().next().value);
+   exCache.set(key,j.data);
+   return j.data;
   }
-  let j=null;try{j=await r.json();}catch(e){}
-  if(!r.ok||!j||!j.data)throw new Error(r.status>=500?"network":"bad");
-  if(exCache.size>80)exCache.delete(exCache.keys().next().value);
-  exCache.set(key,j.data);
-  return j.data;
+  throw new Error("busy");
+ })();
+ if(!signal){
+  exInflight.set(key,run);
+  run.finally(()=>exInflight.delete(key));
  }
- throw new Error("busy");
+ return run;
 }
 
 /* ---------- text helpers ---------- */
@@ -5743,11 +5773,56 @@ function exInit(){
  exSyncControls();
 }
 
-/* ---------------- Watch Player (RUS · ENG · ALT) ---------------- */
+/* ---------------- Watch Player (Unified Multi-Provider Adapter · English & Русский) ---------------- */
 const KA={tok:0,id:0,type:"ANIME",vaLang:"JP",media:null};
 const KC={tok:0,id:0,c:null,spoilersOpen:false};
-const WP={tok:0,pk:0,hls:null,hlsP:null,shaka:null,shakaP:null,id:0,malId:0,want:0,providers:null,provider:"",audio:"sub",eps:null,ep:-1,embed:"",qPick:null,qPref:0,lang:"",avail:{en:null,ru:null,ak:null},ru:null,ak:null,voice:"",err:false,skips:null,skipDismissedEpKey:"",overridePosMs:null,wakeLock:null,resumeHideTimer:0,lastPosSave:0,curSkipKind:"",jumpDur:1440};
+const WP={
+ tok:0,pk:0,hls:null,hlsP:null,shaka:null,shakaP:null,
+ id:0,malId:0,want:0,
+ lang:"",audio:"sub",
+ providerId:"",studioId:"",studioName:"",
+ catalog:{en:[],ru:[]},
+ loaded:{en:false,ru:false,enFast:false,enSlow:false,ruAni:false,ruYani:false},
+ langErr:{en:false,ru:false},
+ eps:null,ep:-1,embed:"",isEmbed:false,qPick:null,qPref:0,err:false,
+ skips:null,skipDismissedEpKey:"",overridePosMs:null,resumeHandler:null,
+ wakeLock:null,resumeHideTimer:0,lastPosSave:0,curSkipKind:"",jumpDur:1440
+};
 const WP_SKIP_CACHE=new Map();
+const WP_CAT_CACHE=new Map();
+const WP_CAT_TTL=10*60*1000, WP_CAT_NEG_TTL=2*60*1000;
+function wpNormKey(s){return String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+function wpCatGet(key){
+ const mem=WP_CAT_CACHE.get(key);
+ if(mem&&Date.now()-mem.t<mem.ttl)return mem.data;
+ try{
+  const raw=sessionStorage.getItem("kiroku_wpcat_"+key);
+  if(raw){
+   const p=JSON.parse(raw);
+   if(p&&Date.now()-p.t<p.ttl){WP_CAT_CACHE.set(key,p);return p.data;}
+  }
+ }catch(_){}
+ return null;
+}
+function wpCatSet(key,data,neg){
+ const ttl=neg?WP_CAT_NEG_TTL:WP_CAT_TTL;
+ const entry={t:Date.now(),ttl,data};
+ if(WP_CAT_CACHE.size>60)WP_CAT_CACHE.delete(WP_CAT_CACHE.keys().next().value);
+ WP_CAT_CACHE.set(key,entry);
+ try{sessionStorage.setItem("kiroku_wpcat_"+key,JSON.stringify(entry));}catch(_){}
+}
+function wpCatClearFor(id){
+ const prefix=id+":";
+ for(const k of [...WP_CAT_CACHE.keys()])if(k.startsWith(prefix))WP_CAT_CACHE.delete(k);
+ try{
+  const rm=[];
+  for(let i=0;i<sessionStorage.length;i++){
+   const k=sessionStorage.key(i);
+   if(k&&k.startsWith("kiroku_wpcat_"+prefix))rm.push(k);
+  }
+  rm.forEach(k=>sessionStorage.removeItem(k));
+ }catch(_){}
+}
 function wpWake(on){
  try{
   if(on){
@@ -5808,9 +5883,10 @@ function wpRefreshEpTile(idx,posMs,durMs){
  btn.innerHTML=`<span class="wp-ep-num">${num}</span>${has?`<span class="wp-ep-time">${esc(kxFmtTime(posMs))}</span>`:""}${pct?`<span class="wp-ep-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:""}`;
 }
 function wpUpdateJumpPill(curSec){
- const pill=$("wpJumpPill"),tEl=$("wpJumpPillTime"),sEl=$("wpJumpPillSub");
+ const pill=$("wpJumpPill"),tEl=$("wpJumpPillTime"),sEl=$("wpJumpPillSub"),btn=$("wpJumpBtn");
+ if(btn)btn.hidden=!!WP.isEmbed;
  if(!pill)return;
- if(!WP.eps||!WP.eps.length||WP.ep<0){pill.hidden=true;return;}
+ if(WP.isEmbed||!WP.eps||!WP.eps.length||WP.ep<0){pill.hidden=true;return;}
  pill.hidden=false;
  const e=WP.eps[WP.ep],n=Number(e&&e.number)||WP.ep+1;
  if(tEl)tEl.textContent=kxFmtTime(Math.max(0,Math.round((Number(curSec)||0)*1000)));
@@ -5852,32 +5928,41 @@ function wpLoadShaka(){
 }
 function wpClearStage(){
  wpWake(false);
- clearTimeout(WP.resumeHideTimer);WP.resumeHideTimer=0;WP.curSkipKind="";
+ clearTimeout(WP.resumeHideTimer);WP.resumeHideTimer=0;WP.curSkipKind="";WP.isEmbed=false;
  if(WP.hls){try{WP.hls.destroy();}catch(e){}WP.hls=null;}
  if(WP.shaka){try{WP.shaka.destroy();}catch(e){}WP.shaka=null;}
  const st=$("wpStage");
  if(st){
-  st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}v.removeAttribute("src");try{v.load();}catch(e){}});
+  st.querySelectorAll("video").forEach(v=>{
+   if(WP.resumeHandler){try{v.removeEventListener("loadedmetadata",WP.resumeHandler);}catch(e){}}
+   try{v.pause();}catch(e){}v.removeAttribute("src");try{v.load();}catch(e){}
+  });
   st.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.removeAttribute("src");});
   st.innerHTML="";
  }
+ WP.resumeHandler=null;
+ const btn=$("wpJumpBtn");if(btn)btn.hidden=false;
 }
 function wpTeardown(){
  wpFlushPos();
  WP.tok++;
  wpClearStage();
  const eps=$("wpEps");if(eps)eps.innerHTML="";
- const provs=$("wpProviders");if(provs)provs.innerHTML="";
+ const studios=$("wpStudios");if(studios)studios.innerHTML="";
  const s=$("wpStatus");if(s)s.textContent="";
  const info=$("wvInfo");if(info){info.innerHTML="";info.hidden=true;}
  const t=$("wpTitle");if(t)t.textContent="";
  const sb=$("wpStepbar");if(sb)sb.hidden=true;
  const jp=$("wpJumpPill");if(jp)jp.hidden=true;
  wpQualHide();
- $("wpEpsWrap").hidden=true;$("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
- WP.providers=null;WP.provider="";WP.audio="sub";WP.eps=null;WP.ep=-1;WP.embed="";
- WP.lang="";WP.avail={en:null,ru:null,ak:null};WP.ru=null;WP.ak=null;WP.voice="";WP.err=false;
- WP.malId=0;WP.skips=null;WP.skipDismissedEpKey="";WP.overridePosMs=null;WP.lastPosSave=0;WP.curSkipKind="";
+ $("wpEpsWrap").hidden=true;$("wpStudioWrap").hidden=true;$("wpAudioWrap").hidden=true;
+ const ps=$("wpProvSel");if(ps){ps.innerHTML=`<option value="">${esc(tx("Loading…"))}</option>`;ps.disabled=true;}
+ WP.catalog={en:[],ru:[]};
+ WP.loaded={en:false,ru:false,enFast:false,enSlow:false,ruAni:false,ruYani:false};
+ WP.langErr={en:false,ru:false};
+ WP.providerId="";WP.studioId="";WP.studioName="";WP.audio="sub";
+ WP.eps=null;WP.ep=-1;WP.embed="";WP.isEmbed=false;WP.lang="";WP.err=false;
+ WP.malId=0;WP.skips=null;WP.skipDismissedEpKey="";WP.overridePosMs=null;WP.resumeHandler=null;WP.lastPosSave=0;WP.curSkipKind="";
 }
 function wpQualHide(){
  WP.qPick=null;
@@ -5926,65 +6011,208 @@ function wpMsg(html){const st=$("wpStage");if(st){wpClearStage();wpQualHide();st
 function wpLoading(text){wpMsg(`<div class="wp-spin"></div><span>${esc(tx(text))}</span>`);}
 function wpFail(text,retry,attr){wpMsg(`<span>${esc(tx(text))}</span>${retry?`<button class="btn small" type="button" ${attr||"data-wp-retry"}>${tx("Retry")}</button>`:""}`);}
 function wpFailEp(text){const st=$("wpStatus");if(st)st.textContent="";wpFail(text,true,"data-wp-retry-ep");}
-function wpTabs(){
- document.querySelectorAll("#view-watch [data-wp-tab]").forEach(b=>{
-  const l=b.dataset.wpTab,ok=WP.avail[l]===true;
-  b.setAttribute("aria-pressed",String(ok&&WP.lang===l));
-  b.setAttribute("aria-disabled",String(!ok));
-  b.setAttribute("aria-busy",String(WP.avail[l]===null));
+const WP_DEAD_SLUGS=["pahenime","aniwaves","reanime"];
+const WP_PROV_ORDER={
+ en:["anivexa","animeembed"],
+ ru:["aniliberty","cvh","aksor","alloha"]
+};
+function wpAvailProviders(lang){
+ return (WP.catalog[lang]||[]).filter(p=>p&&p.configured!==false&&p.available&&Array.isArray(p.studios)&&p.studios.length>0)
+  .slice().sort((a,b)=>{
+   const ord=WP_PROV_ORDER[lang]||[];
+   const ai=ord.indexOf(a.id),bi=ord.indexOf(b.id);
+   return (ai<0?99:ai)-(bi<0?99:bi);
+  });
+}
+function wpCurProv(){
+ const list=wpAvailProviders(WP.lang);
+ return list.find(p=>p.id===WP.providerId)||list[0]||null;
+}
+function wpCurStudio(prov){
+ const p=prov||wpCurProv();
+ if(!p||!Array.isArray(p.studios)||!p.studios.length)return null;
+ return p.studios.find(s=>s.id===WP.studioId)||p.studios[0]||null;
+}
+function wpStudioEps(studio,audio){
+ if(!studio)return [];
+ const hasSub=Array.isArray(studio.sub)&&studio.sub.length>0;
+ const hasDub=Array.isArray(studio.dub)&&studio.dub.length>0;
+ if(hasSub||hasDub){
+  if(audio==="dub"&&hasDub)return studio.dub;
+  if(audio==="sub"&&hasSub)return studio.sub;
+  return hasSub?studio.sub:studio.dub;
+ }
+ return Array.isArray(studio.episodes)?studio.episodes:[];
+}
+function wpStudioHasEp(studio,epNum){
+ if(!(epNum>0)||!studio)return true;
+ const list=wpStudioEps(studio,WP.audio);
+ return list.some(e=>Number(e.number)===epNum)||((Array.isArray(studio.sub)&&studio.sub.some(e=>Number(e.number)===epNum))||(Array.isArray(studio.dub)&&studio.dub.some(e=>Number(e.number)===epNum)));
+}
+function wpProvHasEp(prov,epNum){
+ if(!(epNum>0)||!prov||!Array.isArray(prov.studios))return true;
+ return prov.studios.some(s=>wpStudioHasEp(s,epNum));
+}
+function wpPickStudioFor(prov,wantEp,preferName){
+ const studios=(prov&&Array.isArray(prov.studios))?prov.studios:[];
+ if(!studios.length)return null;
+ const normPref=wpNormKey(preferName||WP.studioName||wpSS.get("kiroku_wp_studio_name")||"");
+ if(normPref){
+  const exact=studios.find(s=>wpNormKey(s.name)===normPref&&(!wantEp||wpStudioHasEp(s,wantEp)));
+  if(exact)return exact;
+  const fuzzy=studios.find(s=>wpNormKey(s.name)===normPref);
+  if(fuzzy)return fuzzy;
+ }
+ const savedId=wpSS.get("kiroku_wp_studio_"+(prov&&prov.id||""));
+ if(savedId){
+  const byId=studios.find(s=>s.id===savedId&&(!wantEp||wpStudioHasEp(s,wantEp)));
+  if(byId)return byId;
+ }
+ if(wantEp){
+  const withEp=studios.find(s=>wpStudioHasEp(s,wantEp));
+  if(withEp)return withEp;
+ }
+ return studios[0];
+}
+function wpMergeProviders(lang,incoming){
+ if(!Array.isArray(incoming)||!incoming.length)return;
+ const map=new Map((WP.catalog[lang]||[]).map(p=>[p.id,p]));
+ incoming.forEach(p=>{
+  if(!p||!p.id)return;
+  const prev=map.get(p.id);
+  if(prev&&p.id==="anivexa"&&Array.isArray(p.studios)&&p.studios.length){
+   const sMap=new Map((prev.studios||[]).map(s=>[s.id,s]));
+   p.studios.forEach(s=>{if(s&&s.id&&!WP_DEAD_SLUGS.includes(String(s.id).toLowerCase()))sMap.set(s.id,s);});
+   const mergedStudios=[...sMap.values()];
+   map.set(p.id,Object.assign({},prev,p,{available:mergedStudios.length>0,studios:mergedStudios}));
+  }else{
+   const cleanStudios=Array.isArray(p.studios)?p.studios.filter(s=>s&&s.id&&!WP_DEAD_SLUGS.includes(String(s.id).toLowerCase())&&wpStudioEps(s,"sub").length+wpStudioEps(s,"dub").length>0):[];
+   if(prev&&prev.available&&!cleanStudios.length)return;
+   map.set(p.id,Object.assign({},p,{available:cleanStudios.length>0,studios:cleanStudios}));
+  }
  });
+ WP.catalog[lang]=[...map.values()];
 }
-function wpCurProvider(){return WP.providers&&WP.providers.find(p=>p.slug===WP.provider);}
-function wpRenderProviders(){
- const wrap=$("wpProvWrap"),bar=$("wpProviders");
- const pl=$("wpProvLabel"),vl=$("wpVoiceLabel");
- if(pl)pl.hidden=false;if(vl)vl.hidden=true;
- if(!WP.providers||WP.providers.length<2){wrap.hidden=true;return;}
+function wpLegacyToEnCatalog(raw){
+ const list=Array.isArray(raw)?raw.filter(p=>p&&typeof p.slug==="string"&&!WP_DEAD_SLUGS.includes(p.slug.toLowerCase())&&((p.sub&&p.sub.length)||(p.dub&&p.dub.length))):[];
+ if(!list.length)return [];
+ return [{
+  id:"anivexa",name:"Anivexa",lang:"en",configured:true,available:true,playback:"mixed",
+  studios:list.map(p=>({
+   id:p.slug,name:p.name||p.slug,
+   audio:(p.sub?.length&&p.dub?.length)?"both":(p.sub?.length?"sub":"dub"),
+   episodes:(p.sub&&p.sub.length)?p.sub:(p.dub||[]),
+   sub:Array.isArray(p.sub)?p.sub:[],
+   dub:Array.isArray(p.dub)?p.dub:[]
+  }))
+ }];
+}
+function wpLegacyToRuCatalog(ru,ak){
+ const out=[];
+ if(ru&&Array.isArray(ru.episodes)&&ru.episodes.length){
+  out.push({id:"aniliberty",name:"AniLiberty",lang:"ru",configured:true,available:true,playback:"native",studios:[{id:"anilibria",name:"AniLibria",audio:"dub",voiceType:"Озвучка",episodes:ru.episodes}]});
+ }
+ if(ak&&Array.isArray(ak.voices)&&ak.voices.length){
+  const st=ak.voices.filter(v=>v&&Array.isArray(v.episodes)&&v.episodes.length).map(v=>({id:v.id,name:v.name||"Aksor",audio:"dub",episodes:v.episodes}));
+  if(st.length)out.push({id:"aksor",name:"Aksor",lang:"ru",configured:true,available:true,playback:"mixed",studios:st});
+ }
+ return out;
+}
+function wpCapturePlayback(){
+ const v=$("wpVideo");
+ const curEp=(WP.eps&&WP.ep>=0&&WP.eps[WP.ep])?WP.eps[WP.ep]:null;
+ const epNum=curEp?(Number(curEp.number)||WP.ep+1):(WP.want||0);
+ const posMs=(v&&isFinite(v.currentTime)&&v.currentTime>=5)?Math.round(v.currentTime*1000):null;
+ return {epNum,posMs};
+}
+function wpSyncSelects(activeEpNum){
+ const ls=$("wpLangSel"),ps=$("wpProvSel");
+ if(ls)ls.value=(WP.lang==="ru"||WP.lang==="en")?WP.lang:(wpSS.get("kiroku_wp_lang")==="ru"?"ru":"en");
+ if(!ps)return;
+ const lang=WP.lang||((ls&&ls.value)||"en");
+ const all=wpAvailProviders(lang);
+ const epNum=Number(activeEpNum)||((WP.eps&&WP.ep>=0&&WP.eps[WP.ep])?Number(WP.eps[WP.ep].number):WP.want)||0;
+ const matched=epNum>0?all.filter(p=>wpProvHasEp(p,epNum)):all;
+ const list=matched.length?matched:all;
+ const isDone=lang==="ru"?(WP.loaded.ruAni&&WP.loaded.ruYani):(WP.loaded.enFast&&WP.loaded.enSlow);
+ if(!list.length){
+  ps.innerHTML=`<option value="">${esc(tx(isDone?"No providers available":"Loading…"))}</option>`;
+  ps.disabled=true;
+  return;
+ }
+ ps.disabled=false;
+ ps.innerHTML=list.map(p=>`<option value="${esc(p.id)}"${p.id===WP.providerId?" selected":""}>${esc(p.name)}</option>`).join("");
+ if(list.some(p=>p.id===WP.providerId))ps.value=WP.providerId;
+}
+function wpRenderStudios(activeEpNum){
+ const wrap=$("wpStudioWrap"),bar=$("wpStudios"),lbl=$("wpStudioLabel");
+ if(!wrap||!bar)return;
+ const prov=wpCurProv();
+ const studios=(prov&&Array.isArray(prov.studios))?prov.studios:[];
+ if(studios.length<1){wrap.hidden=true;bar.innerHTML="";return;}
+ if(studios.length===1&&wpNormKey(studios[0].name)===wpNormKey(prov.name)){wrap.hidden=true;bar.innerHTML="";return;}
  wrap.hidden=false;
- bar.innerHTML=WP.providers.map((p,idx)=>`<button class="wp-ep" type="button" data-wp-provider="${esc(p.slug)}" aria-pressed="${p.slug===WP.provider}">${esc(tx("Server "+(idx+1)))}</button>`).join("");
+ if(lbl)lbl.textContent=tx("Dubbing studio");
+ bar.innerHTML=studios.map(s=>{
+  const eps=wpStudioEps(s,WP.audio);
+  const avail=!activeEpNum||wpStudioHasEp(s,activeEpNum);
+  return `<button class="wp-ep${avail?"":" is-unavail"}" type="button" data-wp-studio="${esc(s.id)}" aria-pressed="${String(s.id===WP.studioId)}" title="${esc(s.name)}${s.voiceType?" · "+esc(s.voiceType):""}"><span>${esc(s.name)}</span><span class="wp-ep-cnt">${eps.length}</span></button>`;
+ }).join("");
 }
-function wpRenderAudio(){
- const p=wpCurProvider(),wrap=$("wpAudioWrap");
- if(!p){wrap.hidden=true;return;}
- const has={sub:!!p.sub.length,dub:!!p.dub.length};
+function wpRenderAudio(studio){
+ const wrap=$("wpAudioWrap");if(!wrap)return;
+ const hasSub=!!(studio&&Array.isArray(studio.sub)&&studio.sub.length);
+ const hasDub=!!(studio&&Array.isArray(studio.dub)&&studio.dub.length);
+ if(!(hasSub&&hasDub)){wrap.hidden=true;return;}
  wrap.hidden=false;
  document.querySelectorAll("#wpAudio [data-wp-audio]").forEach(b=>{
-  const a=b.dataset.wpAudio;
+  const a=b.dataset.wpAudio,ok=a==="sub"?hasSub:hasDub;
   b.setAttribute("aria-pressed",String(a===WP.audio));
-  b.setAttribute("aria-disabled",String(!has[a]));
+  b.setAttribute("aria-disabled",String(!ok));
  });
 }
-function wpRenderEpisodes(){
- const p=wpCurProvider();
- WP.eps=(p&&p[WP.audio]&&p[WP.audio].length)?p[WP.audio]:(p?(p.sub.length?(WP.audio="sub",p.sub):(WP.audio="dub",p.dub)):[]);
- wpRenderAudio();
- wpRenderEpList("No English streams found for this title.");
-}
-function wpRenderRu(){
- WP.eps=(WP.ru&&Array.isArray(WP.ru.episodes))?WP.ru.episodes:[];
- $("wpProvWrap").hidden=true;$("wpAudioWrap").hidden=true;
- wpRenderEpList("No Russian streams found for this title.");
-}
-function wpRenderAk(){
- const ak=WP.ak,wrap=$("wpProvWrap"),bar=$("wpProviders");
- const pl=$("wpProvLabel"),vl=$("wpVoiceLabel");
- if(!ak||!Array.isArray(ak.voices)||!ak.voices.length){
-  WP.eps=[];wrap.hidden=true;$("wpAudioWrap").hidden=true;
-  wpRenderEpList("No alternative streams found for this title.");return;
+function wpActivateCurrent(preserve){
+ const prov=wpCurProv();
+ const wantEp=(preserve&&preserve.epNum)||WP.want||0;
+ wpSyncSelects(wantEp);
+ if(!prov){
+  WP.eps=[];WP.ep=-1;
+  $("wpStudioWrap").hidden=true;$("wpAudioWrap").hidden=true;
+  $("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;
+  const jp=$("wpJumpPill");if(jp)jp.hidden=true;
+  return false;
  }
- const voices=ak.voices;
- const saved=wpSS.get("kiroku_wp_voice");
- if(!WP.voice||!voices.some(v=>v.id===WP.voice))WP.voice=(voices.find(v=>v.id===saved)||voices[0]).id;
- if(pl)pl.hidden=true;if(vl)vl.hidden=voices.length<2;
- if(voices.length<2){wrap.hidden=true;}
- else{
-  wrap.hidden=false;
-  bar.innerHTML=voices.map((v,idx)=>`<button class="wp-ep" type="button" data-wp-provider="${esc(v.id)}" aria-pressed="${v.id===WP.voice}">${esc(tx("Voice")+" "+(idx+1))}</button>`).join("");
+ WP.providerId=prov.id;
+ wpSS.set("kiroku_wp_prov_"+WP.lang,prov.id);
+ const st=wpPickStudioFor(prov,wantEp,WP.studioName);
+ if(!st)return false;
+ WP.studioId=st.id;
+ WP.studioName=st.name;
+ wpSS.set("kiroku_wp_studio_"+prov.id,st.id);
+ wpSS.set("kiroku_wp_studio_name",st.name);
+ const hasSub=Array.isArray(st.sub)&&st.sub.length>0;
+ const hasDub=Array.isArray(st.dub)&&st.dub.length>0;
+ if(hasSub||hasDub){
+  const savedA=wpSS.get("kiroku_wp_audio");
+  const subHas=hasSub&&(!wantEp||st.sub.some(e=>Number(e.number)===Number(wantEp)));
+  const dubHas=hasDub&&(!wantEp||st.dub.some(e=>Number(e.number)===Number(wantEp)));
+  if(savedA==="sub"&&subHas)WP.audio="sub";
+  else if(savedA==="dub"&&dubHas)WP.audio="dub";
+  else if(WP.audio==="dub"&&!dubHas&&subHas)WP.audio="sub";
+  else if(WP.audio==="sub"&&!subHas&&dubHas)WP.audio="dub";
+  else if(savedA==="sub"&&hasSub)WP.audio="sub";
+  else if(savedA==="dub"&&hasDub)WP.audio="dub";
+  else if(WP.audio==="dub"&&!hasDub)WP.audio="sub";
+  else if(WP.audio==="sub"&&!hasSub)WP.audio="dub";
  }
- $("wpAudioWrap").hidden=true;
- const cur=voices.find(v=>v.id===WP.voice);
- WP.eps=(cur&&Array.isArray(cur.episodes))?cur.episodes:[];
- wpRenderEpList("No alternative streams found for this title.");
+ wpRenderAudio(st);
+ WP.eps=wpStudioEps(st,WP.audio);
+ const hasWantEp=wantEp>0&&WP.eps.some(e=>Number(e.number)===Number(wantEp));
+ WP.overridePosMs=(preserve&&preserve.posMs!=null&&hasWantEp)?preserve.posMs:null;
+ WP.want=hasWantEp?wantEp:0;
+ wpRenderStudios(WP.want);
+ wpRenderEpList(WP.lang==="ru"?"No Russian streams found for this title.":"No English streams found for this title.");
+ return true;
 }
 function wpRenderEpList(emptyMsg){
  const bar=$("wpEps");
@@ -5998,7 +6226,7 @@ function wpRenderEpList(emptyMsg){
   return `<button class="wp-ep" type="button" data-wp-ep="${i}" aria-pressed="false" aria-label="${esc(tx("Episode "+num))}"${e.title?` title="${esc(e.title)}"`:""}><span class="wp-ep-num">${num}</span>${has?`<span class="wp-ep-time">${esc(kxFmtTime(sv.posMs))}</span>`:""}${pct?`<span class="wp-ep-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:""}</button>`;
  }).join("");
  let i=0;
- if(WP.want){const j=WP.eps.findIndex(e=>Number(e.number)===WP.want);if(j>=0)i=j;}
+ if(WP.want){const j=WP.eps.findIndex(e=>Number(e.number)===Number(WP.want));if(j>=0)i=j;}
  wpPick(i);
 }
 const WV_Q="query($id:Int){Media(id:$id,type:ANIME){id idMal title{romaji english native} coverImage{large} format status episodes seasonYear startDate{year} averageScore genres}}";
@@ -6019,126 +6247,186 @@ async function wvMeta(id,tok){
   if(typeof wlSyncButtons==="function")wlSyncButtons();
  }catch(e){}
 }
-async function wpFetchEn(tok,id){
+const WP_CAT_INFLIGHT=new Map();
+async function wpFetchSubset(tok,id,lang,subset){
+ const cached=exStore.get("ANIME:"+id);
+ const malId=WP.malId||(cached&&cached.malId)||0;
+ const title=(cached&&cached.title)||"";
+ const ck=`${id}:${lang}:${subset}`;
+ const hit=wpCatGet(ck);
+ if(hit){
+  if(tok!==WP.tok)return hit;
+  wpMergeProviders(lang,hit);
+  return hit;
+ }
+ let p=WP_CAT_INFLIGHT.get(ck);
+ if(!p){
+  p=(async()=>{
+   const {data,error}=await db.functions.invoke("get-players",{body:{action:"catalog",anilistId:id,lang,subset,title,malId}});
+   if(error||!data)throw error||new Error("empty");
+   let list=[];
+   if(Array.isArray(data.providers)){
+    list=data.providers;
+   }else if(lang==="en"&&Array.isArray(data.anivexa)){
+    list=wpLegacyToEnCatalog(data.anivexa);
+   }else if(lang==="ru"){
+    list=wpLegacyToRuCatalog(data.ru,data.ak);
+   }
+   const hasAny=list.some(pr=>pr&&pr.available&&Array.isArray(pr.studios)&&pr.studios.length>0);
+   wpCatSet(ck,list,!hasAny);
+   return list;
+  })();
+  WP_CAT_INFLIGHT.set(ck,p);
+  p.finally(()=>WP_CAT_INFLIGHT.delete(ck)).catch(()=>{});
+ }
  try{
-  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id}});
-  if(tok!==WP.tok)return;
-  if(error||!data)throw error||new Error("empty");
-  const WP_DEAD=["pahenime","aniwaves","reanime"];
-  WP.providers=Array.isArray(data.providers)?data.providers.filter(p=>p&&typeof p.slug==="string"&&!WP_DEAD.includes(p.slug.toLowerCase())&&(p.sub?.length||p.dub?.length)):[];
-  WP.avail.en=WP.providers.length>0;
+  const list=await p;
+  if(tok!==WP.tok)return [];
+  WP.langErr[lang]=false;
+  wpMergeProviders(lang,list);
+  return list;
  }catch(e){
-  if(tok!==WP.tok)return;
-  console.warn("get-players (en) failed:",e,e&&e.context&&e.context.status);
-  WP.avail.en=false;WP.err=true;
+  if(tok!==WP.tok)return [];
+  console.warn(`get-players (${lang}/${subset}) failed:`,e&&e.message||e);
+  if(!WP.langErr)WP.langErr={en:false,ru:false};
+  WP.langErr[lang]=true;
+  WP.err=true;
+  return [];
  }
 }
-async function wpFetchRu(tok,id){
- try{
-  const cached=exStore.get("ANIME:"+id);
-  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id,lang:"ru",title:(cached&&cached.title)||""}});
-  if(tok!==WP.tok)return;
-  if(error||!data)throw error||new Error("empty");
-  const r=data.ru;
-  WP.ru=(r&&Array.isArray(r.episodes)&&r.episodes.length)?r:null;
-  WP.avail.ru=!!WP.ru;
- }catch(e){
-  if(tok!==WP.tok)return;
-  console.warn("get-players (ru) failed:",e,e&&e.context&&e.context.status);
-  WP.avail.ru=false;WP.err=true;
- }
-}
-async function wpFetchAk(tok,id){
- try{
-  const cached=exStore.get("ANIME:"+id);
-  const {data,error}=await db.functions.invoke("get-players",{body:{anilistId:id,lang:"ak",title:(cached&&cached.title)||"",malId:(cached&&cached.malId)||0}});
-  if(tok!==WP.tok)return;
-  if(error||!data)throw error||new Error("empty");
-  const a=data.ak;
-  WP.ak=(a&&Array.isArray(a.voices)&&a.voices.some(v=>v&&Array.isArray(v.episodes)&&v.episodes.length))?a:null;
-  WP.avail.ak=!!WP.ak;
- }catch(e){
-  if(tok!==WP.tok)return;
-  console.warn("get-players (ak) failed:",e,e&&e.context&&e.context.status);
-  WP.avail.ak=false;WP.err=true;
- }
-}
-function wpUseLang(l){
- WP.lang=l;wpTabs();
+function wpUseLang(l,preserve){
+ WP.lang=l;wpSS.set("kiroku_wp_lang",l);
+ const avail=wpAvailProviders(l);
+ const savedP=wpSS.get("kiroku_wp_prov_"+l);
+ const wantEp=(preserve&&preserve.epNum)||WP.want||0;
+ const withEp=wantEp>0?avail.filter(p=>wpProvHasEp(p,wantEp)):avail;
+ const pool=withEp.length?withEp:avail;
+ WP.providerId=(pool.find(p=>p.id===WP.providerId)||pool.find(p=>p.id===savedP)||pool[0]||{}).id||"";
+ wpSyncSelects(wantEp);
  WP.eps=null;WP.ep=-1;
- if(l==="ru"){wpRenderRu();return;}
- if(l==="ak"){wpRenderAk();return;}
- const ps=WP.providers||[],sp=wpSS.get("kiroku_wp_prov"),sa=wpSS.get("kiroku_wp_audio");
- if(ps.length&&!ps.some(p=>p.slug===WP.provider))WP.provider=(ps.find(p=>p.slug===sp)||ps[0]).slug;
- if(sa==="sub"||sa==="dub")WP.audio=sa;
- wpRenderProviders();wpRenderEpisodes();
+ if(!avail.length){
+  if(preserve&&preserve.epNum)WP.want=preserve.epNum;
+  if(preserve&&preserve.posMs!=null)WP.overridePosMs=preserve.posMs;
+  $("wpStudioWrap").hidden=true;$("wpAudioWrap").hidden=true;
+  $("wpEpsWrap").hidden=true;$("wpStepbar").hidden=true;
+  const jp=$("wpJumpPill");if(jp)jp.hidden=true;
+  const isDone=l==="ru"?(WP.loaded.ruAni&&WP.loaded.ruYani):(WP.loaded.enFast&&WP.loaded.enSlow);
+  const hadErr=!!(WP.langErr&&WP.langErr[l]);
+  if(isDone)wpFail(hadErr?"Could not load players. Try again.":(l==="ru"?"No Russian streams found for this title.":"No English streams found for this title."),hadErr);
+  else wpLoading("Looking for players…");
+  return;
+ }
+ wpActivateCurrent(preserve);
 }
 function wpSelectLang(l){
- if(l===WP.lang||WP.avail[l]!==true)return;
- wpSS.set("kiroku_wp_lang",l);
- WP.pk++;
- wpClearStage();wpQualHide();
+ if(l!=="en"&&l!=="ru")return;
+ const prev=wpCapturePlayback();
+ if(l===WP.lang&&WP.eps&&WP.eps.length)return;
+ WP.pk++;wpClearStage();wpQualHide();
  const st=$("wpStatus");if(st)st.textContent="";
- wpUseLang(l);
+ wpUseLang(l,prev);
+ wpLoadLangSubsets(WP.tok,WP.id,l);
+}
+function wpSelectProvider(pid){
+ const prev=wpCapturePlayback();
+ const list=wpAvailProviders(WP.lang);
+ if(!pid||pid===WP.providerId||!list.some(p=>p.id===pid))return;
+ WP.providerId=pid;
+ wpSS.set("kiroku_wp_prov_"+WP.lang,pid);
+ WP.pk++;wpClearStage();wpQualHide();
+ const st=$("wpStatus");if(st)st.textContent="";
+ wpActivateCurrent(prev);
+}
+function wpSelectStudio(sid){
+ const prov=wpCurProv();if(!prov)return;
+ const target=(prov.studios||[]).find(s=>s.id===sid);
+ if(!target||sid===WP.studioId)return;
+ const prev=wpCapturePlayback();
+ WP.studioId=target.id;WP.studioName=target.name;
+ wpSS.set("kiroku_wp_studio_"+prov.id,target.id);
+ wpSS.set("kiroku_wp_studio_name",target.name);
+ WP.pk++;wpClearStage();wpQualHide();
+ const st=$("wpStatus");if(st)st.textContent="";
+ const hasSub=Array.isArray(target.sub)&&target.sub.length>0;
+ const hasDub=Array.isArray(target.dub)&&target.dub.length>0;
+ if(hasSub||hasDub){
+  if(WP.audio==="dub"&&!hasDub)WP.audio="sub";
+  else if(WP.audio==="sub"&&!hasSub)WP.audio="dub";
+ }
+ wpRenderAudio(target);
+ WP.eps=wpStudioEps(target,WP.audio);
+ if(prev.posMs!=null&&wpStudioHasEp(target,prev.epNum))WP.overridePosMs=prev.posMs;
+ WP.want=wpStudioHasEp(target,prev.epNum)?prev.epNum:0;
+ wpRenderStudios(WP.want);
+ wpRenderEpList(WP.lang==="ru"?"No Russian streams found for this title.":"No English streams found for this title.");
+}
+function wpSelectAudio(a){
+ const st=wpCurStudio();if(!st||a===WP.audio)return;
+ const list=wpStudioEps(st,a);if(!list.length)return;
+ const prev=wpCapturePlayback();
+ WP.audio=a;wpSS.set("kiroku_wp_audio",a);
+ WP.pk++;wpClearStage();wpQualHide();
+ wpRenderAudio(st);
+ WP.eps=list;
+ const hasEp=prev.epNum>0&&list.some(e=>Number(e.number)===Number(prev.epNum));
+ WP.overridePosMs=(prev.posMs!=null&&hasEp)?prev.posMs:null;
+ WP.want=hasEp?prev.epNum:0;
+ wpRenderStudios(WP.want);
+ wpRenderEpList(WP.lang==="ru"?"No Russian streams found for this title.":"No English streams found for this title.");
+}
+function wpLoadLangSubsets(tok,id,lang){
+ if(!WP.started)WP.started={en:false,ru:false};
+ if(WP.started[lang])return;
+ WP.started[lang]=true;
+ const onUpdate=()=>{
+  if(tok!==WP.tok)return;
+  wpSyncSelects();
+  const avail=wpAvailProviders(WP.lang);
+  if(WP.lang===lang){
+   if(!WP.eps||!WP.eps.length){
+    if(avail.length)wpUseLang(lang,{epNum:WP.want,posMs:WP.overridePosMs});
+    else if((lang==="ru"&&WP.loaded.ruAni&&WP.loaded.ruYani)||(lang==="en"&&WP.loaded.enFast&&WP.loaded.enSlow)){
+     const alt=lang==="ru"?"en":"ru";
+     if(wpAvailProviders(alt).length)wpUseLang(alt,{epNum:WP.want,posMs:WP.overridePosMs});
+     else if(WP.loaded.enFast&&WP.loaded.enSlow&&WP.loaded.ruAni&&WP.loaded.ruYani){
+      const anyErr=!!(WP.langErr&&(WP.langErr.en||WP.langErr.ru));
+      wpFail(anyErr?"Could not load players. Try again.":"No streams found for this title.",anyErr);
+     }
+    }
+   }else{
+    // Live-merge newly arrived slow providers (e.g. AnimeGG) or studios without interrupting playback
+    const prov=wpCurProv();
+    if(prov)wpRenderStudios(WP.eps[WP.ep]?Number(WP.eps[WP.ep].number):WP.want);
+   }
+  }
+ };
+ if(lang==="en"){
+  wpFetchSubset(tok,id,"en","fast").then(()=>{if(tok===WP.tok){WP.loaded.enFast=true;onUpdate();}});
+  wpFetchSubset(tok,id,"en","slow").then(()=>{if(tok===WP.tok){WP.loaded.enSlow=true;onUpdate();}});
+ }else{
+  wpFetchSubset(tok,id,"ru","aniliberty").then(()=>{if(tok===WP.tok){WP.loaded.ruAni=true;onUpdate();}});
+  wpFetchSubset(tok,id,"ru","yani").then(()=>{if(tok===WP.tok){WP.loaded.ruYani=true;onUpdate();}});
+ }
 }
 async function wpLoad(){
  wpTeardown();
  const tok=WP.tok,id=WP.id;
  if(!id)return;
+ WP.started={en:false,ru:false};
  if(typeof wlSyncButtons==="function")wlSyncButtons();
  const cached=exStore.get("ANIME:"+id);
  $("wpTitle").textContent=(cached&&cached.title)||"";
- wpTabs();
+ WP.malId=(cached&&cached.malId)||0;
+ WP.studioName=wpSS.get("kiroku_wp_studio_name")||"";
+ const saved=wpSS.get("kiroku_wp_lang");
+ const prefer=(saved==="ru"||saved==="en")?saved:((document.documentElement.getAttribute("lang")||"")==="ru"?"ru":"en");
+ WP.lang=prefer;
+ wpSyncSelects();
  wpLoading("Looking for players…");
  wvMeta(id,tok);
- const saved=wpSS.get("kiroku_wp_lang");
- const prefer=(saved==="ru"||saved==="en"||saved==="ak")?saved:((document.documentElement.getAttribute("lang")||"")==="ru"?"ru":"en");
- const order=[prefer,...["ru","en","ak"].filter(x=>x!==prefer)];
- let grace=false;
- const settle=()=>{
-  if(tok!==WP.tok)return;
-  wpTabs();
-  if(WP.lang)return;
-  const a=WP.avail;
-  if(a[prefer]===true){wpUseLang(prefer);return;}
-  if(a[prefer]===false){
-   const ready=order.find(x=>x!==prefer&&a[x]===true);
-   if(ready){wpUseLang(ready);return;}
-  }
-  if(grace){
-   const ready=order.find(x=>a[x]===true);
-   if(ready){wpUseLang(ready);return;}
-  }
-  if(order.every(x=>a[x]===false)){
-   if(WP.err)wpFail("Could not load players. Try again.",true);
-   else wpFail("No streams found for this title.",false);
-  }
- };
- setTimeout(()=>{grace=true;settle();},5000);
- wpFetchEn(tok,id).then(settle);
- wpFetchRu(tok,id).then(settle);
- wpFetchAk(tok,id).then(settle);
-}
-function wpSelectProvider(slug){
- if(WP.lang==="ak"){wpSelectVoice(slug);return;}
- if(slug===WP.provider||!WP.providers||!WP.providers.some(p=>p.slug===slug))return;
- WP.provider=slug;wpSS.set("kiroku_wp_prov",slug);
- wpRenderProviders();
- wpRenderEpisodes();
-}
-function wpSelectVoice(id){
- const voices=(WP.ak&&Array.isArray(WP.ak.voices))?WP.ak.voices:[];
- if(!id||id===WP.voice||!voices.some(v=>v.id===id))return;
- WP.voice=id;wpSS.set("kiroku_wp_voice",id);
- WP.pk++;
- wpClearStage();wpQualHide();
- const st=$("wpStatus");if(st)st.textContent="";
- wpRenderAk();
-}
-function wpSelectAudio(a){
- const p=wpCurProvider();if(!p||a===WP.audio||!p[a]||!p[a].length)return;
- WP.audio=a;wpSS.set("kiroku_wp_audio",a);
- wpRenderEpisodes();
+ wpLoadLangSubsets(tok,id,prefer);
+ const other=prefer==="ru"?"en":"ru";
+ setTimeout(()=>{if(tok===WP.tok)wpLoadLangSubsets(tok,id,other);},250);
 }
 function wpSyncEp(i,e){
  document.querySelectorAll("#wpEps .wp-ep").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.wpEp==String(i))));
@@ -6148,6 +6436,8 @@ function wpSyncEp(i,e){
  $("wpStepbar").hidden=false;
  $("wpNow").innerHTML=`<b>${esc(tx("Episode "+n))}</b>${e.title?` <small class="ex-title">· ${esc(e.title)}</small>`:""}`;
  $("wpPrev").disabled=i<=0;$("wpNext").disabled=i>=WP.eps.length-1;
+ wpSyncSelects(n);
+ wpRenderStudios(n);
  if(KR.cur&&KR.cur.type==="watch"&&state.view==="watch"){
   KR.cur.ep=n;
   try{history.replaceState(history.state,"","#/watch/"+WP.id+"/"+n);}catch(_){}
@@ -6247,6 +6537,8 @@ async function wpPick(i){
    if(WP.embed){wpShowEmbed(WP.embed,status);return;}
    wpFailEp("This stream format isn't supported yet.");return;
   }
+  WP.isEmbed=false;
+  const jb=$("wpJumpBtn");if(jb)jb.hidden=false;
   st.innerHTML='<video id="wpVideo" controls playsinline preload="metadata"></video><div class="wp-overlays" id="wpOverlays"></div>';
   wpBindVideo($("wpVideo"),e,tok,pk,resumeArg);
   const rank=s=>(Number(s.priority)||0)*1000+(parseInt(s.quality,10)||0);
@@ -6313,8 +6605,15 @@ function wpShowEmbed(url,status){
  if(!/^https:\/\//i.test(url)){wpFailEp("Could not play this episode.");return;}
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  if(WP.shaka){try{WP.shaka.destroy();}catch(_){}WP.shaka=null;}
+ WP.isEmbed=true;
+ const jp=$("wpJumpPill");if(jp)jp.hidden=true;
+ const jb=$("wpJumpBtn");if(jb)jb.hidden=true;
  const st=$("wpStage");
- st.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}v.removeAttribute("src");});
+ st.querySelectorAll("video").forEach(v=>{
+  if(WP.resumeHandler){try{v.removeEventListener("loadedmetadata",WP.resumeHandler);}catch(_){}}
+  try{v.pause();}catch(_){}v.removeAttribute("src");
+ });
+ WP.resumeHandler=null;
  const f=document.createElement("iframe");
  f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-presentation");
  f.setAttribute("allow","autoplay; fullscreen; picture-in-picture; encrypted-media");
@@ -6334,6 +6633,7 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
  const v=$("wpVideo");if(!v)return;
  if(WP.hls){try{WP.hls.destroy();}catch(_){}WP.hls=null;}
  if(WP.shaka){try{WP.shaka.destroy();}catch(_){}WP.shaka=null;}
+ if(WP.resumeHandler){try{v.removeEventListener("loadedmetadata",WP.resumeHandler);}catch(_){}WP.resumeHandler=null;}
  v.removeAttribute("src");try{v.load();}catch(_){}
  wpQualHide();
  document.querySelectorAll("#wpVideo track").forEach(t=>t.remove());
@@ -6344,7 +6644,11 @@ async function wpTryStreams(list,idx,tok,status,pk,resume){
   v.appendChild(tr);
  });
  const next=()=>wpTryStreams(list,idx+1,tok,status,pk,resume);
- if(resume&&resume.t>0)v.addEventListener("loadedmetadata",()=>{try{v.currentTime=resume.t;}catch(_){}},{once:true});
+ if(resume&&resume.t>0){
+  const onMeta=()=>{WP.resumeHandler=null;if(!live())return;try{v.currentTime=resume.t;}catch(_){}};
+  WP.resumeHandler=onMeta;
+  v.addEventListener("loadedmetadata",onMeta,{once:true});
+ }
  if(s.format==="dash"){
   const S=await wpLoadShaka();if(!live())return;
   if(!S||!S.Player||!S.Player.isBrowserSupported()){next();return;}
@@ -6476,7 +6780,7 @@ function wpInit(){
     ovBtn.closest(".wp-skip-btn")?.remove();WP.curSkipKind="";return;
    }
   }
-  const k=e.target.closest("[data-watch-key],[data-watch-title],[data-wp-tab],[data-wp-provider],[data-wp-audio],[data-wp-ep],[data-wp-step],[data-wp-retry],[data-wp-retry-ep],[data-wp-q],[data-kr-anime],[data-kr-manga],[data-kr-char],[data-read-id]");
+  const k=e.target.closest("[data-watch-key],[data-watch-title],[data-wp-studio],[data-wp-audio],[data-wp-ep],[data-wp-step],[data-wp-retry],[data-wp-retry-ep],[data-wp-q],[data-kr-anime],[data-kr-manga],[data-kr-char],[data-read-id]");
   if(!k)return;
   if(k.dataset.watchKey){
    const it=exStore.get(k.dataset.watchKey);if(!it)return;
@@ -6487,15 +6791,17 @@ function wpInit(){
   if(k.dataset.krManga){krOpen({type:"manga",id:Number(k.dataset.krManga)});return;}
   if(k.dataset.krChar){krOpen({type:"character",id:Number(k.dataset.krChar)});return;}
   if(k.dataset.readId){krOpen({type:"read",id:Number(k.dataset.readId)});return;}
-  if(k.dataset.wpTab){wpSelectLang(k.dataset.wpTab);return;}
-  if(k.dataset.wpProvider){wpSelectProvider(k.dataset.wpProvider);return;}
+  if(k.dataset.wpStudio){wpSelectStudio(k.dataset.wpStudio);return;}
   if(k.dataset.wpAudio){if(k.getAttribute("aria-disabled")==="true")return;wpSelectAudio(k.dataset.wpAudio);return;}
   if(k.dataset.wpQ!==undefined){if(WP.qPick){WP.qPick(k.dataset.wpQ);wpQualMark(k.dataset.wpQ);}return;}
   if(k.dataset.wpEp!==undefined){wpPick(Number(k.dataset.wpEp));return;}
   if(k.dataset.wpStep!==undefined){wpStep(Number(k.dataset.wpStep));return;}
   if(k.hasAttribute("data-wp-retry-ep")){wpPick(WP.ep);return;}
-  if(k.hasAttribute("data-wp-retry")&&WP.id)wpLoad();
+  if(k.hasAttribute("data-wp-retry")&&WP.id){wpCatClearFor(WP.id);wpLoad();}
  });
+ window.addEventListener("pagehide",()=>{wpFlushPos();});
+ $("wpLangSel")?.addEventListener("change",e=>wpSelectLang(e.target.value));
+ $("wpProvSel")?.addEventListener("change",e=>wpSelectProvider(e.target.value));
  $("wpJumpRange")?.addEventListener("input",e=>wpSyncJumpModalTime(Number(e.target.value||0),WP.jumpDur,false));
  $("wpJumpMmSs")?.addEventListener("input",e=>{
   const parsed=wpParseMmSs(e.target.value);
