@@ -1689,7 +1689,51 @@ async function fetchKodikCatalog(ctx: LookupContext, preloadedYani?: any | null)
   return buildKodikCatalog(results || []);
 }
 
+// Fallback: YummyAnime lists Kodik embeds too, and they work when the direct Kodik search finds nothing.
+export function yaniKodikKey(name: string): number {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
+  return h;
+}
+
+export function yaniKodikVideos(videos: any[]): { key: number; name: string; num: number; url: string }[] {
+  const out: { key: number; name: string; num: number; url: string }[] = [];
+  for (const v of videos) {
+    const num = Number(v?.number);
+    const url = String(v?.iframe_url ?? "");
+    if (!/kodik/i.test(String(v?.data?.player ?? "")) || !(num > 0) || !Number.isInteger(num) || !isAllowedKodikEmbed(url)) continue;
+    const name = String(v?.data?.dubbing ?? "").trim() || "Kodik";
+    out.push({ key: yaniKodikKey(name), name, num, url: url.startsWith("//") ? "https:" + url : url });
+  }
+  return out;
+}
+
+async function kodikWithFallback(ctx: LookupContext, cat: any | null): Promise<ProviderCatalogResult> {
+  const direct = await withDeadline(fetchKodikCatalog(ctx, cat), 7000, lateProvider("kodik", "Kodik", "embed"));
+  const animeId = Number(cat?.anime_id) || 0;
+  if (direct.available || !animeId) return direct;
+  const groups = new Map<number, { name: string; eps: Map<number, NormalizedEp> }>();
+  for (const v of yaniKodikVideos(await yaniVideos(animeId))) {
+    const g = groups.get(v.key) ?? { name: v.name, eps: new Map<number, NormalizedEp>() };
+    groups.set(v.key, g);
+    const audio = detectStudioAudio(cleanStudioName(v.name, "Kodik"), v.name);
+    g.eps.set(v.num, { id: `kodik:yv${animeId}:${v.key}:${v.num}`, number: v.num, title: "", audio, filler: false });
+  }
+  const studios: NormalizedStudio[] = [...groups].map(([key, g]) => {
+    const episodes = [...g.eps.values()].sort((a, b) => a.number - b.number);
+    const audio = episodes[0].audio as "sub" | "dub";
+    return { id: `kodik-yv-${key}`, name: cleanStudioName(g.name, "Kodik"), audio, voiceType: audio === "sub" ? "Субтитры" : "Озвучка", episodes };
+  }).sort((a, b) => b.episodes.length - a.episodes.length);
+  return studios.length ? { ...direct, configured: true, available: true, studios, reason: undefined } : direct;
+}
+
 async function fetchKodikStreams(episodeId: string): Promise<StreamResult> {
+  const yv = /^kodik:yv(\d+):(\d+):(\d+)$/.exec(episodeId);
+  if (yv) {
+    const hit = yaniKodikVideos(await yaniVideos(Number(yv[1]))).find((v) => v.key === Number(yv[2]) && v.num === Number(yv[3]));
+    if (!hit) return { streams: [], provider: "kodik", reason: "no-iframe" };
+    return { streams: [{ url: hit.url, format: "embed", quality: "auto", server: new URL(hit.url).hostname, priority: 0, subtitles: [] }], provider: "kodik" };
+  }
   if (!kodikToken()) return { streams: [], provider: "kodik", reason: "missing-token" };
   const m = /^kodik:([a-z0-9-]+):(\d+):(\d+)$/i.exec(episodeId);
   if (!m) return { streams: [], provider: "kodik" };
@@ -1831,7 +1875,7 @@ async function fetchUnifiedCatalog(ctx: LookupContext, lang: "en" | "ru", subset
       })(),
       withDeadline(fetchCvhCatalog(ctx, cat), 10000, lateProvider("cvh", "CVH", "native")),
       withDeadline(fetchAllohaCatalog(ctx, cat), 10000, lateProvider("alloha", "Alloha", "embed")),
-      withDeadline(fetchKodikCatalog(ctx, cat), 10000, lateProvider("kodik", "Kodik", "embed")),
+      withDeadline(kodikWithFallback(ctx, cat), 14000, lateProvider("kodik", "Kodik", "embed")),
     ]);
     const list: ProviderCatalogResult[] = [];
     let akRaw: any = null;

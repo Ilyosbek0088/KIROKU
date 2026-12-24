@@ -25,3 +25,9 @@ test("withDeadline and vidlink URL",async()=>{
  assert.equal(await c.withDeadline(Promise.reject(1),50,"err"),"err");
  assert.match(c.fetchVidlinkStreams("vidlink:5114:2:dub").streams[0].url,/^https:\/\/vidlink\.pro\/anime\/5114\/2\/dub\?/);
 });
+test("YummyAnime Kodik embeds are picked out",()=>{
+ const c={isAllowedKodikEmbed:u=>/kodik/.test(u)};
+ vm.runInNewContext(strip(cut("yaniKodikKey")+cut("yaniKodikVideos")),c);
+ const r=c.yaniKodikVideos([{number:"1",iframe_url:"//kodik.info/seria/1",data:{player:"Плеер Kodik",dubbing:"AniStar"}},{number:"1",iframe_url:"https://player.aksor.tv/x",data:{player:"Aksor"}}]);
+ assert.equal(r.length,1);assert.equal(r[0].url,"https://kodik.info/seria/1");
+});
